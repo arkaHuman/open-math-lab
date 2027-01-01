@@ -10,6 +10,8 @@ For an integer $d\ge 1$, let $c(d)$ be the least integer such that for every int
 
 The [exact result for large dimensions](exact.md) then proposes $m_d=3^d-2^d+1$ and characterizes equality. It needs the two-scale argument and only the planar lemma from the error estimate.
 
+The [gap argument](next.md) gives the first three exceptional counts and the resulting candidate bound $c(d)\ge 3^d+2^d-1$ for all sufficiently large $d$.
+
 ## Explicit estimate
 
 For $d\ge32$ set

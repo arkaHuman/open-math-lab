@@ -47,7 +47,7 @@ The minimum was known. Our draft classifies equality, including seven extra grap
 
 How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?
 
-Candidate m_d = 3^d − 2^d + 1 for the first exceptional side in all sufficiently large dimensions, with a unique minimizing dissection up to symmetry. The general cutoff remains open.
+Candidate m_d = 3^d − 2^d + 1 for the first exceptional side in all sufficiently large dimensions, with a unique minimizing dissection up to symmetry. The next two exceptional counts give c(d) ≥ 3^d + 2^d − 1 eventually. The growth question remains open.
 
 [Source](https://www.erdosproblems.com/769)
 
