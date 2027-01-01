@@ -47,3 +47,13 @@ For an extended kernel replay run the following after building.
     lake env leanchecker -v PvsNP
 
 The [root module](problems/p-vs-np/PvsNP.lean) and [research module](problems/p-vs-np/PvsNP/Research.lean) print axiom reports. Check for unintended assumptions, including sorryAx. The [separate drafts](problems/p-vs-np/drafts/README.md) are outside this target. The standalone [NAND experiment](problems/p-vs-np/experiments/nand_gap.cpp) requires C++20. Its bounds concern the specific finite gate model only.
+
+### Cross-check the printed declarations
+
+From the Lean project folder, save a full build log and compare it with the explicit axiom requests in the checked-in sources.
+
+    lake build > .lake/build-audit.log 2>&1 && python3 -B ../../tools/lean_report.py .lake/build-audit.log
+
+At the initial import, the log matched 1,015 requests for 1,011 distinct declarations. Four requests repeat an earlier name. One report required no axioms and the others used subsets of propext, Classical.choice and Quot.sound. Counts may change as the project develops.
+
+The comparison detects missing reports, duplicate report count mismatches and unexpected axiom names. It covers declarations named by the project's single-line axiom commands, not every declaration in Mathlib or in the project. Check the build exit status, exact theorem statements and imported modules as well. A log is evidence about a particular build, not a substitute for running Lean.
