@@ -1,0 +1,4 @@
+(5,12): lower 29, 378 pairs, maxima 4 11
+Surviving partitions: [(2, 3, 3, 3, 6, 6, 6), (2, 9, 18), (4, 5, 20), (29,)]
+No 18-cycle row has the required shift counts.
+Six-cycle row counts into triples and sextuples: [(1, 1, 2, 1, 2, 3)]
