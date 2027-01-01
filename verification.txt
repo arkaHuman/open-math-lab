@@ -1,0 +1,28 @@
+Reproduced a402716/classify.txt
+Reproduced a402716/small.txt
+2 0 additional isomorphism classes []
+3 0 additional isomorphism classes []
+4 0 additional isomorphism classes []
+5 1 additional isomorphism classes [(1, 1)]
+6 1 additional isomorphism classes [(1, 1, 0)]
+7 3 additional isomorphism classes [(1, 1, 1), (1, 1, 0, 0), (2, 1, 0)]
+8 2 additional isomorphism classes [(1, 1, 1, 0), (2, 1, 0, 0)]
+9 0 additional isomorphism classes []
+10 0 additional isomorphism classes []
+11 0 additional isomorphism classes []
+Reproduced a402716/arithmetic.txt
+Reproduced ramsey-k2/verification.txt
+Reproduced ramsey-k2/defect.txt
+Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29: 12
+Rounded single-cell checks 52897
+Cutoff checks (moderate, skewed) [259383, 436887]
+Nonempty subsets of {0,...,14} 32767
+Layered counterexamples and boundary cases 25
+Verified the ten geometric swaps, nine seam cases and nine grid cases.
+n= 2: four tests of  10 circles,    720 edges checked
+n= 3: four tests of  15 circles,   1680 edges checked
+n= 7: four tests of  35 circles,   9520 edges checked
+n=13: four tests of  65 circles,  33280 edges checked
+n=26: four tests of 130 circles, 134160 edges checked
+n=50: four tests of 250 circles, 498000 edges checked
+The four finite check suites passed. General proofs still require review.
