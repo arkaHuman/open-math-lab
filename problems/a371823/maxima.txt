@@ -1,0 +1,2 @@
+873 permutations, 1746 insertions beside maximum
+2034 outermost-label edits, 327378 overlap transfers

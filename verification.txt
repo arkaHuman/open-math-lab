@@ -23,6 +23,7 @@ Reproduced ramsey-k2/defect.txt
 Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29: 12
 Reproduced a371823/adjacencies.txt
 Reproduced a371823/deficit.txt
+Reproduced a371823/maxima.txt
 Reproduced random-patterns/profile_checks.txt
 Reproduced random-patterns/check.txt
 Reproduced a371823/check.txt

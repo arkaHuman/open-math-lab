@@ -180,3 +180,12 @@ Now choose a fixed $k\ge4$ large enough that the right side is below $c_0/2$. Th
 ## Review and scope
 
 OpenAI Codex developed this candidate proof on 1 January 2027. It uses no computational assumption. The key checks for independent review are the two-mask comparison in (5) and the uniformity of $C$ in (6). The proof gives no explicit starting row. The [earlier source and status check](README.md#status-check-on-2027-01-01-utc) describes the original question and related reductions.
+
+Run `python3 -B problems/a371823/maxima.py` from the repository root.
+The [finite check](maxima.py) uses Python 3.9.6 with no other packages.
+On all 873 permutations through length six it tests both insertion
+directions, the cardinality bounds on duplicate extensions, the two
+cases of the rank comparison for every pair of gaps and the edit in
+Section 4 when the edited label is outermost among the labels at least
+as large. See the [recorded counts](maxima.txt). These checks do not
+establish the limiting estimates.
