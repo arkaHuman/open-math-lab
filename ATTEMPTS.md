@@ -22,6 +22,7 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 
 ## [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md)
 
+- [Why deleting the diagonal cannot rescue these cyclic sums](problems/ramsey-k2/attempts/cyclic-diagonal.md)
 - [Restricting the Ramsey search to cyclic differences](problems/ramsey-k2/attempts/cyclic-differences.md)
 - [Testing cyclic sums beyond the Ramsey table](problems/ramsey-k2/attempts/row12-sums.md)
 
