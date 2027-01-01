@@ -1,0 +1,9 @@
+{
+  "title": "TOPP 44 · Coloring great circles",
+  "status": "partial",
+  "source": "https://topp.openproblem.net/p44",
+  "question": "Is every simple arrangement of great circles vertex 3-colorable?",
+  "progress": "Every prescribed coloring extends after adding nearby circles. The inserted crossings change adjacency.",
+  "next": "Find a way to preserve constraints on consecutive original vertices or improve the enlargement bounds.",
+  "related": {}
+}

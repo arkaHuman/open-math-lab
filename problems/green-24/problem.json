@@ -1,0 +1,9 @@
+{
+  "title": "Green 24 · Affine copies of {0, 1, 3}",
+  "status": "partial",
+  "source": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf",
+  "question": "How many ordered nonconstant triples satisfying 2x + z = 3y can an n-element set of integers contain?",
+  "progress": "A parity condition gives a conditional bound. Layered examples obstruct a uniform local estimate.",
+  "next": "Investigate whether savings at other levels compensate for strongly skewed sibling classes.",
+  "related": {}
+}

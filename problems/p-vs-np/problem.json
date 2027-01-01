@@ -1,0 +1,11 @@
+{
+  "title": "P versus NP · One fixed program at all depths",
+  "status": "open",
+  "source": "https://www.claymath.org/millennium/p-vs-np/",
+  "question": "Can the fixed verifier meet the unrestricted depth condition at every depth?",
+  "progress": "The Lean project contains equivalences, restricted lower bounds and failed constructions. It does not separate P and NP.",
+  "next": "Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison.",
+  "related": {
+    "green-24": "Both projects have explicit examples that block a natural induction. The mechanisms differ, but each example tests which hypothesis the induction is missing."
+  }
+}

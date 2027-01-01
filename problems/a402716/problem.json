@@ -1,0 +1,12 @@
+{
+  "title": "A402716 · All minimizing graphs",
+  "status": "candidate",
+  "source": "https://oeis.org/A402716",
+  "question": "Which connected graphs attain the minimum support of the reduced edge polynomial?",
+  "progress": "The minimum was known. Our draft classifies equality, including seven extra graph types below order nine.",
+  "next": "Audit the disjoint count on page 3 or independently enumerate the small cases.",
+  "related": {
+    "ramsey-k2": "Both use finite graph enumeration. Here equivalence is up to relabeling. A Ramsey certificate only needs to give one graph achieving a bound.",
+    "p-vs-np": "Both study Boolean functions via polynomials. A support count in this graph family gives no general circuit lower bound."
+  }
+}

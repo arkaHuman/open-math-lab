@@ -1,0 +1,12 @@
+{
+  "title": "Ramsey numbers for pairs of complete bipartite graphs",
+  "status": "candidate",
+  "source": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22",
+  "question": "Find the ordinary Ramsey numbers for pairs of complete bipartite graphs with two vertices on one side.",
+  "progress": "Six proposed exact values and a remaining interval of 30 to 31 for the pair (7,10).",
+  "next": "Recheck the order-30 spectral argument, search for prior results or resolve (7,10).",
+  "related": {
+    "topp-44": "Both use coloring constraints. The Ramsey host has colored edges. Great-circle graphs have colored vertices. A certificate for one cannot be used directly for the other.",
+    "green-24": "Both use congruence classes to organize pair counts. Compare the cyclic sum construction with the residue-class decomposition."
+  }
+}
