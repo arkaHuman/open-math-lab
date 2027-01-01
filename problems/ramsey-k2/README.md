@@ -1,18 +1,18 @@
-# Six ordinary Ramsey numbers for pairs of complete bipartite graphs
+# Ordinary Ramsey numbers for pairs of complete bipartite graphs
 
 Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edges color every unordered pair of distinct vertices. We seek the least order at which red necessarily contains $K_{2,s}$ or blue contains $K_{2,t}$ as ordinary subgraphs.
 
 | $(s,t)$ | [Small Ramsey Numbers, Table IVc, p. 22](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22) | Result here |
 |---:|---:|---:|
 | 6,10 | 27 to 29 | 29 |
-| 7,10 | 29 to 31 | 30 to 31 |
+| 7,10 | 29 to 31 | [31](#prior-coloring-on-30-vertices) |
 | 3,11 | ≥ 22 | 22 |
 | 4,11 | ≥ 25 | 26 |
 | 5,11 | ≥ 28 | 28 |
 | 6,11 | ≥ 29 | [30](order30.md) |
 | 7,11 | ≥ 33 | 33 |
 
-The comparison is to revision 18 of the survey. The proofs below are self-contained, with small finite constructions. No priority claim is intended. In particular, $R(7,11)\le33$ also follows directly from the general upper bound on p. 24, §3.3.2(j), of the [same survey](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=24). See [sources.md](sources.md).
+The comparison is to revision 18 of the survey. Several entries have earlier public certificates. The 30-vertex construction below comes from [ramsey-cells](https://doi.org/10.5281/zenodo.23196590). No priority claim is intended. In particular, $R(7,11)\le33$ also follows directly from the general upper bound on p. 24, §3.3.2(j), of the [same survey](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=24). See [sources.md](sources.md).
 
 ## The cut identity
 
@@ -109,6 +109,12 @@ For each row below use vertices in the cyclic group of order $N$. Color an edge 
 | 29 | 5,10 | 0,1,2,3,4,6,12,16,19,21,24,25 | 5 except 3 at $\pm7$ and 4 at $\pm11,\pm14$ |
 
 These constructions give $R(6,10)\ge29$, $R(7,10)\ge30$ and $R(6,11)\ge30$. To reproduce the search, compile [sums.cpp](sums.cpp) with a C++17 compiler and pass $N$, $|S|$, $a$, e.g. `./sums 29 12 5`. Its output is in [sums.txt](sums.txt).
+
+### Prior coloring on 30 vertices
+
+The [30-vertex witness](https://github.com/alejandrozarco/ramsey-cells/tree/main/k2x10-k2x7-lb31) from alejandrozarco/ramsey-cells closes the gap left by our 29-vertex cyclic sum. We use color 2 of the source as red. In [check.py](check.py), `prior_coloring` encodes just twelve rows of the original matrix. Number the vertices from 0. Rotate each of the first six consecutive groups of four by one step simultaneously, fixing the last six vertices. The first six masks give the red neighbors of 0, 4, 8, 12, 16 and 20. Rotating generates the rest of those groups. The last six masks give the fixed rows in order. Bit zero denotes vertex zero.
+
+The checker verifies symmetry, the empty diagonal and all 435 pairs. Exactly 237 pairs attain the red maximum of 6, and 204 attain the blue maximum of 9. Thus the source gives $R(7,10)\ge31$. The degree gap at 31 gives the reverse inequality. [Source history](sources.md) distinguishes this verification from our own constructions.
 
 ### A triplane with polarity
 

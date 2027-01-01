@@ -43,6 +43,8 @@ All 378 pairs by (red, blue) codegrees {(2, 6): 14, (3, 9): 42, (4, 9): 70, (5, 
 Cyclic sum graph on 29 intersection sizes [6, 6, 6, 6, 6, 5, 6, 6, 5, 6, 5, 6, 3, 6, 6, 3, 6, 5, 6, 5, 6, 6, 5, 6, 6, 6, 6, 6]
 N = 29 red degrees {12: 13, 13: 16}
 All 406 pairs by (red, blue) codegrees {(2, 6): 6, (3, 4): 2, (3, 5): 8, (3, 6): 13, (3, 8): 7, (4, 8): 16, (4, 9): 28, (5, 6): 10, (5, 7): 28, (5, 8): 26, (5, 9): 64, (6, 7): 47, (6, 8): 86, (6, 9): 65}
+N = 30 red degrees {12: 3, 13: 24, 14: 3}
+All 435 pairs by (red, blue) codegrees {(2, 8): 3, (3, 8): 12, (4, 8): 24, (4, 9): 12, (5, 5): 3, (5, 6): 12, (5, 7): 24, (5, 9): 108, (6, 7): 24, (6, 8): 129, (6, 9): 84}
 N = 29 red cap 5 blue cap 9 low count <= 11 if low exists, >= 14 if high exists
 N = 31 red cap 6 blue cap 9 low count <= 13 if low exists, >= 15 if high exists
 N = 26 red cap 3 blue cap 10 low count <= 7 if low exists, >= 12 if high exists

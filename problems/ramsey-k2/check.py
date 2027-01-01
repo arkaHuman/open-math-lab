@@ -55,6 +55,20 @@ def check_sum(n, S, a, b):
     check_graph([{j for j in range(n) if j!=i and (i+j)%n in S}
                  for i in range(n)],a,b)
 
+def prior_coloring():
+    # Derived from alejandrozarco/ramsey-cells, k2x10-k2x7-lb31.
+    # See sources.md for the archive. Color 2 there is red here.
+    masks = (697549476, 288953258, 610978456, 475809302, 118778425, 178347155,
+             571408639, 905904128, 303038208, 821096463, 771813616, 452988687)
+    def shift(v, k):
+        return 4*(v//4)+(v+k)%4 if v < 24 else v
+    graph = []
+    for i, mask in enumerate(masks):
+        for k in range(4 if i < 6 else 1):
+            graph.append({shift(v,k) for v in range(30) if mask & (1 << v)})
+    assert all({shift(v,1) for v in graph[u]} == graph[shift(u,1)] for u in range(30))
+    return graph
+
 def check_upper(n,a,b,L,H):
     q = n-1
     low_upper,low_lower = [],[]
@@ -83,6 +97,7 @@ if __name__=='__main__':
     check_sum(29,[0,1,2,3,4,6,12,16,19,21,24,25],5,10)
     check_sum(28,[0,1,2,3,4,6,9,12,13,17,22,24],5,9)
     check_sum(29,[0,1,2,3,4,5,7,9,12,15,19,23,24],6,9)
+    check_graph(prior_coloring(),6,9)
     check_upper(29,5,9,10,14)
     check_upper(31,6,9,12,15)
     check_upper(26,3,10,6,12)
