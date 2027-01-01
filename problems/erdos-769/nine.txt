@@ -1,3 +1,4 @@
+Weighted section threshold 3094 and transfer to the coefficient 10/9
 Five projection estimates and four-dimensional coefficient 1056/13 > 81
 16x28 cells, 16 squares, A=25/2, z=5/4, A/z^2=8, W=5, WA/z^3=32
 20x28 cells, 46 squares, A=75/16, z=3/4, A/z^2=25/3, W=15/4, WA/z^3=125/3

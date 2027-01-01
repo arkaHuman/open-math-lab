@@ -109,6 +109,13 @@ def constants():
     assert (f(13,8)**2+2+(f(13,8)+2)**2/3) > 9
     assert f(5,13)*f(9,4) < 1 and f(5,8)**2 < f(6,9)
     assert 9*8 < f(17,2)**2 and 9*7 < 8**2
+    # Larger interval in weighted.md and counts.tex.
+    assert 2*f(10,9)/f(997,1000) < f(223,100) < 7*(f(1,3)-f(1,100))
+    assert f(223,100)**2 < 5 and 2/f(997,1000) < f(202,100)
+    assert f(40,31)**11 > 16 and f(98,100)*f(2,3) > f(11,18)
+    assert f(1056,13) == 81*f(352,351)
+    assert 352**3090 >= 9**4*351**3090 and 352**3089 < 9**4*351**3089
+    print("Weighted section threshold 3094 and transfer to the coefficient 10/9")
     cases = [
         (f(4), f(8)), (f(10,3), f(25,3)), (f(33,10), f(8)),
         (2+f(11,9), 7+f(11,9)**2), (f(40,13),4+4*f(14,13)**2),
