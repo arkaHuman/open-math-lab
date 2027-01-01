@@ -287,6 +287,8 @@ $k\le(1/2-\epsilon)\log_2 n$ with fixed $0<\epsilon<1/2$.
 
 ## What remains
 
+The [adjacency argument](adjacencies.md) localizes any late consecutive-value adjacency to within $O(\sqrt n)$ positions of one of the three largest labels. It also explains the obstacle to turning this into an exclusion.
+
 A positive limiting density still allows some bad pairs. A lower
 bound $\rho>7/8$ would rule out sufficiently late failures of the
 two-deletion conjecture. Indeed, by the criterion of Bevan,

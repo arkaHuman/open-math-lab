@@ -1,0 +1,1 @@
+Permutations 5912 adjacency gaps 10078 peak insertions 11824
