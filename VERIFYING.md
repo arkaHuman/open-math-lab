@@ -20,12 +20,13 @@ Use Python 3.9 or newer and GCC or Clang with C++17 support, available as c++. U
 
     python3 -B verify.py
 
-Compare the printed summary with [verification.txt](verification.txt). This compares the enumerator and arithmetic outputs with the stored logs, checks the extra isomorphism classes, validates explicit Ramsey colorings and finite cases, and runs the additive and geometric regressions. The optional search programs are not required.
+Compare the printed summary with [verification.txt](verification.txt). This compares the enumerator and arithmetic outputs with the stored logs, checks the extra isomorphism classes, validates explicit Ramsey colorings and finite cases, and runs the additive and geometric regressions. The order-29 exclusion requires the cyclic subset search in sums.cpp, included in this command. The [proof note](problems/ramsey-k2/order29.md) gives standalone commands.
 
 Individual commands from the root include
 
     python3 -B problems/a402716/arithmetic.py
     python3 -B problems/ramsey-k2/check.py
+    python3 -B problems/ramsey-k2/order29.py
     python3 -B problems/ramsey-k2/row12.py
     python3 -B problems/ramsey-k2/defect.py
     python3 -B problems/green-24/check.py

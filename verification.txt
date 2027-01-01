@@ -1,5 +1,7 @@
 Reproduced a402716/classify.txt
 Reproduced a402716/small.txt
+No cyclic subset within the cap: 29 11 4
+No cyclic subset within the cap: 31 10 3
 2 0 additional isomorphism classes []
 3 0 additional isomorphism classes []
 4 0 additional isomorphism classes []
@@ -12,6 +14,7 @@ Reproduced a402716/small.txt
 11 0 additional isomorphism classes []
 Reproduced a402716/arithmetic.txt
 Reproduced ramsey-k2/verification.txt
+Reproduced ramsey-k2/order29.txt
 Reproduced ramsey-k2/row12.txt
 Reproduced ramsey-k2/defect.txt
 Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29: 12

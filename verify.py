@@ -31,10 +31,18 @@ def main():
             log=run(str(program))
             compare(log,"a402716/"+name+".txt")
             (work/(name+".txt")).write_text(log,encoding="utf-8")
+        sums = work/"sums"
+        run("c++", "-O2", "-std=c++17", "ramsey-k2/sums.cpp", "-o", str(sums))
+        for n,k,a in (("29","11","4"), ("31","10","3")):
+            result = run(str(sums), n, k, a)
+            if result != f"n={n} k={k} a={a} none\n":
+                raise ValueError(result)
+            print("No cyclic subset within the cap:", n, k, a)
         shutil.copyfile(ROOT/"a402716/exceptions.py",work/"exceptions.py")
         print(python(work/"exceptions.py"),end="")
     compare(python("a402716/arithmetic.py"),"a402716/arithmetic.txt")
     compare(python("ramsey-k2/check.py"),"ramsey-k2/verification.txt")
+    compare(python("ramsey-k2/order29.py"),"ramsey-k2/order29.txt")
     compare(python("ramsey-k2/row12.py"),"ramsey-k2/row12.txt")
     compare(python("ramsey-k2/defect.py"),"ramsey-k2/defect.txt")
     cyclic = runpy.run_path(str(ROOT/"ramsey-k2/cyclic.py"))["cyclic"]

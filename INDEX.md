@@ -9,7 +9,7 @@ Each status describes this repository's progress. A candidate still needs extern
 | [A402716 · All minimizing graphs](problems/a402716/README.md) | Candidate proof | Audit the disjoint count on page 3 or independently enumerate the small cases. |
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
 | [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md) | Open | Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison. |
-| [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md) | Candidate proof | Review the order-35 trace contradiction. Seek an order-29 witness or exclusion for (5,12). |
+| [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md) | Candidate proof | Check the order-29 cut and cycle arguments independently. Can they also bound (6,12)? |
 | [TOPP 44 · Coloring great circles](problems/topp-44/README.md) | Partial result | Find a way to preserve constraints on consecutive original vertices or improve the enlargement bounds. |
 
 ## Connections
@@ -52,7 +52,7 @@ The Lean project contains equivalences, restricted lower bounds and failed const
 
 Find the ordinary Ramsey numbers for pairs of complete bipartite graphs with two vertices on one side.
 
-Seven values in rows 10 and 11, including a prior coloring. Five more candidate exact values in rows 13 to 15 and three narrower intervals.
+Six candidate exact values in rows 12 to 15 and three narrowed intervals. Seven values in rows 10 and 11, including a prior coloring.
 
 [Source](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22)
 

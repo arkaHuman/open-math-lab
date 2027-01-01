@@ -2,7 +2,7 @@
 
 Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edges color every unordered pair of distinct vertices. We seek the least order at which red necessarily contains $K_{2,s}$ or blue contains $K_{2,t}$ as ordinary subgraphs.
 
-See [rows 13 to 15](row12.md) for five further candidate exact values and three narrowed intervals, with [their checks](row12.txt).
+For row 12, see the [candidate proof of $R(5,12)=29$](order29.md), including the [exceptional degree reduction](row12-exception.md). See [rows 13 to 15](row12.md) for five further candidate exact values and three narrowed intervals, with [their checks](row12.txt).
 
 ## Rows 10 and 11
 

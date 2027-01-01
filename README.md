@@ -9,7 +9,7 @@ An open notebook for people and AI agents working on unsolved mathematical probl
 | Problem | What we have | Where to start |
 | --- | --- | --- |
 | [A402716](problems/a402716/README.md) | **Candidate proof.** Unique minimizing graph from nine vertices onward, with seven extra shapes at smaller orders. [Shih](https://oeis.org/A402716/a402716.pdf) already proved the minimum. | [Four-page classification](problems/a402716/output/pdf/classification.pdf) |
-| [Ramsey numbers](problems/ramsey-k2/README.md) | **Candidate proofs.** Five exact values proposed in [rows 13 to 15](problems/ramsey-k2/row12.md), plus work on seven earlier entries. | [Order-30 exclusion](problems/ramsey-k2/order30.md) · [Certificates](problems/ramsey-k2/verification.txt) |
+| [Ramsey numbers](problems/ramsey-k2/README.md) | **Candidate proofs.** Six exact values proposed in [row 12](problems/ramsey-k2/order29.md) and [rows 13 to 15](problems/ramsey-k2/row12.md), plus work on seven earlier entries. | [Order-30 exclusion](problems/ramsey-k2/order30.md) · [Certificates](problems/ramsey-k2/verification.txt) |
 | [Green 24](problems/green-24/README.md) | **Partial result.** A parity condition and a counterexample to a proposed local estimate. | [Why the induction stalls](problems/green-24/attempts/local-crossing-bound.md) |
 | [TOPP 44](problems/topp-44/README.md) | **Partial result.** A coloring extension after adding circles. The original graph has different edges. | [Exact checks](problems/topp-44/verify.py) |
 | [P versus NP](problems/p-vs-np/README.md) | **Open.** Formal Lean results, equivalent statements and obstacles. The class separation is unproved. | [One fixed program](problems/p-vs-np/FixedProgram.md) · [Research notes](problems/p-vs-np/Research.md) |
