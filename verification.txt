@@ -12,6 +12,7 @@ Reproduced a402716/small.txt
 11 0 additional isomorphism classes []
 Reproduced a402716/arithmetic.txt
 Reproduced ramsey-k2/verification.txt
+Reproduced ramsey-k2/row12.txt
 Reproduced ramsey-k2/defect.txt
 Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29: 12
 Rounded single-cell checks 52897

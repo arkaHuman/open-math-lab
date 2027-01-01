@@ -26,6 +26,7 @@ Individual commands from the root include
 
     python3 -B problems/a402716/arithmetic.py
     python3 -B problems/ramsey-k2/check.py
+    python3 -B problems/ramsey-k2/row12.py
     python3 -B problems/ramsey-k2/defect.py
     python3 -B problems/green-24/check.py
     python3 -B problems/topp-44/verify.py

@@ -35,6 +35,7 @@ def main():
         print(python(work/"exceptions.py"),end="")
     compare(python("a402716/arithmetic.py"),"a402716/arithmetic.txt")
     compare(python("ramsey-k2/check.py"),"ramsey-k2/verification.txt")
+    compare(python("ramsey-k2/row12.py"),"ramsey-k2/row12.txt")
     compare(python("ramsey-k2/defect.py"),"ramsey-k2/defect.txt")
     cyclic = runpy.run_path(str(ROOT/"ramsey-k2/cyclic.py"))["cyclic"]
     blue = min(b for a,b,_ in cyclic(29) if a<=5)
