@@ -31,6 +31,9 @@ def main():
             log=run(str(program))
             compare(log,"a402716/"+name+".txt")
             (work/(name+".txt")).write_text(log,encoding="utf-8")
+        order27 = work/"order27"
+        run("c++", "-O3", "-std=c++17", "ramsey-k2/order27.cpp", "-o", str(order27))
+        compare(run(str(order27)), "ramsey-k2/order27.txt")
         sums = work/"sums"
         run("c++", "-O2", "-std=c++17", "ramsey-k2/sums.cpp", "-o", str(sums))
         for n,k,a in (("29","11","4"), ("31","10","3")):
@@ -51,6 +54,7 @@ def main():
         raise ValueError(blue)
     print("Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29:",blue)
     compare(python("a371823/check.py"),"a371823/check.txt")
+    compare(python("erdos-769/check_residues.py"),"erdos-769/residues.txt")
     compare(python("erdos-769/verify.py"),"erdos-769/check.txt")
     print(python("green-24/check.py"),end="")
     print(python("topp-44/verify.py"),end="")
