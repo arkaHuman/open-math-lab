@@ -1,0 +1,21 @@
+local R(4,13) >= 28, pairs=351, degrees=[(8, 9), (9, 18)]
+   codegrees [((0, 8), 18), ((0, 9), 9), ((1, 12), 18), ((2, 12), 36), ((3, 10), 90), ((3, 11), 108), ((3, 12), 72)]
+local R(5,13) >= 31, pairs=435, degrees=[(10, 30)]
+   codegrees [((0, 8), 15), ((1, 11), 30), ((2, 12), 120), ((4, 12), 270)]
+local R(6,13) >= 34, pairs=528, degrees=[(12, 13), (13, 20)]
+   codegrees [((2, 11), 3), ((3, 11), 10), ((3, 12), 23), ((4, 9), 11), ((4, 10), 22), ((4, 11), 20), ((4, 12), 94), ((5, 10), 101), ((5, 11), 134), ((5, 12), 110)]
+local R(4,14) >= 30, pairs=406, degrees=[(8, 3), (9, 26)]
+   codegrees [((1, 12), 24), ((1, 13), 24), ((2, 11), 12), ((2, 12), 6), ((2, 13), 84), ((3, 12), 208), ((3, 13), 48)]
+local R(4,15) >= 32, pairs=465, degrees=[(9, 10), (10, 21)]
+   codegrees [((1, 14), 3), ((2, 14), 84), ((3, 12), 147), ((3, 13), 126), ((3, 14), 105)]
+prior R(4,13) >= 28, pairs=351, degrees=[(8, 9), (9, 18)]
+   codegrees [((0, 11), 9), ((2, 9), 54), ((2, 11), 18), ((2, 12), 54), ((3, 10), 45), ((3, 11), 108), ((3, 12), 63)]
+prior R(5,13) >= 31, pairs=435, degrees=[(10, 30)]
+   codegrees [((0, 8), 15), ((1, 11), 30), ((2, 12), 120), ((4, 12), 270)]
+Local vs prior orders 27 and 30 respectively nonisomorphic and isomorphic
+Upper 31 at (5,13), split=10/12, low count <= 11 vs >= 12
+Upper 34 at (6,13), split=11/15, low count <= 12 vs >= 15
+Upper 30 at (4,14), split=7/12, low count <= 8 vs >= 12
+Upper 32 at (4,15), split=7/13, low count <= 8 vs >= 13
+Order 28 integer packing bounds [7, 4, 4]
+Order 28 no admissible multiplicity for trace zero
