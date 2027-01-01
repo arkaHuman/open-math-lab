@@ -1,0 +1,3 @@
+(5, 14) order 31 maximal sets 132 681 max union, red, blue (13, 17367112, 406984834) edits at least 9
+(5, 15) order 32 maximal sets 492 192 max union, red, blue (12, 2290623010, 1140855040) edits at least 10
+(6, 15) order 35 maximal sets 315 1090 max union, red, blue (15, 17247764612, 12935430944) edits at least 10
