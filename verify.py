@@ -56,7 +56,7 @@ def main():
     compare(python("ramsey-k2/four14.py"),"ramsey-k2/four14.txt")
     compare(python("ramsey-k2/six15.py"),"ramsey-k2/six15.txt")
     compare(python("ramsey-k2/export_g6.py"),"ramsey-k2/nine.g6")
-    for program in ("check_g6", "reviewfive", "review29", "extend"):
+    for program in ("check_g6", "reviewfive", "review29", "extend", "degrees"):
         compare(python(f"ramsey-k2/{program}.py"),f"ramsey-k2/{program}.txt")
     compare(python("ramsey-k2/order29.py"),"ramsey-k2/order29.txt")
     compare(python("ramsey-k2/row12.py"),"ramsey-k2/row12.txt")

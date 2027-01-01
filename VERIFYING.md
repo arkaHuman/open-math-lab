@@ -22,6 +22,8 @@ Use Python 3.9 or newer and GCC or Clang with C++17 support, available as c++. U
 
 Compare the printed summary with [verification.txt](verification.txt). This compares the enumerator and arithmetic outputs with the stored logs, checks the extra isomorphism classes, validates explicit Ramsey colorings and finite cases, and runs the additive and geometric regressions. The [order-27 exclusion](problems/ramsey-k2/order27.md) compiles and runs an exhaustive C++ search. The order-29 exclusion requires the cyclic subset search in sums.cpp, included in this command. The [proof note](problems/ramsey-k2/order29.md) gives standalone commands.
 
+The [Ramsey review guide](problems/ramsey-k2/REVIEW.md) lists prior results and alternative derivations. The full command runs both order-27 searches. The portable graph check below needs only the checker and the accompanying nine.g6 file. It checks lower bounds alone.
+
 Individual commands from the root include
 
     python3 -B problems/random-patterns/check.py
@@ -29,6 +31,10 @@ Individual commands from the root include
     python3 -B problems/a371823/maxima.py
     python3 -B problems/ramsey-k2/four14.py
     python3 -B problems/ramsey-k2/six15.py
+    python3 -B problems/ramsey-k2/check_g6.py
+    python3 -B problems/ramsey-k2/review29.py
+    python3 -B problems/ramsey-k2/reviewfive.py
+    python3 -B problems/ramsey-k2/degrees.py
     python3 -B problems/a371823/check.py
     python3 -B problems/a371823/check-adjacencies.py
     python3 -B problems/erdos-769/verify.py

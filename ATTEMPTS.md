@@ -32,13 +32,19 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 
 ## [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md)
 
+- [A regular group action fails at order 36](problems/ramsey-k2/attempts/cayley36.md)
 - [Why deleting the diagonal cannot rescue these cyclic sums](problems/ramsey-k2/attempts/cyclic-diagonal.md)
 - [Restricting the Ramsey search to cyclic differences](problems/ramsey-k2/attempts/cyclic-differences.md)
+- [How many edges must change to add one more vertex?](problems/ramsey-k2/attempts/extend.md)
 - [Fixed points and equal cycles in four remaining Ramsey intervals](problems/ramsey-k2/attempts/fixed-points.md)
 - [Can four regular orbits decide the order-32 case?](problems/ramsey-k2/attempts/four-eight.md)
 - [Two independent symmetry filters can discard a whole orbit](problems/ramsey-k2/attempts/incompatible-minima.md)
 - [Reconstructing a coloring from a seven-vertex neighborhood](problems/ramsey-k2/attempts/order27-neighborhood.md)
+- [Prime symmetries at order 32 for (5,14)](problems/ramsey-k2/attempts/prime32.md)
+- [Excluding symmetry groups of order nine at 33 vertices](problems/ramsey-k2/attempts/review29-nine.md)
+- [Prime-order symmetries in the remaining (5,15) case](problems/ramsey-k2/attempts/review29-symmetry.md)
 - [Testing cyclic sums beyond the Ramsey table](problems/ramsey-k2/attempts/row12-sums.md)
+- [Order-three symmetry on 32 vertices](problems/ramsey-k2/attempts/triples32.md)
 - [Looking for a construction in two regular orbits](problems/ramsey-k2/attempts/two-orbits.md)
 
 ## [Distinct patterns in uniform random permutations](problems/random-patterns/README.md)

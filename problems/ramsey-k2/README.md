@@ -2,6 +2,8 @@
 
 Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edges color every unordered pair of distinct vertices. We seek the least order at which red necessarily contains $K_{2,s}$ or blue contains $K_{2,t}$ as ordinary subgraphs.
 
+**[Review the nine claims](REVIEW.md)** · [Download the graphs](nine.g6) · [Standalone checker](check_g6.py) · [Report an issue](https://github.com/arkaHuman/open-math-lab/issues/new/choose)
+
 ## Rows 12 to 15
 
 These nine proposed values are compared with the [ramsey-cells table](https://github.com/alejandrozarco/ramsey-cells/tree/main/k2-rows-12-15). We also checked [Quantavane’s later update](https://quantavane.com/exact-values/). Earlier certificates are credited in the notes. A listed interval can lag current work, and independent review is pending.
@@ -18,7 +20,23 @@ These nine proposed values are compared with the [ramsey-cells table](https://gi
 | 4,15 | 30–32 | [32](row12.md) | A 31-point design |
 | 6,15 | 35–37 | [37](six15.md) | Four affine planes of order three |
 
-The [remaining intervals](row12.md) are 32–33 for (5,14) and 33–34 for (5,15). One [failed symmetry reduction](attempts/incompatible-minima.md) eliminated the very coloring we needed at (4,14).
+## Two remaining intervals
+
+The [unrestricted degree argument](degrees.md) applies even if the graph
+has no nontrivial symmetries. The group restrictions below use additional
+finite searches. None excludes an asymmetric coloring.
+
+| Pair | Interval | Required graph | Necessary conditions |
+|---|---|---|---|
+| 5,14 | 32–33 | 32 vertices, red and blue caps 4 and 13 | Degrees 10–12. Its color-preserving group must be a 2-group by the [large-prime](attempts/prime32.md) and [order-three](attempts/triples32.md) exclusions. It [cannot act transitively](attempts/four-eight.md#no-vertex-transitive-avoiding-graph-at-order-32). |
+| 5,15 | 33–34 | 33 vertices, red and blue caps 4 and 14 | Degrees 9–12 or 10–13. Group order $2^a$ or $3\cdot2^a$ by [prime-order](attempts/review29-symmetry.md), [order-eleven](attempts/two-orbits.md) and [order-nine](attempts/review29-nine.md) tests. |
+
+[Extending the current graphs](attempts/extend.md) requires at least
+nine and ten edits to old edges respectively. The [regular action on
+36 vertices](attempts/cayley36.md) failed even though four smaller
+orbits worked. A [failed symmetry reduction](attempts/incompatible-minima.md)
+also removed a valid coloring at (4,14). These examples explain why
+every symmetry assumption needs a separate justification.
 
 ## Rows 10 and 11
 

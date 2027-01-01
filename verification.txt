@@ -24,6 +24,7 @@ Reproduced ramsey-k2/check_g6.txt
 Reproduced ramsey-k2/reviewfive.txt
 Reproduced ramsey-k2/review29.txt
 Reproduced ramsey-k2/extend.txt
+Reproduced ramsey-k2/degrees.txt
 Reproduced ramsey-k2/order29.txt
 Reproduced ramsey-k2/row12.txt
 Reproduced ramsey-k2/defect.txt
