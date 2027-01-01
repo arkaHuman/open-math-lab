@@ -59,6 +59,7 @@ def main():
     for program in ("check_g6", "reviewfive", "review29", "extend", "degrees"):
         compare(python(f"ramsey-k2/{program}.py"),f"ramsey-k2/{program}.txt")
     compare(python("ramsey-k2/order29.py"),"ramsey-k2/order29.txt")
+    compare(python("ramsey-k2/partitions29.py"),"ramsey-k2/partitions29.txt")
     compare(python("ramsey-k2/row12.py"),"ramsey-k2/row12.txt")
     compare(python("ramsey-k2/defect.py"),"ramsey-k2/defect.txt")
     cyclic = runpy.run_path(str(ROOT/"ramsey-k2/cyclic.py"))["cyclic"]
