@@ -2,6 +2,10 @@
 
 Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edges color every unordered pair of distinct vertices. We seek the least order at which red necessarily contains $K_{2,s}$ or blue contains $K_{2,t}$ as ordinary subgraphs.
 
+See [rows 13 to 15](row12.md) for five further candidate exact values and three narrowed intervals, with [their checks](row12.txt).
+
+## Rows 10 and 11
+
 | $(s,t)$ | [Small Ramsey Numbers, Table IVc, p. 22](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22) | Result here |
 |---:|---:|---:|
 | 6,10 | 27 to 29 | 29 |
