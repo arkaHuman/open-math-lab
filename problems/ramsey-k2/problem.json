@@ -3,8 +3,8 @@
   "status": "candidate",
   "source": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22",
   "question": "Find the ordinary Ramsey numbers for pairs of complete bipartite graphs with two vertices on one side.",
-  "progress": "Eight candidate exact values in rows 12 to 15 and three narrowed intervals. Seven values in rows 10 and 11, including a prior coloring.",
-  "next": "Check the order-29 cut and cycle arguments independently. Can they also bound (6,12)?",
+  "progress": "Nine candidate exact values in rows 12 to 15, including a four-plane construction for (6,15). Two narrowed intervals. Seven values in rows 10 and 11, including a prior coloring.",
+  "next": "Check the proofs and prior art. Can any coloring survive at order 32 for (5,14) or at order 33 for (5,15)?",
   "related": {
     "topp-44": "Both use coloring constraints. The Ramsey host has colored edges. Great-circle graphs have colored vertices. A certificate for one cannot be used directly for the other.",
     "green-24": "Both use congruence classes to organize pair counts. Compare the cyclic sum construction with the residue-class decomposition."

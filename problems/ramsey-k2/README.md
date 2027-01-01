@@ -4,7 +4,7 @@ Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edge
 
 ## Rows 12 to 15
 
-These eight proposed values are compared with the [ramsey-cells table](https://github.com/alejandrozarco/ramsey-cells/tree/main/k2-rows-12-15). We also checked [Quantavane’s later update](https://quantavane.com/exact-values/). Earlier certificates are credited in the notes. A listed interval can lag current work, and independent review is pending.
+These nine proposed values are compared with the [ramsey-cells table](https://github.com/alejandrozarco/ramsey-cells/tree/main/k2-rows-12-15). We also checked [Quantavane’s later update](https://quantavane.com/exact-values/). Earlier certificates are credited in the notes. A listed interval can lag current work, and independent review is pending.
 
 | Pair | Listed | Candidate | Main step |
 |---|---|---|---|
@@ -16,8 +16,9 @@ These eight proposed values are compared with the [ramsey-cells table](https://g
 | 6,14 | 34–36 | [35](row12.md) | Trace parity |
 | 3,15 | 27–28 | [27](order27.md) | [157 configurations](order27.cpp) |
 | 4,15 | 30–32 | [32](row12.md) | A 31-point design |
+| 6,15 | 35–37 | [37](six15.md) | Four affine planes of order three |
 
-The [remaining intervals](row12.md) are 32–33 for (5,14), 33–34 for (5,15) and 36–37 for (6,15). One [failed symmetry reduction](attempts/incompatible-minima.md) eliminated the very coloring we needed at (4,14).
+The [remaining intervals](row12.md) are 32–33 for (5,14) and 33–34 for (5,15). One [failed symmetry reduction](attempts/incompatible-minima.md) eliminated the very coloring we needed at (4,14).
 
 ## Rows 10 and 11
 

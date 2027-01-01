@@ -51,6 +51,7 @@ def main():
     compare(python("a402716/arithmetic.py"),"a402716/arithmetic.txt")
     compare(python("ramsey-k2/check.py"),"ramsey-k2/verification.txt")
     compare(python("ramsey-k2/four14.py"),"ramsey-k2/four14.txt")
+    compare(python("ramsey-k2/six15.py"),"ramsey-k2/six15.txt")
     compare(python("ramsey-k2/order29.py"),"ramsey-k2/order29.txt")
     compare(python("ramsey-k2/row12.py"),"ramsey-k2/row12.txt")
     compare(python("ramsey-k2/defect.py"),"ramsey-k2/defect.txt")

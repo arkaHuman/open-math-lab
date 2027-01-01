@@ -11,11 +11,13 @@
 | 6,14 | 34–36 | **35** | Trace parity |
 | 4,15 | 30–32 | **32** | Degree gap |
 | 5,15 | 33–35 | 33–34 | Determinant |
-| 6,15 | 35–37 | 36–37 | Degree gap |
+| 6,15 | 35–37 | [**37**](six15.md) | Degree gap |
 
-The three remaining intervals each require testing just one order to decide between their endpoints. No assertion of publication priority is made.
+The two remaining intervals each require testing just one order to decide between their endpoints. No assertion of publication priority is made.
 
 ## Positive certificates
+
+For $(6,15)$ the 35-vertex example below was superseded by [four affine planes on 36 vertices](six15.md). The latter construction closes the interval. The earlier certificate is retained for comparison.
 
 Run `python3 -B row12.py` in this directory, with assertions enabled. The [standalone checker](row12.py) constructs the eight graphs below and the [order-26 lower graph](order27.md), verifies symmetry, drops all loops and recounts common neighbors of both colors on all pairs. The printed lower bound is one more than the order of each graph. After the separate (3,15) check, the expected maxima in table order are $(3,12),(4,12),(5,12),(4,13),(5,13),(3,14),(4,14),(5,14)$.
 
