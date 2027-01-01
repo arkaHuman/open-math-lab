@@ -1,8 +1,8 @@
 # Excluding the numerator five by slicing
 
-**Candidate structural result.** Fix any $0<c<\tfrac12\log_2(5/3)$. For all sufficiently large $d$, in an exceptional dissection with $N\le3^d+c d2^d$, every original side is either a reciprocal power of two or a power of two divided by three.
+**Candidate structural result.** Fix any $0<c<\tfrac12$. For all sufficiently large $d$, in an exceptional dissection with $N\le3^d+c d2^d$, every original side is either a reciprocal power of two or a power of two divided by three.
 
-We use the selected magnification $S$ from [the two-scale argument](sharpened.md). The [support and multiplicity estimates](support.md) give two inputs. In the cube magnified by $3S$, the number of nonintegral sides is less than $d2^{d-1}$, and the largest such side, if present, is strictly below $5/2$. The latter bound is where the constraint on $c$ enters.
+We use the selected magnification $S$ from [the two-scale argument](sharpened.md). The [support and multiplicity estimates](support.md) give two inputs. In the cube magnified by $3S/2$, the number of nonintegral sides is less than $d2^{d-1}$, and the largest such side, if present, is strictly below $5/2$. The count bound is where the constraint on $c$ enters.
 
 ## A counting argument that survives slicing
 
@@ -27,13 +27,13 @@ $$
 
 ## Repeated doubling
 
-In the cube of side $3S$, if there are any nonintegral tiles, the first assertion forces their maximum to be $1/2$ or $3/2$. After doubling, this maximum becomes integral. All remaining nonintegral sides are strictly below three, and their count has not increased. The first assertion at the doubled scale would still allow a maximum of $5/2$. But that would require a tile of side $5/4$ at the preceding scale.
+In the cube of side $3S/2$, if there are any nonintegral tiles, the first assertion forces their maximum to be $1/2$ or $3/2$. After doubling, this maximum becomes integral. All remaining nonintegral sides are strictly below three, and their count has not increased. The first assertion at the doubled scale would still allow a maximum of $5/2$. But that would require a tile of side $5/4$ at the preceding scale.
 
 To see why the second assertion applies, consider the largest side strictly between one and $3/2$ at the preceding scale. If any such side occurs, after doubling the maximum nonintegral side is strictly between two and three. It must equal $5/2$ by the first assertion. Consequently the largest side in that open interval was $5/4$. The second assertion excludes it. This proves that **after every doubling the maximum nonintegral side is again at most $3/2$**.
 
-Every positive side eventually becomes integral, since otherwise repeated doubling would take it above $3/2$ while it is still nonintegral. For a side nonintegral at scale $3S$, its last nonintegral value is $1/2$ or $3/2$ because the next value is an integer. Such a side is therefore $1/2^j$ or $3/2^j$ at scale $3S$ for some $j\ge1$.
+Every positive side eventually becomes integral, since otherwise repeated doubling would take it above $3/2$ while it is still nonintegral. For a side nonintegral at scale $3S/2$, its last nonintegral value is $1/2$ or $3/2$ because the next value is an integer. Such a side is therefore $1/2^j$ or $3/2^j$ at scale $3S/2$ for some $j\ge1$.
 
-Finally consider tiles already integral at $3S$. In the preceding $S$ units, an integral side must be a power of two. If it had odd part at least three, at an earlier scale it would have been active and at least $3/2$, triggering the stopping rule too early. If instead it is nonintegral at $S$, it is a multiple of $1/3$. Apart from $2/3$ and $4/3$, the [volume bound](support.md) excludes every such side greater than one for large $d$, leaving just $1/3$. Dividing back by the magnifications proves the stated result.
+Finally consider tiles already integral at $3S/2$. In the preceding $S$ units, an integral side must be a power of two. If it had odd part at least three, at an earlier scale it would have been active and at least $3/2$, triggering the stopping rule too early. A nonintegral side in $S$ units that becomes integral at $3S/2$ is a multiple of $2/3$. Apart from the two standard sizes, the [volume bound](support.md) prevents a side greater than or equal to $4/3$ for large $d$. Dividing back by the magnifications proves the stated result.
 
 ## Limit of this argument
 

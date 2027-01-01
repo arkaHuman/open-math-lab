@@ -1,6 +1,6 @@
 # Exact separation of the two families of tiles
 
-**Candidate lemma for [Erdős 769](https://www.erdosproblems.com/769), 1 January 2027.** Use the selected scale and estimates of [the support lemmas](support.md). Fix $0<c<\tfrac12\log_2(5/3)$, write $K=2^d$, and suppose $N\le 3^d+cdK$. By the [doubling argument](doubling.md), every tile in the selected units has one of these two forms for some integer $j$.
+**Candidate lemma for [Erdős 769](https://www.erdosproblems.com/769), 1 January 2027.** Use the selected scale and estimates of [the support lemmas](support.md). Fix $0<c<\tfrac12$, write $K=2^d$, and suppose $N\le 3^d+cdK$. By the [doubling argument](doubling.md), every tile in the selected units has one of these two forms for some integer $j$.
 
 * A dyadic tile has side $2^j$.
 * A nondyadic tile has side $2^j/3$.

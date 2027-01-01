@@ -1,6 +1,6 @@
 # Large tiles and the coordinate supports of a near-minimal dissection
 
-**Candidate lemmas for [Erdős 769](https://www.erdosproblems.com/769), 1 January 2027.** Fix $0<c<\frac12\log_2(5/3)$. Consider exceptional dissections in dimensions $d$ tending to infinity with
+**Candidate lemmas for [Erdős 769](https://www.erdosproblems.com/769), 1 January 2027.** Fix $0<c<\frac12$. Consider exceptional dissections in dimensions $d$ tending to infinity with
 
 $$
                  N\le 3^d+c\,d\,2^d .
@@ -11,7 +11,7 @@ Use the [two-scale stopping rule](sharpened.md#1-a-stopping-rule-with-informatio
 We will show that eventually the following facts hold.
 
 * The active volume outside the sizes $2/3,4/3$ is $O(d^2)$.
-* After a further magnification by three, every nonintegral side is at most $3/2$.
+* After a further magnification by $3/2$, every nonintegral side is at most $3/2$.
 * A volume of at least $2^d-O(d^3)$ in standard cubes lies inside a product $C=\prod_i C_i$. Each $C_i$ consists of three intervals of length $2/3$ with integer gaps and integer outer margins. Zero gaps are permitted.
 
 The proof uses the candidate results [on the first exceptional count](exact.md) and [on area-four sections](error-term.md#2-a-rigid-planar-section). We first give two independent counting facts.
@@ -102,13 +102,7 @@ $$
                  E=O(dT/K)=O(d^2). \tag{5}
 $$
 
-Now magnify by three and apply (1) to $G=\mathbb Z$. Only tiles in $B$ can be marked. If there are any, the maximum $b$ has $2b\in\mathbb Z$ by (2) and (3). If $b\ge5/2$, its multiplicity satisfies
-
-$$
-             m\le E(3/b)^d\le O(d^2)(6/5)^d .
-$$
-
-But (1) and (3) give $m\ge 2^{(1-2c-o(1))d}$, impossible since $1-2c>\log_2(6/5)$. Thus $b\le3/2$.
+Now magnify by $3/2$. The ambient side is an integer because $S=2^j$ with $j\ge1$. Standard tiles become integral. The active count at this new scale is at most $I+B<d2^{d-1}$. In the selected units, any integral side is a power of two, since an odd part of at least three would have triggered the stopping rule at a strictly earlier scale. Such sides become integral or $3/2$. Every tile counted by $B$ has side at most $E^{1/d}\le1+o(1)$ before this last magnification. Thus at the new scale any nonintegral maximum is strictly below $5/2$, and (2) forces it to be at most $3/2$. This simpler argument does not need the multiplicity estimate (1).
 
 ## 4. An exact product containing the good cubes
 
@@ -125,7 +119,7 @@ Inside $X_i$ each line contributes at most $2.15$ in length. Outside $X_i$ use (
 
 For each $i$ let $C_i$ be the union of the projections of good cubes on that axis. It is a union of grid cells of length $1/3$. Each such cell meets $X_i$ in length at least $1/3-1/100$, so at most six occur, as $7(1/3-1/100)>2.15$. If any axis had at most five cells the product would have volume at most $(5/6)K$, too small for the good cubes. Thus $|C_i|=2$ on every axis. This also gives $V\le K+O(d^3)$.
 
-Finally, for each $i$ take lines with the other coordinates in $\prod_{j\ne i}C_j$. Their parameter measure is $K/2$. The integral of their length in good cubes is at least $K-O(d^3)$. Since those lengths are multiples of $2/3$ bounded by two, all but $O(d^3)$ parameter measure have length two in good cubes. Exclude also the $O(d^2)$ parameter measure meeting a tile counted by $B$. A generic remaining line gives three good intervals filling $C_i$, and only integral lengths elsewhere. This gives the asserted integer gaps and margins.
+Finally, for each $i$ take lines with the other coordinates in $\prod_{j\ne i}C_j$. Their parameter measure is $K/2$. The integral of their length in good cubes is at least $K-O(d^3)$. Since those lengths are multiples of $2/3$ bounded by two, all but $O(d^3)$ parameter measure have length two in good cubes. Exclude also the $O(d^2)$ parameter measure meeting a tile counted by $B$. Also exclude the lines meeting a nongood cube of side $2/3$. Their parameter measure is at most $3/2$ times the volume of those cubes, hence $O(d^3)$. A generic remaining line gives three good intervals filling $C_i$, and only integral lengths elsewhere. This gives the asserted integer gaps and margins.
 
 ## Audit and scope
 

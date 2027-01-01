@@ -5,14 +5,14 @@
 $$
  \boxed{\displaystyle
  \liminf_{d\to\infty}\frac{c(d)-3^d}{d\,2^d}
- \ \ge\ \frac12\log_2(5/3).}
+ \ \ge\ \frac12.}
 $$
 
-This is a lower bound for [Erdős 769](https://www.erdosproblems.com/769). The overall growth rate of the cutoff remains open. The constant on the right is approximately $0.36848$.
+This is a lower bound for [Erdős 769](https://www.erdosproblems.com/769). The overall growth rate of the cutoff remains open.
 
 ## Stronger statement about attainable counts
 
-Fix any $0<\lambda<\frac12\log_2(5/3)$ and set $F=3^d$, $K=2^d$. For sufficiently large $d$ depending on $\lambda$, consider
+Fix any $0<\lambda<\frac12$ and set $F=3^d$, $K=2^d$. For sufficiently large $d$ depending on $\lambda$, consider
 
 $$
                       1\le n\le F+\lambda d K .
@@ -32,7 +32,7 @@ If all sides are reciprocal powers of two, the volume congruence gives the first
 The following is the order of the argument. The scale is selected only once. A later change of units does not alter the tile count.
 
 1. The [two-scale proof](sharpened.md) uses the [initial section lemmas](README.md). It forces active volume $(1+o(1))K$ at the selected scale for any such sequence of exceptional dissections. The [area-four lemma](error-term.md#2-a-rigid-planar-section) and [weighted slice estimate](exact.md#3-multiple-large-tiles-force-many-small-ones) control the other sizes. The arithmetic estimates in [the gap proof](next.md) explain the extension from $n< F$ to $n\le(1+o(1))F$.
-2. The [support argument](support.md) shows that the active volume in sizes other than $2/3,4/3$ is polynomial in $d$. A bound on the multiplicity of a maximum tile applies after magnification by three. It is here that we use $1-2\lambda>\log_2(6/5)$. Almost all the standard cubes are in a product of coordinate supports of length two.
+2. The [support argument](support.md) shows that the active volume in sizes other than $2/3,4/3$ is polynomial in $d$. After magnification by $3/2$, fewer than $d2^{d-1}$ tiles have nonintegral sides. This uses $\lambda<1/2$. Almost all the standard cubes are in a product of coordinate supports of length two.
 3. [Repeated doubling](doubling.md) rules out every side except powers of two and powers of two divided by three. Its three-slice argument excludes the first possible appearance of the numerator five.
 4. [Containment and compression](compression.md) show that precisely the tiles in the second class fill the product. After closing its gaps and scaling by $3/2$, they have power-of-two sides and total volume $F$. The tiles in the first class fill the remaining volume $S^d-K$, where $S$ is the selected ambient side, a power of two.
 
