@@ -16,6 +16,7 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 ## [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md)
 
 - [Why line sections alone lose the upper part of a scale](problems/erdos-769/attempts/line-sections.md)
+- [Why the planar estimate stops at eight](problems/erdos-769/attempts/nine-dyadic.md)
 
 ## [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md)
 

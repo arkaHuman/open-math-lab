@@ -1,0 +1,2 @@
+16x28 cells, 16 squares, A=25/2, z=5/4, A/z^2=8
+20x28 cells, 46 squares, A=75/16, z=3/4, A/z^2=25/3
