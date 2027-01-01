@@ -6,6 +6,7 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 
 ## [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md)
 
+- [A pair at distance three can expose very few extra ranks](problems/a371823/attempts/distance-three.md)
 - [Positive density alone cannot force distinct two-deletion patterns](problems/a371823/attempts/positive-density.md)
 
 ## [A402716 · All minimizing graphs](problems/a402716/README.md)
