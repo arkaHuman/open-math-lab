@@ -37,6 +37,10 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 - [Reconstructing a coloring from a seven-vertex neighborhood](problems/ramsey-k2/attempts/order27-neighborhood.md)
 - [Testing cyclic sums beyond the Ramsey table](problems/ramsey-k2/attempts/row12-sums.md)
 
+## [Distinct patterns in uniform random permutations](problems/random-patterns/README.md)
+
+- [Two ways a pointwise estimate fails at small densities](problems/random-patterns/attempts/empty-and-sparse.md)
+
 ## [TOPP 44 · Coloring great circles](problems/topp-44/README.md)
 
 - [Deleting the added circles in TOPP 44](problems/topp-44/attempts/deleting-circles.md)
