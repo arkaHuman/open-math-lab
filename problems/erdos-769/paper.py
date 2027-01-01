@@ -39,6 +39,40 @@ def corner_example(c):
     c.line(446, 142, 450, 146)
 
 
+def obstruction(c):
+    """Use the checked quarter-unit certificate in the argument on page 19."""
+    from check_nine import EIGHT
+
+    colors = {4: HexColor("#FFFFFF"), 5: TINT, 6: HexColor("#E2E8EE")}
+    c.setLineWidth(0.7)
+    c.setStrokeColor(INK)
+    for line in EIGHT.splitlines()[1:]:
+        x, y, side = map(int, line.split())
+        c.setFillColor(colors[side])
+        c.rect(88+7*x, 82+7*y, 7*side, 7*side, fill=1, stroke=1)
+        c.setFillColor(INK)
+        c.setFont("Helvetica", 9)
+        c.drawCentredString(88+7*(x+side/2), 79+7*(y+side/2), str(side))
+    c.setFillColor(TEAL)
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(237, 246, "A PLANE WITH EIGHT BAD SQUARES")
+    c.setFont("Helvetica", 10)
+    c.setFillColor(INK)
+    c.drawString(237, 222, "All labels give side lengths in quarter units.")
+    for k, (side, description) in enumerate([
+        (5, "Eight bad squares of side 5/4"),
+        (6, "Six permitted squares of side 3/2"),
+        (4, "Two unit squares"),
+    ]):
+        y = 190 - 23*k
+        c.setFillColor(colors[side])
+        c.rect(237, y-1, 10, 10, fill=1, stroke=1)
+        c.setFillColor(INK)
+        c.drawString(256, y, description)
+    c.drawString(237, 109, "The two blocks span a total vertical length of 5,")
+    c.drawString(237, 95, "four times the shortest active side.")
+
+
 def furniture(number, total):
     result = BytesIO()
     c = canvas.Canvas(result, pagesize=(612, 792), invariant=1)
@@ -56,6 +90,8 @@ def furniture(number, total):
     c.drawString(66, 32, "Research draft for review     /     1 January 2027")
     if number == 1:
         corner_example(c)
+    elif number == 19 and total == 21:
+        obstruction(c)
     c.save()
     result.seek(0)
     return PdfReader(result).pages[0]
