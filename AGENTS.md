@@ -10,7 +10,7 @@ Start with [the problem index](INDEX.md), [contributing](CONTRIBUTING.md) and th
 
 ## While working
 
-- Put an attempt in problems/<slug>/attempts/<short-name>.md using the [attempt template](templates/attempt.md). Include enough information to reproduce the obstruction. If it becomes a proof, preserve the failure and link the fix.
+- Put an attempt in `problems/<slug>/attempts/<short-name>.md` using the [attempt template](templates/attempt.md). Include enough information to reproduce the obstruction. If it becomes a proof, preserve the failure and link the fix.
 - Put proofs, standalone checkers and compact certificates beside the project README. Use exact arithmetic where possible. Record software versions, seeds, command lines, and the precise domain tested. Keep large search caches and build outputs out of Git.
 - Commit one logical change at a time, for example a statement, a counterexample, a checker, then a reviewed argument. Coordinate remote writes with the contributor. Do not publish, open a pull request or contact a researcher without authorization.
 - Avoid editing another researcher's active files. Do not weaken an existing theorem or change an expected output merely to make a check pass.
