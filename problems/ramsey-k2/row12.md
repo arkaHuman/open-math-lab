@@ -17,7 +17,7 @@ The three remaining intervals each require testing just one order to decide betw
 
 ## Positive certificates
 
-Run `python3 -B row12.py` in this directory, with assertions enabled. The [standalone checker](row12.py) constructs eight graphs, verifies symmetry, drops all loops and recounts common neighbors of both colors on all pairs. The printed lower bound is one more than the order of each graph. The expected maxima in table order are $(3,12),(4,12),(5,12),(4,13),(5,13),(3,14),(4,14),(5,14)$.
+Run `python3 -B row12.py` in this directory, with assertions enabled. The [standalone checker](row12.py) constructs the eight graphs below and the [order-26 lower graph](order27.md), verifies symmetry, drops all loops and recounts common neighbors of both colors on all pairs. The printed lower bound is one more than the order of each graph. After the separate (3,15) check, the expected maxima in table order are $(3,12),(4,12),(5,12),(4,13),(5,13),(3,14),(4,14),(5,14)$.
 
 * The 27-, 30- and 32-vertex examples use masks giving the red neighbors of the first vertex in each orbit. Moving by an offset in an orbit translates the mask by that offset simultaneously within all orbits.
 * For $(6,13),(5,14),(6,14),(6,15)$, the red edges are precisely the distinct pairs whose sum modulo the order belongs to the given set. For instance the 33-vertex set is $\{0,1,2,3,4,6,8,13,16,19,23,27,28\}$. A direct count suffices, even when cyclic difference graphs fail.

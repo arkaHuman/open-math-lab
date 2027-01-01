@@ -71,7 +71,7 @@ The Lean project contains equivalences, restricted lower bounds and failed const
 
 Find the ordinary Ramsey numbers for pairs of complete bipartite graphs with two vertices on one side.
 
-Six candidate exact values in rows 12 to 15 and three narrowed intervals. Seven values in rows 10 and 11, including a prior coloring.
+Seven candidate exact values in rows 12 to 15 and three narrowed intervals. Seven values in rows 10 and 11, including a prior coloring.
 
 [Source](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22)
 

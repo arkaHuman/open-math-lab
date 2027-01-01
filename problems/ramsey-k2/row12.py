@@ -99,6 +99,7 @@ def check_norms():
 def main():
     if not __debug__:
         raise RuntimeError('Enable Python assertions')
+    check(3, 15, 26, blocks(13, [2728128, 16813217]))
     check(4, 13, 27, blocks(9, [28052016, 50436225, 67639641]))
     check(5, 13, 30, blocks(10, [76577872, 170009537, 812163217]))
     check(6, 13, 33, cyclic(33, [0,1,2,3,4,6,8,13,16,19,23,27,28]))
