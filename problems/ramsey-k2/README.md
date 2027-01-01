@@ -2,11 +2,11 @@
 
 Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edges color every unordered pair of distinct vertices. We seek the least order at which red necessarily contains $K_{2,s}$ or blue contains $K_{2,t}$ as ordinary subgraphs.
 
-**[Paper (PDF)](output/pdf/ramsey.pdf)** · [Review the nine claims](REVIEW.md) · [Download the graphs](nine.g6) · [Standalone checker](check_g6.py) · [Report an issue](https://github.com/arkaHuman/open-math-lab/issues/new/choose)
+**[aiXiv preprint](https://aixiv.online/abs/2701.00060)** · [Paper (PDF)](output/pdf/ramsey.pdf) · [Review the nine claims](REVIEW.md) · [Download the graphs](nine.g6) · [Standalone checker](check_g6.py) · [Report an issue](https://github.com/arkaHuman/open-math-lab/issues/new/choose)
 
 ## Paper and verification
 
-[*Nine Exact Ramsey Numbers for Complete Bipartite Graphs*](output/pdf/ramsey.pdf) collects the nine candidate proofs. Arka Mandal organized the project. OpenAI Codex agents did the mathematics, coding and writing. The [research summary](process.md) records the approach and its limits. The [verification snapshot](https://github.com/arkaHuman/open-math-lab/tree/80db54eda8ef3bdfbcd55de22fbdaeecddff5dff/problems/ramsey-k2) fixes the data and programs used in the paper.
+[*Nine Exact Ramsey Numbers for Complete Bipartite Graphs*](output/pdf/ramsey.pdf) collects the nine candidate proofs. [aiXiv 2701.00060](https://aixiv.online/abs/2701.00060) was posted on 1 January 2027. [BibTeX](https://aixiv.online/bibtex/2701.00060) and [version 1 sources](https://aixiv.online/src/2701.00060v1) are available. Arka Mandal organized the project. OpenAI Codex agents did the mathematics, coding and writing. The [research summary](process.md) records the approach and its limits. The [verification snapshot](https://github.com/arkaHuman/open-math-lab/tree/80db54eda8ef3bdfbcd55de22fbdaeecddff5dff/problems/ramsey-k2) fixes the data and programs used in the paper.
 
 The [LaTeX source](ramsey.tex) includes [the lower bounds](construct.tex), [the order-29 proof](order29.tex), [the order-27 enumeration](order27.tex) and [the figure](planes.pdf). To rebuild the paper from this directory run the following with Tectonic.
 

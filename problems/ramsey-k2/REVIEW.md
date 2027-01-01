@@ -98,8 +98,16 @@ reproduction instructions.
 
 ## Publication and independent review
 
-These notes and certificates are public on GitHub. They have not been
-submitted by this project to a journal or posted as a separate preprint.
+Arka Mandal organized the project. OpenAI Codex agents developed the proofs, wrote the programs and drafted [*Nine Exact Ramsey Numbers for Complete Bipartite Graphs*](https://aixiv.online/abs/2701.00060). Version 1 was posted on 1 January 2027 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [research summary](process.md) describes the contributions and limitations. No private sessions were published. Independent human review is pending.
+
+The [PDF](https://aixiv.online/pdf/2701.00060v1) and [LaTeX archive](https://aixiv.online/src/2701.00060v1) can be checked against the following SHA-256 digests. The archive's digest is the one in aiXiv's timestamped record.
+
+    d21e0118246bde24832c171cb7381fffc55a8ff6ba6c8dde34373336a68f4967  ramsey.pdf
+    e0dce8b7b2fee5c381b2884a830dceeb6d2ca8ad0111668738b7e02e8d0d9aef  ramsey.zip
+
+The [verification files](https://github.com/arkaHuman/open-math-lab/tree/80db54eda8ef3bdfbcd55de22fbdaeecddff5dff/problems/ramsey-k2) and the [paper source](https://github.com/arkaHuman/open-math-lab/tree/135909c/problems/ramsey-k2) have separate revisions so that new experiments do not change the record for this version.
+
+This project has made no journal submission.
 The [Electronic Journal of Combinatorics](https://www.combinatorics.org/ojs/index.php/eljc/about)
 offers external refereeing and describes how authors must personally
 check AI-assisted arguments and sources. Its [submission rules](https://www.combinatorics.org/ojs/index.php/eljc/about/submissions)
