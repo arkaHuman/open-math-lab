@@ -4,6 +4,10 @@
 
 A failed approach can disprove a proposed lemma or rule out a search space. It rarely settles the original question. Each note records the scope of its evidence.
 
+## [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md)
+
+- [Positive density alone cannot force distinct two-deletion patterns](problems/a371823/attempts/positive-density.md)
+
 ## [A402716 · All minimizing graphs](problems/a402716/README.md)
 
 - [Losing terms while trying to count them twice](problems/a402716/attempts/double-counting.md)

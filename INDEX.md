@@ -6,6 +6,7 @@ Each status describes this repository's progress. A candidate still needs extern
 
 | Problem | Status | Next investigation |
 | --- | --- | --- |
+| [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md) | Partial result | Is the limiting density greater than 7/8, or can one directly exclude the remaining close pairs? |
 | [A402716 · All minimizing graphs](problems/a402716/README.md) | Candidate proof | Audit the disjoint count on page 3 or independently enumerate the small cases. |
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
 | [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md) | Open | Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison. |
@@ -23,6 +24,14 @@ These are links between ideas or methods. None by itself implies a reduction or 
 - [ramsey-k2](problems/ramsey-k2/README.md) ↔ [topp-44](problems/topp-44/README.md) — Both use coloring constraints. The Ramsey host has colored edges. Great-circle graphs have colored vertices. A certificate for one cannot be used directly for the other.
 
 ## Questions and progress
+
+### [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md)
+
+In each greedy row of length n ≥ 7, do all pairs of deletions give different patterns?
+
+A positive limit for the normalized total pattern count implies at most O(n) missing two-deletion patterns. Exact equality remains open.
+
+[Source](https://oeis.org/A371823)
 
 ### [A402716 · All minimizing graphs](problems/a402716/README.md)
 
