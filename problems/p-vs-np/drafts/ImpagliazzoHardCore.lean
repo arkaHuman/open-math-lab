@@ -1,7 +1,43 @@
 import Mathlib
 
 /-!
-# Hard-core lemma (draft header, replaced below)
+# Impagliazzo's hard-core lemma, finite counting form
+
+Let `X` be a finite set of inputs, `f : X → Bool` a target function and `𝒞 : Set (X → Bool)`
+an arbitrary class of functions. A *measure* is a weight `μ x ∈ [0, 1]` on every input; its
+density is `(∑ μ) / |X|`. The advantage of `g` on `μ` is `adv f g μ = ∑ x, μ x * (±1)`, with
+`+1` where `g x = f x` and `-1` elsewhere.
+
+Main results (namespace `PvsNP.HardCoreLemma`):
+
+* `pot_add_le`, `potential_cons_le`: the one-step potential inequality.
+* `exists_low_density`: termination of boosting.
+* `exists_majority` (boosting theorem): if `0 < ε`, `0 < δ` and on every measure of density at
+  least `δ` some member of `𝒞` has advantage at least `ε` (`WeakLearnable`), then there is a
+  list of at most `1 / (ε δ) ^ 2` functions from `𝒞` whose majority vote `maj` agrees with
+  `f` on more than `(1 - δ) |X|` inputs.
+* `exists_hardCore` (the hard-core lemma proper, the contrapositive): if every such majority
+  agrees with `f` on at most `(1 - δ) |X|` inputs, there is a measure of density at least `δ`
+  on which every member of `𝒞` has advantage less than `ε` (`IsHardCore`).
+* `isHardCore_setMeasure_iff`, `eq_setMeasure_of_zero_one`: `{0,1}`-valued measures are sets,
+  and what a hard-core set means in counting terms.
+* Sanity checks: `weakLearnable_of_mem` (the weak-learner hypothesis holds when `f ∈ 𝒞`) and
+  `exists_hardCore_id_const` (the hardness hypothesis holds for the identity on `Bool`
+  against constant functions).
+
+Proof idea (boosting). Keep a list of votes with margins `m x = #right - #wrong` and use the
+measure `μ x = cap γ (m x)`, with `γ = ε δ`: `1` for `m ≤ 0`, then linear down to `0` at
+`m = 1 / γ`. If `μ` has density below `δ`, all inputs with `m ≤ 0` (weight `1`) number fewer
+than `δ |X|`, so the majority is right elsewhere. Otherwise add a vote `g` with advantage
+`≥ ε` on `μ`. The potential `∑ x, pot γ (m x)` (with `pot` a piecewise-quadratic function
+whose slope is `-2 γ cap γ`) starts at `|X|`, stays `≥ 0`, and drops by at least
+`2 γ ε δ |X| - γ ^ 2 |X| = (ε δ) ^ 2 |X|` per round, so there are at most `1 / (ε δ) ^ 2`
+rounds.
+
+Not proved here: the version with a hard-core *set* of size `δ |X|` obtained from a measure
+by random sampling, and any circuit-size statement (the overhead of a majority gate,
+applications such as Yao's XOR lemma). The statement is purely combinatorial, for an
+arbitrary class `𝒞`; it says nothing about P versus NP.
 -/
 
 open Finset
@@ -371,5 +407,113 @@ theorem exists_hardCore [Nonempty X] (hε : 0 < ε) (hδ : 0 < δ)
   exact absurd (hhard gs hgs hlen) (not_le.2 hcount)
 
 end Boosting
+
+/-! ## `{0,1}`-valued measures are sets -/
+
+section Sets
+
+variable [Fintype X] [DecidableEq X]
+
+/-- The `{0,1}`-valued measure of a set `S` of inputs. -/
+def setMeasure (S : Finset X) (x : X) : ℝ := if x ∈ S then 1 else 0
+
+/-- The measure of a set is a measure. -/
+theorem isMeasure_setMeasure (S : Finset X) : IsMeasure (setMeasure S) := fun x => by
+  unfold setMeasure
+  split_ifs <;> norm_num
+
+/-- The total weight of the measure of a set is its size. -/
+theorem sum_setMeasure (S : Finset X) : ∑ x, setMeasure S x = #S := by
+  simp [setMeasure]
+
+/-- The advantage of `g` on the measure of a set `S`: the number of inputs of `S` on which `g`
+agrees with `f`, minus the number on which it disagrees. -/
+theorem adv_setMeasure (f g : X → Bool) (S : Finset X) :
+    adv f g (setMeasure S) = #{x ∈ S | g x = f x} - #{x ∈ S | ¬ g x = f x} := by
+  unfold adv setMeasure corr
+  simp only [ite_mul, one_mul, zero_mul]
+  rw [← sum_filter, sum_ite, sum_const, sum_const, filter_filter, filter_filter]
+  simp only [nsmul_eq_mul, mul_one, mul_neg]
+  have h1 : ({x | x ∈ S ∧ g x = f x} : Finset X) = {x ∈ S | g x = f x} := by
+    ext x; simp
+  have h2 : ({x | x ∈ S ∧ ¬ g x = f x} : Finset X) = {x ∈ S | ¬ g x = f x} := by
+    ext x; simp
+  rw [h1, h2]
+  ring
+
+/-- Every `{0,1}`-valued measure is the measure of a set. -/
+theorem eq_setMeasure_of_zero_one {μ : X → ℝ} (h : ∀ x, μ x = 0 ∨ μ x = 1) :
+    μ = setMeasure {x | μ x = 1} := by
+  funext x
+  rcases h x with hx | hx <;> simp [setMeasure, hx]
+
+/-- **Hard-core sets.** The measure of a set `S` is hard-core exactly when `S` has at least
+`δ |X|` elements and every member of `𝒞` is right on `S` at most `ε |S|` more often than it
+is wrong. -/
+theorem isHardCore_setMeasure_iff (𝒞 : Set (X → Bool)) (f : X → Bool) (ε δ : ℝ)
+    (S : Finset X) :
+    IsHardCore 𝒞 f ε δ (setMeasure S) ↔
+      δ * Fintype.card X ≤ #S ∧
+        ∀ g ∈ 𝒞, (#{x ∈ S | g x = f x} : ℝ) - #{x ∈ S | ¬ g x = f x} < ε * #S := by
+  simp only [IsHardCore, sum_setMeasure, adv_setMeasure, isMeasure_setMeasure, true_and]
+
+end Sets
+
+/-! ## Sanity checks: the hypotheses are satisfiable -/
+
+section Sanity
+
+variable [Fintype X]
+
+/-- If `f` itself is in the class, the weak-learner hypothesis holds for every `ε ≤ 1`. -/
+theorem weakLearnable_of_mem {𝒞 : Set (X → Bool)} {f : X → Bool} (hf : f ∈ 𝒞) {ε : ℝ}
+    (hε : ε ≤ 1) (δ : ℝ) : WeakLearnable 𝒞 f ε δ := by
+  intro μ hμ _
+  refine ⟨f, hf, ?_⟩
+  have h1 : adv f f μ = ∑ x, μ x := by simp [adv, corr_self]
+  have h2 : 0 ≤ ∑ x, μ x := sum_nonneg fun x _ => (hμ x).1
+  rw [h1]
+  nlinarith
+
+/-- The boosting theorem applies: with `f ∈ 𝒞` and `ε = δ = 1 / 2` it yields at most `16`
+functions whose majority is right on more than half of the inputs. -/
+example [Nonempty X] (f : X → Bool) :
+    ∃ gs : List (X → Bool), (∀ g ∈ gs, g ∈ ({f} : Set (X → Bool))) ∧
+      (gs.length : ℝ) * (1 / 2 * (1 / 2)) ^ 2 ≤ 1 ∧
+      (1 - 1 / 2) * Fintype.card X < (#{x | maj gs x = f x} : ℝ) :=
+  exists_majority (by norm_num) (by norm_num)
+    (weakLearnable_of_mem (Set.mem_singleton f) (by norm_num) _)
+
+/-- The class of constant functions on `Bool`. -/
+def constClass : Set (Bool → Bool) := {g | ∀ x y, g x = g y}
+
+/-- A majority of constant functions is constant. -/
+theorem maj_of_const {gs : List (Bool → Bool)} (h : ∀ g ∈ gs, g ∈ constClass) (x y : Bool) :
+    maj gs x = maj gs y := by
+  have : (gs.countP fun g => g x) = gs.countP fun g => g y :=
+    List.countP_congr fun g hg => by rw [h g hg x y]
+  simp only [maj, this]
+
+/-- A majority of constant functions agrees with the identity on at most one input. -/
+theorem card_maj_eq_id_le {gs : List (Bool → Bool)} (h : ∀ g ∈ gs, g ∈ constClass) :
+    #{x | maj gs x = id x} ≤ 1 := by
+  calc #{x | maj gs x = id x} ≤ #({maj gs true} : Finset Bool) :=
+        card_le_card fun x hx => by
+          have hx' : maj gs x = x := (mem_filter.1 hx).2
+          rw [mem_singleton, ← hx', maj_of_const h x true]
+    _ = 1 := card_singleton _
+
+/-- **The hard-core lemma applies nontrivially.** For the identity on `Bool` and the class of
+constant functions, the hardness hypothesis of `exists_hardCore` holds for every `δ ≤ 1 / 2`,
+so there is a hard-core measure of density at least `δ` for every `ε > 0`. -/
+theorem exists_hardCore_id_const {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) :
+    ∃ μ : Bool → ℝ, IsHardCore constClass id ε δ μ :=
+  exists_hardCore hε hδ fun gs hgs _ => by
+    have h1 : (#{x | maj gs x = id x} : ℝ) ≤ 1 := by exact_mod_cast card_maj_eq_id_le hgs
+    rw [Fintype.card_bool]
+    push_cast
+    linarith
+
+end Sanity
 
 end PvsNP.HardCoreLemma
