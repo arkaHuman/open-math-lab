@@ -14,6 +14,9 @@ def require(condition, data):
 def constants():
     # Bound the logarithm via integer powers. No floating-point logarithms.
     require(2**83 < F(4, 3)**200 and F(4, 3)**7 < 8, "gamma bounds")
+    # Section dimension and error rate in error-term.md.
+    require(3**1000 * 4**207 < 4**1000, "small-tile charge")
+    require(2**207 * 25**1000 < 3**207 * 23**1000, "large-tile fraction")
     for d in range(32, 201):
         p = d - 2
         t = 1 - 2 * F(3, 4)**p
@@ -90,6 +93,9 @@ def planar():
                 limit = F(1, 2) if area < 4 else F(2, 3) if area <= 6 else F(3, 4)
                 require(min(sides) <= limit, (area, inventory, q))
                 if area == 4:
+                    if min(sides) > F(1, 2):
+                        small, big = F(2, 3), F(4, 3)
+                        require(sorted(sides) in ([small]*9, [small]*5+[big]), inventory)
                     require(sum(s**(-30) for s in sides) >= 5*F(3, 2)**30, inventory)
         print(f"Grid {n}x{n} / {q}, minimum {minimum}/{q}: "
               f"{len(counts)} inventories, {sum(counts.values())} tilings")

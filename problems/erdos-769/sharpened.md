@@ -10,7 +10,7 @@ $$
  m_d=(1+o(1))3^d,\qquad \liminf_{d\to\infty} c(d)/3^d\ \ge\ 1.
 $$
 
-The corner construction from the first note gives $m_d\le 3^d-2^d+1$. The modular argument there gives $c(d)\ge m_d-1$, since all smaller counts are $1$ modulo $2^d-1$. Thus only the lower bound for $m_d$ needs proof. This sharpens the asymptotic coefficient of the geometric obstruction. It leaves open the growth of $c(d)$ above this scale.
+The [quantitative refinement](error-term.md) gives an exponentially smaller error term. The corner construction from the first note gives $m_d\le 3^d-2^d+1$. The modular argument there gives $c(d)\ge m_d-1$, since all smaller counts are $1$ modulo $2^d-1$. Thus only the lower bound for $m_d$ needs proof. This sharpens the asymptotic coefficient of the geometric obstruction. It leaves open the growth of $c(d)$ above this scale.
 
 Assume to the contrary that for some fixed $\epsilon>0$ there are dissections with an exceptional side and total tile count
 

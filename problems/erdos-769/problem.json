@@ -3,7 +3,7 @@
   "status": "partial",
   "source": "https://www.erdosproblems.com/769",
   "question": "How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?",
-  "progress": "Candidate asymptotic m_d ∼ 3^d for the first exceptional side, giving liminf c(d)/3^d ≥ 1. The general cutoff remains open.",
+  "progress": "Candidate bounds 3^d − O(2.76^d) ≤ m_d ≤ 3^d − 2^d + 1 for the first exceptional side, giving liminf c(d)/3^d ≥ 1. The general cutoff remains open.",
   "next": "Review the residue argument and entropy estimates. How close is the corner construction to the exact minimum?",
   "related": {
     "a371823": "Both arguments bound counts using entropy. The cube proof conditions on the other coordinates, while the permutation proof encodes subsequence masks with a prefix code."

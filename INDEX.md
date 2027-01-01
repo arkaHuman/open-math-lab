@@ -47,7 +47,7 @@ The minimum was known. Our draft classifies equality, including seven extra grap
 
 How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?
 
-Candidate asymptotic m_d ∼ 3^d for the first exceptional side, giving liminf c(d)/3^d ≥ 1. The general cutoff remains open.
+Candidate bounds 3^d − O(2.76^d) ≤ m_d ≤ 3^d − 2^d + 1 for the first exceptional side, giving liminf c(d)/3^d ≥ 1. The general cutoff remains open.
 
 [Source](https://www.erdosproblems.com/769)
 
