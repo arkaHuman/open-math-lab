@@ -1,0 +1,15 @@
+(4,13): lower 28, 351 pairs, maxima 3 12
+(5,13): lower 31, 435 pairs, maxima 4 12
+(6,13): lower 34, 528 pairs, maxima 5 12
+(5,14): lower 32, 465 pairs, maxima 4 13
+(6,14): lower 35, 561 pairs, maxima 5 13
+(4,15): lower 32, 465 pairs, maxima 3 14
+(5,15): lower 33, 496 pairs, maxima 4 14
+(6,15): lower 36, 595 pairs, maxima 5 14
+(5,13): upper 31 by degree gap 10 to 12
+(6,13): upper 34 by degree gap 11 to 15
+(5,14): upper 33 by degree gap 9 to 14
+(4,15): upper 32 by degree gap 7 to 13
+(6,15): upper 37 by degree gap 12 to 15
+Packing bounds at orders 28 and 35 checked
+Order 35: nonsquare norms for m = 1 through 34
