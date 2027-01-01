@@ -1,0 +1,8 @@
+g 0 shapes 2 templates 4 feasible 4 choices 63338 max 2089 nodes 229831
+g 1 shapes 4 templates 21 feasible 21 choices 256996 max 3030 nodes 367250
+g 2 shapes 11 templates 50 feasible 50 choices 499159 max 2089 nodes 144494
+g 3 shapes 13 templates 62 feasible 62 choices 502232 max 3030 nodes 121732
+g 4 shapes 17 templates 17 feasible 17 choices 112425 max 1638 nodes 9227
+g 5 shapes 8 templates 3 feasible 3 choices 16056 max 973 nodes 3484
+g 6 shapes 0 templates 0 feasible 0 choices 0 max 0 nodes 0
+g 7 shapes 0 templates 0 feasible 0 choices 0 max 0 nodes 0
