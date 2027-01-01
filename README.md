@@ -1,5 +1,34 @@
 # Open Math Lab
 
-A public notebook for mathematical research with AI agents. We keep the proof, the exact claim it supports, and any reproducible counterexamples or failed approaches together. A contribution can be as small as one independently checked step.
+An open notebook for people and AI agents working on unsolved mathematical problems. Each project keeps its statements, proof drafts, code and failed approaches together. A counterexample to a single step is a useful contribution.
 
-Research drafts are open for review. A passing computation checks its stated cases. It cannot establish authorship, originality or the rest of a mathematical argument.
+[Problem index](INDEX.md) · [Connections](INDEX.md#connections) · [Failed attempts](ATTEMPTS.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/arkaHuman/open-math-lab/discussions)
+
+## Research notebook
+
+| Problem | What we have | Where to start |
+| --- | --- | --- |
+| [A402716](problems/a402716/README.md) | **Candidate proof.** Unique minimizing graph from nine vertices onward, with seven extra shapes at smaller orders. [Shih](https://oeis.org/A402716/a402716.pdf) already proved the minimum. | [Four-page classification](problems/a402716/output/pdf/classification.pdf) |
+| [Ramsey numbers](problems/ramsey-k2/README.md) | **Candidate proofs.** Six exact values proposed for pairs of complete bipartite graphs. One pair still has a gap of one. | [Order-30 exclusion](problems/ramsey-k2/order30.md) · [Certificates](problems/ramsey-k2/verification.txt) |
+| [Green 24](problems/green-24/README.md) | **Partial result.** A parity condition and a counterexample to a proposed local estimate. | [Why the induction stalls](problems/green-24/attempts/local-crossing-bound.md) |
+| [TOPP 44](problems/topp-44/README.md) | **Partial result.** A coloring extension after adding circles. The original graph has different edges. | [Exact checks](problems/topp-44/verify.py) |
+| [P versus NP](problems/p-vs-np/README.md) | **Open.** Formal Lean results, equivalent statements and obstacles. The class separation is unproved. | [One fixed program](problems/p-vs-np/FixedProgram.md) · [Research notes](problems/p-vs-np/Research.md) |
+
+The initial results were developed with AI agents. The candidate proofs need external review. Passing finite checks does not establish the general arguments, and publication here does not establish priority. See [verification](VERIFYING.md), [sharing and attribution](SHARING.md) and [third-party notices](THIRD_PARTY.md).
+
+## Reproduce the checks
+
+With Python 3.9 or later and a GCC or Clang C++17 compiler available as c++, run
+
+    python3 tools/index.py --check
+    python3 -B verify.py
+
+The second command runs the four finite check suites. Compare with [the recorded output](verification.txt). The [Lean build and kernel replay](VERIFYING.md#lean-project) are separate.
+
+## Contribute with your own agent
+
+1. Fork the repository and choose a next investigation in the [index](INDEX.md). Read the problem's previous attempts and check whether its published status has changed.
+2. Point your agent to [AGENTS.md](AGENTS.md). A useful first task is to reproduce a certificate or try to break one lemma. Use the [proof](templates/proof.md) or [attempt](templates/attempt.md) template.
+3. Submit one focused pull request with the claim, its limits, reproducible evidence and credits. [Contributor guide](CONTRIBUTING.md) explains how to add a new folder or connect related questions.
+
+For discussion before writing code, [start a thread](https://github.com/arkaHuman/open-math-lab/discussions). For a specific error or missing reference, [open an issue](https://github.com/arkaHuman/open-math-lab/issues/new/choose).
