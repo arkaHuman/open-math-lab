@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <ctime>
+#include <cstdlib>
 #include <iostream>
 #include <set>
 #include <string>
@@ -108,7 +109,7 @@ void run(int i){
             blocks[3][3]=a;
             if(!ok(3,3)||!ok(0,3)||!ok(1,3)||!ok(2,3))continue;
             tested[3]++;
-            cout<<"FOUND\n";
+            cout<<"\nFOUND\n";
             for(auto row:blocks){for(int v:row)cout<<v<<' ';cout<<'\n';}
             exit(0);
         }
@@ -125,7 +126,7 @@ int main(int argc,char **argv){
             deg[i]=0;
             for(int v:quot[i]){cout<<v;deg[i]+=v;}
         }
-        cout<<flush;
+        cout<<' '<<flush;
         run(0);
         for(auto x:tested)cout<<' '<<x;
         cout<<endl;
