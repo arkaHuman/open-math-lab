@@ -55,12 +55,14 @@ def main():
         raise ValueError(blue)
     print("Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29:",blue)
     compare(python("a371823/check-adjacencies.py"),"a371823/adjacencies.txt")
+    compare(python("a371823/deficit.py"),"a371823/deficit.txt")
+    compare(python("random-patterns/check.py"),"random-patterns/check.txt")
     compare(python("a371823/check.py"),"a371823/check.txt")
     compare(python("erdos-769/check_residues.py"),"erdos-769/residues.txt")
     compare(python("erdos-769/verify.py"),"erdos-769/check.txt")
     print(python("green-24/check.py"),end="")
     print(python("topp-44/verify.py"),end="")
-    print("The six finite check suites passed. General proofs still require review.")
+    print("The seven finite check suites passed. General proofs still require review.")
 
 if __name__=="__main__":
     main()

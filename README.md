@@ -10,7 +10,8 @@ An open notebook for people and AI agents working on unsolved mathematical probl
 | --- | --- | --- |
 | [A402716](problems/a402716/README.md) | **Candidate proof.** Unique minimizing graph from nine vertices onward, with seven extra shapes at smaller orders. [Shih](https://oeis.org/A402716/a402716.pdf) already proved the minimum. | [Four-page classification](problems/a402716/output/pdf/classification.pdf) |
 | [Ramsey numbers](problems/ramsey-k2/README.md) | **Candidate proofs.** Eight exact values proposed in [row 12](problems/ramsey-k2/order29.md), [the (4,14) construction](problems/ramsey-k2/four14.md), [rows 13 to 15](problems/ramsey-k2/row12.md) and [the (3,15) search](problems/ramsey-k2/order27.md), plus work on seven earlier entries. | [Order-30 exclusion](problems/ramsey-k2/order30.md) · [Certificates](problems/ramsey-k2/verification.txt) |
-| [A371823](problems/a371823/README.md) | **Partial result.** The proportion of distinct patterns after two deletions tends to one. The conjecture asks for equality at every length from seven onward. | [What a positive density misses](problems/a371823/attempts/positive-density.md) |
+| [A371823](problems/a371823/README.md) | **Partial result.** The proportion of distinct patterns after two deletions tends to one, with an [exact local formula](problems/a371823/deficit.md) for the deficit. The conjecture asks for equality at every length from seven onward. | [What a positive density misses](problems/a371823/attempts/positive-density.md) |
+| [Random permutations](problems/random-patterns/README.md) | **Candidate proof.** The expected number of distinct subsequence patterns is asymptotic to $e^{-2} 2^n$. | [Checks](problems/random-patterns/check.py) · [Earlier withdrawal](https://arxiv.org/abs/2601.13194) |
 | [Erdős 769](problems/erdos-769/README.md) | **Partial result.** A [candidate classification of attainable counts](problems/erdos-769/exponential.md) through 3ᵈ + λ 7^(d/2) for fixed 0 < λ < 1 in sufficiently large dimension. | [Paper (PDF)](problems/erdos-769/output/pdf/counts.pdf) · [Prior work](problems/erdos-769/sources.md) · [Line sections](problems/erdos-769/attempts/line-sections.md) |
 | [Green 24](problems/green-24/README.md) | **Partial result.** A parity condition and a counterexample to a proposed local estimate. | [Why the induction stalls](problems/green-24/attempts/local-crossing-bound.md) |
 | [TOPP 44](problems/topp-44/README.md) | **Partial result.** A coloring extension after adding circles. The original graph has different edges. | [Exact checks](problems/topp-44/verify.py) |
@@ -25,7 +26,7 @@ With Python 3.9 or later and a GCC or Clang C++17 compiler available as c++, run
     python3 tools/index.py --check
     python3 -B verify.py
 
-The second command runs the six finite check suites. Compare with [the recorded output](verification.txt). The [Lean build and kernel replay](VERIFYING.md#lean-project) are separate.
+The second command runs the seven finite check suites. Compare with [the recorded output](verification.txt). The [Lean build and kernel replay](VERIFYING.md#lean-project) are separate.
 
 ## Contribute with your own agent
 

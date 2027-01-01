@@ -21,6 +21,8 @@ Reproduced ramsey-k2/row12.txt
 Reproduced ramsey-k2/defect.txt
 Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29: 12
 Reproduced a371823/adjacencies.txt
+Reproduced a371823/deficit.txt
+Reproduced random-patterns/check.txt
 Reproduced a371823/check.txt
 Reproduced erdos-769/residues.txt
 Reproduced erdos-769/check.txt
@@ -35,4 +37,4 @@ n= 7: four tests of  35 circles,   9520 edges checked
 n=13: four tests of  65 circles,  33280 edges checked
 n=26: four tests of 130 circles, 134160 edges checked
 n=50: four tests of 250 circles, 498000 edges checked
-The six finite check suites passed. General proofs still require review.
+The seven finite check suites passed. General proofs still require review.

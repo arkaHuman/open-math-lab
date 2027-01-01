@@ -24,6 +24,9 @@ Compare the printed summary with [verification.txt](verification.txt). This comp
 
 Individual commands from the root include
 
+    python3 -B problems/random-patterns/check.py
+    python3 -B problems/a371823/deficit.py
+    python3 -B problems/ramsey-k2/four14.py
     python3 -B problems/a371823/check.py
     python3 -B problems/a371823/check-adjacencies.py
     python3 -B problems/erdos-769/verify.py
