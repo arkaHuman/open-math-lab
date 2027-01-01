@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,xcolor,geometry,hyperref}
+\geometry{letterpaper,left=0.91in,right=0.91in,top=0.96in,bottom=0.94in}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{122C40}
+\definecolor{accent}{HTML}{006F70}
+\definecolor{mist}{HTML}{ECF6F4}
+\definecolor{muted}{HTML}{405C6D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={The first attainable counts in high-dimensional cube dissections}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\lead}[1]{\par\textbf{\color{accent}#1}\enspace}
+\newcommand{\chaptertitle}[2]{\newpage\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{5pt}{\sffamily\small\bfseries\color{accent}#1\par}\vspace{1pt}{\Large\bfseries #2\par}\vspace{2pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\begin{document}
+\color{ink}
+{\sffamily\small\bfseries\color{accent}CANDIDATE THEOREM \quad / \quad ERD\H OS PROBLEM 769\par}
+\vspace{8pt}
+{\fontsize{24}{28}\selectfont\bfseries The first attainable counts in\\high-dimensional cube dissections\par}
+\vspace{5pt}
+{\sffamily\small\color{muted}Open Math Lab \quad $\cdot$ \quad 1 January 2027 \quad $\cdot$ \quad AI-assisted research draft\par}
+\vspace{6pt}
+A dissection of the unit $d$-cube is a finite tiling by homothetic cubes, with arbitrary positive real side lengths. Write $c(d)$ for the first integer from which every tile count occurs. Use half-open boxes so each point is covered once. Allowing the trivial count one makes no difference to the cutoff. Put
+\[
+             K=2^d,\qquad F=3^d,\qquad M=F-K+1.
+\]
+\boxnote{\textbf{Theorem.} Fix $0<\lambda<1$. For all sufficiently large $d$, the attainable counts at most $F+\lambda 6^{d/2}$ are precisely the terms in that range of
+\[
+                    1+j(K-1),\qquad M+j(K-1)
+                    \quad(j=0,1,2,\ldots).
+\]
+The least count with a side outside $\{2^{-j}:j\ge0\}$ is $M$. Up to symmetries its dissection is unique. In particular
+\[
+                  \liminf_{d\to\infty}\frac{c(d)-3^d}{6^{d/2}}\ge1 .
+\]}
+\lead{Constructions.} Split each edge in thirds. Merge the $2^d$ little cubes of a corner block into one cube of side $2/3$. This gives $M$. Starting either here or with one cube, bisect all edges of a single tile repeatedly. Each step adds $K-1$ tiles.
+
+\lead{Question and prior work.} The \href{https://www.erdosproblems.com/769}{Erd\H os problem} asks for good bounds on $c(d)$. We build on the active-volume scaling and projection method in \href{https://github.com/Ivaj1/erdos-769-cube-dissection/blob/30ecd0e056ec1555bc4bd72f2b88ffd31f0f47f9/informe.txt}{Ivaj's December 2026 note}, which proposes $c(d)\ge\lceil 3^d/18\rceil$. We give the arguments we use below. See also the \href{https://www.erdosproblemaday.com/day/769-cube-dissection-base-3-lower-bound}{December review} and the \href{https://github.com/arkaHuman/open-math-lab/tree/main/problems/erdos-769}{project notes and checks}. The overall growth of the cutoff remains open.
+
+\lead{Status.} OpenAI Codex agents developed this proof and checked individual steps. It has no human referee report or formal verification. The result is asymptotic, with no explicit starting dimension. We make no priority claim.
+
+
+
+\chaptertitle{01 \quad / \quad SECTION ESTIMATES}{Entropy and the choice of scale}
+Call a dissection \emph{exceptional} if some side is not a reciprocal power of two. Take any sequence of exceptional dissections in increasing dimensions with $N\le F+\lambda 6^{d/2}$ tiles. Thus $N\le(1+o(1))F$. Write $\log$ for the natural logarithm. Generic sections avoid the finite set of tile endpoints in the fixed coordinates.
+
+\lead{Sections.} Let $U$ be a finite union of boxes of positive volume $V=R^d$. Choose a point uniformly in $U$ and, independently, a uniform set of $r$ coordinate axes. Vary those $r$ coordinates and let $A_r$ be the volume of $U$ in that section. Then
+\[
+                        \ee\log A_r\le r\log R.                 \tag{1.1}
+\]
+Cut each axis at all endpoints. Write $X_i$ for the grid index of coordinate $i$ and $w_i$ for its cell width. For a set $J$ of axes put
+\[
+       h_J=H((X_i)_{i\in J})+\sum_{i\in J}\ee\log w_i,
+\]
+where $H$ is discrete entropy. For all axes $h=\log V$. Each projected cell of volume $v$ and probability $p>0$ contributes $p\log(v/p)$, so $h_J$ is at most the logarithm of the projection measure. By the chain rule each term in the entropy expansion is at least its value conditioned on all earlier indices in the full order. Thus the mean $h_J$ over $q$-subsets is at least $q\log R$. Conditioning the uniform point on the complementary indices gives (1.1) by subtraction. Some $q$-coordinate projection therefore has measure at least $R^q$.
+
+\lead{Active tiles.} At any integer magnification, call the tiles with nonintegral sides active. Use $U$ for their union where nonempty. Almost surely all $A_r$ are positive integers, by subtracting inactive volumes from the ambient section. If tiles of sides $s$ are marked, their projections have total measure at most $\sum s^{d-r}$. Weighting by section volume gives
+\[
+ \pp(A_r\le L,\ \text{a marked tile occurs})\le (L/V)\sum s^{d-r}.       \tag{1.2}
+\]
+On lines, (1.1) gives $\pp(A_1=1)\ge1-\log_2R$. A line of active length one contains at least two active intervals. Convexity gives $\sum s^{-(d-1)}\ge2^d$ there. Integrating this sum over line parameters counts the active tiles, hence
+\[
+                        N\ge(2R)^d(1-\log_2R).                 \tag{1.3}
+\]
+\lead{Stopping rule.} Magnify by $1,2,4,\ldots$ and put $u=1-d^{-2}$. Stop at the first $R\ge3u$ or active side at least $3/2$. An exceptional side either stays active forever or just before becoming integral is an odd integer at least three divided by two. If $R\ge3u$, select the preceding scale, otherwise the stopping scale. Initially $R\le1$ and doubling at most doubles $R$. At the selected magnification $S$ we have $3u/2\le R<3u$.
+
+\chaptertitle{02 \quad / \quad PLANE SECTIONS}{Small active areas}
+Consider an active plane with area $A$, smallest active side $m$ and $n$ active squares. If $m>1/2$, every positive active line length is at least two. Each axis projection has length between two and $A/2$, by taking a line and integrating perpendicular lines. If the number of active intervals equals their total length on almost every line in one direction, integration yields $\sum s=\sum s^2=A$, hence
+\[
+                         0<\sum (s-1)^2=n-A.                   \tag{2.1}
+\]
+\lead{Areas at most six.} We claim $m\le2/3$. Otherwise $A\ge4$ and at least one direction has all positive lengths two. Indeed if longer lines occur with positive measure in both directions, both projections have length at least three and integration gives $A>6$. A length-two line has exactly two intervals. Thus $2/3<s<4/3$ for every active side, and (2.1) gives $n-A<n/9$, impossible for $n\ge A+1$ and $A\le6$.
+
+\lead{Areas seven and eight.} We claim $m\le3/4$. Otherwise the preceding argument with $n/16$ excludes either direction having only length two. Both projections therefore have length at least three and strictly below four. Positive lengths are two and three. Lines of length three have parameter measure at most $A-6\le2$ in each direction.
+
+A side greater than $5/4$ requires length three through it in both directions. Two such squares would overlap in both projections, so at most one exists. If all sides are below $3/2$, lines of length two and three have exactly two and three intervals respectively. Then (2.1) gives $n-A<(n-1)/16+1/4$, impossible for $A\le8$.
+
+For one side $a\ge3/2$ we have $a<2$ by the projection bound above and nonintegrality. Each line through it has just one companion, of side $b=3-a$, since two would have sum greater than $3/2$. Thus $1<b\le5/4<a$. Each direction needs at least two companions. The two families are disjoint, since a companion overlapping both projections would meet the large square. But $A\ge a^2+4b^2=8+(b-1)(5b-1)>8$.
+
+\lead{Consequence.} Put $p=d-2$. Integrate $\sum s^{-p}$ over the projection of $U$ on $p$ axes with measure at least $R^p$. Its integral is the active count and the integral of $A$ is $V$. The preceding bounds give
+\[
+       N\ge \tfrac16(7-R^2)(3R/2)^p,\qquad
+       N\ge \tfrac18(9-R^2)(4R/3)^p .
+\]
+For instance $\sum s^{-p}\ge(7-A)(3/2)^p/6$ on every nonempty active section. Passing to any convergent subsequence, (1.3) excludes limits in $(3/2,2)$. The two plane bounds exclude $(2,5/2]$ and $(5/2,3]$ respectively, since $9-R^2\ge9/d^2$. Only $3/2$ and $2$ remain.
+
+
+\chaptertitle{03 \quad / \quad RIGIDITY}{Finitely many sides in bounded plane sections}
+\small
+Fix constants $L<\infty$ and $\eta>0$. In planar sections of active area at most $L$ and smallest active side at least $\eta$, only \textbf{finitely many} active side lengths are possible, uniformly over ambient sizes and tilings.
+
+Indeed, the number of active squares is at most $L/\eta^2$. Make a directed multigraph with vertices the heights of their horizontal edges taken modulo one. Use one directed edge for each active square from its lower to its upper height residue. Write $\theta_v\in[0,1)$ for the height residue. On an edge $e:v\to w$ of side $s_e$,
+\[
+ s_e=\theta_w-\theta_v+b_e
+\]
+for an integer $b_e$ of absolute value at most $\sqrt L+1$. At every vertex the total entering width equals the total leaving width. Before reduction modulo one this holds at every internal height by comparing horizontal cover lengths immediately above and below that height. The two outer heights coincide modulo one and their contributions cancel. Inactive squares become loops and cancel individually.
+
+For a fixed directed multigraph and fixed integers $b_e$, the side vector is unique if it exists. For two solutions, the difference $z_e$ is a difference of vertex potentials $\psi_w-\psi_v$ and also conserves flow. Hence
+\[
+ \sum_e z_e^2=\sum_{e:v\to w} z_e(\psi_w-\psi_v)=0.
+\]
+There are finitely many possible graphs without isolated vertices and finitely many offsets, proving the lemma. No bound on the number of inactive squares is required.
+
+\lead{Excluding the limit $R\to3/2$.}
+
+Here $V\ge(1-o(1))(3/2)^d$ by the stopping rule. Also $V=O((3/2)^d)$ by (1.3) since $1-\log_2 R$ tends to $\gamma=\log_2(4/3)>0$.
+
+The selected scale cannot have an active tile of side $a\ge3/2$ for large $d$. Indeed $a\le R<2$. Every line through its interior parallel to an axis has total active length at least two. Beyond that tile the line contributes at least $2-a$ active length. For different axes these extra portions are disjoint up to boundaries, since a point in such a portion lies outside the tile's coordinate intervals in just one axis. Thus
+\[
+ V\ge a^d+d(2-a)a^{d-1},
+\]
+contradicting the preceding upper bound. By the stopping rule the next scale must have radius at least $3u$. All current active sides are less than $3/2$, so \textbf{precisely the active tiles of side $1/2$ disappear} on doubling.
+
+\lead{Sides below one half carry negligible mass.}
+
+Let $S_0$ be the volume of current active tiles of side below $1/2$. We claim $S_0=o(V)$. Take random plane sections as in (1.1). For fixed $L>1$, $\Pr(A_2>L)\le 2\log R/\log L$ since $A_2\ge1$. By planar finiteness with $\eta=1/4$, a section of area at most $L$ meeting a tile of side below $1/2$ must meet one of side at most $\rho_L$ for some fixed $\rho_L<1/2$. This includes sections with minimum below $1/4$ by choosing $\rho_L\ge1/4$. By (1.2) the probability of the latter event with $A_2\le L$ is at most
+\[
+ L N \rho_L^{d-2}/V=o(1).
+\]
+If the random point lies in a tile counted by $S_0$, the random section meets that tile. First take a limit superior in $d$, then let $L$ tend to infinity. This proves the claim. Moreover the parameter measure of lines meeting any such tile is, in every direction, at most
+\[
+ W=\sum_{s<1/2} s^{d-1}\le N(1/4)^{d-1}+4S_0=o(V).
+\]
+\chaptertitle{04 \quad / \quad TWO SCALES}{The surviving tiles and the limit two}
+
+Let $D$ be the union of active tiles of side greater than $1/2$, let $C$ be its volume and $H$ the volume of active half-side tiles. Since the other tiles surviving the doubling have volume $S_0$ before doubling,
+\[
+ C+S_0\ge(3u/2)^d,\quad
+ C\ge(1-o(1))(3/2)^d,\quad V=H+C+S_0.
+\]
+In particular $V=O(C)$ and $C^{1/d}\to3/2$.
+
+Choose a random axis and a point uniform in $D$. Let $Y$ be the length inside $D$ on this line. Always $Y>1/2$ almost surely. On lines avoiding tiles of side below $1/2$, the length $Y$ is a multiple of $1/2$ because the total active length is integral. It cannot be one, since a single tile would have integral side and two would have total length greater than one. Therefore $\Pr_D(Y<3/2)\le (3/2)W/C=o(1)$.
+
+Apply (1.1) to $D$ with $r=1$. It gives $\mathbb E_D\log Y\le(\log C)/d\to\log(3/2)$ in the sense of an upper limit. As $\log Y\ge\log(1/2)$, the lower tail just bounded forces $\Pr_D(Y\ge2)=o(1)$. Lines with $Y<2$ meeting any tile of side below $1/2$ have probability at most $2W/C=o(1)$. Thus with probability $1-o(1)$ a line sampled this way avoids the small tiles and has $Y=3/2$ exactly.
+
+Each such line has integral total length at least two, and so contains at least $1/2$ length of half-side tiles. Integrating over line parameters and averaging over the axes gives at least $(1-o(1))C/3$ half-side volume on these lines, since the half-side length is at least a third of the $D$-length.
+
+Separately, (1.1) for $U$ gives a probability at least $1-\log_2 R=\gamma+o(1)$ of total active length one. Lines of total length one meeting a small tile contribute at most $W=o(V)$ volume per direction. On the rest the only possibility is two half-side tiles. These lines are disjoint in parameter space from the preceding lines for each direction. We obtain
+\[
+ H\ \ge\ \gamma V+C/3-o(V)
+ \quad\Longrightarrow\quad
+ H\ \ge\ \left(\frac{\gamma+1/3}{1-\gamma}-o(1)\right)C.
+\]
+Since $(4/3)^3>2$, we have $\gamma>1/3$, so the coefficient on $C$ is strictly above one for large $d$. Half-side tiles alone now number $2^dH\ge(1+\epsilon)3^d$ for some fixed $\epsilon>0$ and all large $d$, a contradiction.
+
+\lead{The remaining limit.} Now $R\to 2$. Here we need the volume estimate $V\ge(1-o(1))2^d$. For $R\ge2$ it is immediate. Otherwise the line bound gives
+\[
+ 0\le 1-\log_2 R\le (1+o(1))(3/(2R))^d,
+\]
+which is exponentially small since $R\to2$. Thus $(R/2)^d\to1$ along such indices.
+
+Fix any positive integer $r$ independent of $d$. We claim that with probability $1-o(1)$ a random $r$-section of $U$ has volume exactly $2^r$ and all its active sides are greater than $1/2$.
+
+By (1.2) the probability of $A_r\le2^r$ and a tile of side at most $1/2$ is at most $2^rN(1/2)^{d-r}/V=o(1)$. In a section with all sides greater than $1/2$, each nonempty generic line has active length at least two, by integrality and nonintegrality of individual sides. Applying (1.1) \textbf{inside that section} to lines yields $\log A_r\ge r\log2$. This shows $\Pr(A_r<2^r)=o(1)$. Finally (1.1) in the ambient dimension gives $\mathbb E\log A_r\le r\log R\to r\log2$. Since $A_r$ is a positive integer, the downward deviations have bounded size and the upward deviations have a fixed positive gap. It follows that $\Pr(A_r>2^r)=o(1)$ as well. This proves the claim.
+
+\chaptertitle{05 \quad / \quad PRODUCT STRUCTURE}{Good sections and a plane of area four}
+\small\setlength{\parskip}{3.5pt}
+In a good section almost all active lines have length two. All conditional log lengths are at least $\log2$ and their mean is at most $\log2$ by (1.1). The uniform distribution on the active part of the section is a product distribution. To see this, order the $r$ grid indices as in the proof of (1.1). Each term in the entropy chain rule is at least the corresponding entropy conditioned on all other indices. Equality in the sum forces termwise equality. Placing each coordinate first in turn shows that it is independent of all other indices jointly. This implies joint independence, and the grid widths cause no change because the point is uniform within each occupied cell.
+
+Consequently the active part is a product of its coordinate supports up to null sets. Each of those supports has length two by the conditional lengths. At most one square or higher-dimensional tile in the section has side greater than one, since any two such tiles would have positive overlap on every axis. Its side is less than $3/2$, because on each active line through it there must be another nonintegral side greater than $1/2$ to make length two.
+
+Let $P$ be the volume fraction of $U$ in tiles of side greater than one. Conditional on the chosen axes and section coordinates the random point is uniform in the section. In a good section the proportion in tiles of side greater than one is at most $(3/4)^r$. Hence
+\[
+ \limsup_{d\to\infty} P\le (3/4)^r.
+\]
+This holds for \textbf{every fixed} $r$, so $P=o(1)$. The order of limits is essential.
+
+\lead{Counting the small tiles.}
+
+Use the good-section claim with $r=1$. Almost all volume lies on active lines of length two with all sides greater than $1/2$, under random choice of an axis. Among those lines, any one containing a side greater than one has over half its length in such a tile. Hence their probability is at most $2P=o(1)$. The remaining lines have exactly three active intervals, each shorter than one and longer than $1/2$, with lengths summing to two.
+
+By convexity the sum of $s^{-(d-1)}$ on each remaining line is at least $3(3/2)^{d-1}$. Their parameter measure averaged over the axes is $(1-o(1))V/2$. Integrating as in Section 1 gives
+\[
+ N\ \ge\ (1-o(1))\,\frac V2\,3(3/2)^{d-1}
+ \ \ge\ (1-o(1))3^d.
+\]
+Since $N\le(1+o(1))F$, this proves $V/K\to1$.
+
+\lead{Rigidity at area four.} Suppose an active plane section has area four and all its square sides exceed $1/2$. Every nonempty generic line has integral length at least two. By the product argument above, up to null sets the region is the product of two supports of length two.
+
+\textbf{Claim.} Either there are nine squares of side $2/3$, or there are five of side $2/3$ and one of side $4/3$.
+
+Every active line has length two with two or three intervals. If no side exceeds one, each line has three intervals because the sides are nonintegral. Therefore $\sum s=6$ by integrating the count and $\sum s^2=4$. Cauchy--Schwarz gives $n\ge9$. For $1/2<s<1$, $s^2<3s/2-1/2$, so $4<9-n/2$ and $n=9$. Equality in Cauchy--Schwarz gives the first configuration.
+
+Otherwise there is just one square of side $b>1$, since two would overlap in both projections. Along any horizontal line through this square, a single other square fills the remaining length $c=2-b>1/2$. Write $X,Y$ for the projections of the large square and $X',Y'$ for their complements in the two supports. Every horizontal companion has horizontal projection exactly $X'$ and side $c$. Similarly each vertical companion has vertical projection $Y'$ and side $c$. The two families are disjoint.
+
+If some horizontal companion extends into $X'\times Y'$ in positive area, no vertical companion can extend into that corner in positive area. Two such extensions would overlap, because one spans all of $X'$ and the other all of $Y'$. Thus in at least one direction the companion projections partition the entire length $b$ with no overhang. It follows that $b/c$ is an integer strictly between one and three. Hence $b=4/3$ and $c=2/3$.
+
+Each family has at least two members. After four companions and the large square, the area left is $4/9$, too small for two more squares of sides greater than $1/2$. It must be one square of side $2/3$. This proves the claim.
+
+\chaptertitle{06 \quad / \quad WEIGHTED SLICES}{The cost of multiple large tiles}
+\small\setlength{\parskip}{3.5pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Let $T$ count the active tiles of side at most $1/2$, and write
+\[
+ p=\frac{T}{2^d V},\qquad \delta=\max(0,\log(R/2)).
+\]
+For each axis the volume of points of $U$ on lines of total active length one is at most $2pV$. Each such line meets a tile of side at most $1/2$, because a single active interval cannot have integral length. The line-parameter measure is therefore at most $T(1/2)^{d-1}$, and these lines contribute exactly their parameter measure in volume. Applying the section entropy inequality to lines gives
+\[
+                \log R\ge(1-2p)\log2. \tag{1}
+\]
+\lead{Controlling nonstandard sizes.}
+
+Sample an active point by volume and an unordered coordinate pair uniformly. Write $A$ for the active area of the corresponding plane section. By (1.2), the probability that $A\le4$ and the section meets a tile counted by $T$ is at most
+\[
+ \frac{4}{V}T(1/2)^{d-2}=16p.
+\]
+When all active sides exceed $1/2$, every positive active line length is at least two, and hence $A\ge4$. Thus $\Pr(A<4)\le16p$. Since $A$ is a positive integer, $\log(A/4)$ is bounded below by $-\log4$, and for $A>4$ it is at least $\log(5/4)$. The entropy inequality gives $\mathbb E\log(A/4)\le2\delta$. In particular
+\[
+ \Pr(A>4)\le\frac{2\delta+16p\log4}{\log(5/4)} .
+\]
+Outside these two exceptional events the section has area four and minimum side greater than $1/2$. Rigidity then gives only sides $2/3$ and $4/3$. Hence the active volume $E$ in all other sizes satisfies, for a fixed absolute $C_0$,
+\[
+                         E\le C_0V(\delta+p). \tag{2}
+\]
+\lead{Multiple large tiles force many small ones.}
+
+Write $a=4/3$ and let $m$ count active tiles of side $a$. We claim that, \textbf{if $m\ge2$}, then
+\[
+                    ma^d=O(d^2 T/2^d). \tag{3}
+\]
+Pair off the tiles arbitrarily, ignoring one if necessary. Each pair has disjoint interval interiors on at least one axis. Assign the pair to one such axis. Fix an axis receiving $k\ge\lfloor m/2\rfloor/d$ pairs. For each of these pairs take the indicator of the union of its two intervals on that axis. Their average $w(x)$ satisfies $0\le w\le1$ and $\int w=2a$.
+
+At coordinate $x$ take the perpendicular slice, and let $B(x)$ be its active $(d-1)$-volume. For almost every $x$ with $w(x)>0$, exactly $kw(x)$ of the selected tiles occur in this slice. Their sections are disjoint, so
+\[
+                        B(x)\ge k w(x)a^{d-1}. \tag{4}
+\]
+Within the slice, for each of its $d-1$ axes take the volume of active points on lines of active length one. Write $G(x)$ for the sum of these volumes. By integration over $x$ and the line estimate above,
+\[
+                    \int G(x)\,dx\le 2(d-1)pV. \tag{5}
+\]
+For a nonempty slice, line entropy applied in dimension $d-1$ gives
+\[
+ \log B(x)\ge (d-1)\log2-(\log2)\,G(x)/B(x).
+\]
+Indeed each line length is either one or at least two. Exponentiating and using $e^{-z}\ge1-z$ gives a lower bound on $B(x)$. Multiply by $w(x)$ and integrate where $w>0$. Using (4) to bound $w/B$, we obtain
+\[
+ V\ \ge\ \int wB
+ \ \ge\ a\,2^d-\frac{\log2}{k}(2/a)^{d-1}\int G .
+\]
+Since $V/2^d\to1<a$, the subtracted term must be at least $(a-1)2^{d-1}$ for all sufficiently large $d$. Thus $k a^{d-1}=O(\int G)$. Now $m\le3dk$, so (5) gives (3).
+
+\chaptertitle{07 \quad / \quad COUNTING}{The minimum and its equality case}
+Let $I$ count the inactive tiles, and $B$ all active tiles with sides other than $2/3,4/3$. In $V-E$, a tile of side $2/3$ occupies one unit of volume $(2/3)^d$, and a tile of side $a$ occupies $2^d$ such units. We have $T\le B$. Thus
+\[
+ N=I+B+(3/2)^d(V-E)-m(2^d-1). \tag{6}
+\]
+There is an absolute constant $C$ such that, for all sufficiently large $d$,
+\[
+ (3/2)^d(V-E)\ge3^d-Cd(3/4)^d T, \tag{7}
+\]
+with strict inequality if $\delta>0$. Here are both cases.
+
+If $R\le2$, then $2^d-V\le 2^d(2d p\log2)$ by (1) and $1-e^{-z}\le z$. Since $2^d/V\to1$, this is $O(dpV)$. Equation (2) adds at most $C_0pV$ to the missing volume.
+If $R>2$, let $y=d\delta=\log(V/2^d)=o(1)$. Then $1-2^d/V=1-e^{-y}\ge y/2$ eventually. As $d/2>C_0$ for large $d$, the excess volume strictly covers $C_0V\delta$ in (2), leaving a possible loss of only $C_0pV$.
+
+Multiplying the loss by $(3/2)^d$ uses $(3/2)^d pV=(3/4)^d T$. This proves (7). When $m\ge2$, (3) further gives $m2^d=O(d^2(3/4)^d T)$, again using $a=4/3$. The positive $B\ge T$ in (6) absorbs \textbf{both} losses for all sufficiently large $d$.
+
+\lead{The first exceptional count.} If $N\le M$, then $m=0$ or $m\ge2$ implies $N\ge3^d$, a contradiction. Hence $m=1$. Now (6) and (7) give
+\[
+ N\ge 3^d-2^d+1+I+(1-Cd(3/4)^d)T .
+\]
+The coefficient of $T$ is strictly positive for large $d$. This proves the minimum $M$ and forces $I=T=0$. Strictness in (7) precludes $R>2$, while (1) precludes $R<2$. Consequently $R=2$ and (2) gives $E=0$.
+
+With no inactive tiles, the magnified ambient cube itself has side two. Only sizes $2/3$ and $4/3$ occur, with a single larger tile. In each coordinate direction a generic line through that tile has just one remaining interval of length $2/3$. The large tile must therefore touch a boundary in that direction. It is at a corner. Along all generic coordinate lines the endpoints are multiples of $2/3$ by summing the tile lengths from zero. This forces the remaining grid. Scaling back proves uniqueness up to symmetries.
+
+
+\lead{Return to the full interval.} Put $Z=6^{d/2}$ and $\tau=\sqrt6/2$. Again assume $N\le F+\lambda Z$. From (6), (7) and the estimate for multiple large tiles, we have
+\[
+                 I+B\le(\lambda+o(1))Z,\qquad V\ge K-O(d\tau^d).
+\]
+Indeed the loss $m(K-1)$ is either at most $K=o(Z)$ or $O(d^2(3/4)^d T)=o(B)$, and the volume bound follows from (1). As $\tau<4/3$, the multiple-tile estimate $m(4/3)^d=O(d^2\tau^d)$ rules out $m\ge2$ for large $d$.
+
+\chaptertitle{08 \quad / \quad LOCATION}{A product containing almost all standard cubes}
+Call sides $2/3,4/3$ standard in the selected units. For each axis $i$ use $D_i(x)$ for the active volume on the perpendicular slice at $x$, and $G_i(x)$ for the sum of its line-length-one volumes as in Section 6. Set
+\[
+ X_i=\{x:D_i(x)\ge(19/20)2^{d-1}\}.
+\]
+Then $|X_i|\le V/((19/20)2^{d-1})\le2.15$ eventually. On nonempty slices outside $X_i$ the entropy bound gives $D_i(x)\le(\log2)G_i(x)/\log(20/19)$. By (5) the volume of active points with $i$-th coordinate outside $X_i$ is $O(dT/K)=O(d\tau^d)$.
+
+In a plane parallel to axes $i,j$ with active area at least five, at least the fraction $1-2.15^2/5>0$ lies outside $X_i\times X_j$. In planes of area at most four meeting a tile counted by $T$, integration gives at most $16T/K$ total active volume by (1.2). Every other nonempty plane contains standard sizes only, by Section 5. Thus
+\[
+                            E=O(d\tau^d).
+\]
+
+\lead{Good cubes.} Temporarily split any $4/3$ cube into $K$ cubes of side $2/3$. Call a $2/3$ cube good if, in each coordinate, its left endpoint is a multiple of $1/3$ and its interval has length at most $1/100$ outside $X_i$. Failure of the latter test costs $O(d^2\tau^d)$ in volume over all axes, by the preceding estimate.
+
+Every generic $i$-line meeting a cube misaligned in that direction hits a tile counted by $B$. Otherwise summing the lengths from the boundary would give alignment. By H\"older's inequality these lines have parameter measure at most
+\[
+                        \sum_{s\text{ in }B}s^{d-1}
+                        \le B^{1/d}E^{1-1/d}=O(d\tau^d).
+\]
+The length in $X_i$ is at most $2.15$ and the outside volume is already controlled. Thus the good cubes fill at least $K-O(d^2\tau^d)$ volume.
+
+Let $C_i$ be the union of their projections on axis $i$. It consists of grid cells of length $1/3$, each meeting $X_i$ in length at least $1/3-1/100$. There are at most six since $7(1/3-1/100)>2.15$. If any axis had at most five cells the product volume would be at most $(5/6)K$, too small. Thus $C=\prod C_i$ has each support of length two.
+
+\lead{Change of units.} Undo the temporary split. Magnify by $3/2$. Since $S$ is of the form $S=2^j$ with $j\ge1$, the ambient side is integral. Previously integral sides were powers of two, since an odd part at least three would trigger the stopping rule earlier. They become integral or $3/2$. Standard sizes become one and two. The remaining sides are at most $(3/2)E^{1/d}\le3\sqrt6/4+o(1)<2$.
+
+
+
+\chaptertitle{09 \quad / \quad PLANAR OBSTRUCTION}{Why six squares suffice}
+In the magnified units, all integral sides have the forms $2^j$ or $3\cdot2^j$, $j\in\Z$, and every nonintegral side is below two. The new active count $N_*$ (nonintegral in these units) is at most $I+B<Z$ by Sections 7 and 8. We prove that any side failing the two forms would force $N_*\ge Z$. This part works in every dimension $d\ge176$ meeting these hypotheses.
+
+\lead{A planar test.} Take a subfamily of active tiles of positive volume $v$. On each generic coordinate plane let $A$ be the area of the subfamily in that plane and $n$ its square count. To prove $N_*\ge Z$ it suffices to have
+\[
+        \sum_{\text{all active squares}} s^{2-d}
+           \ge 6^{d/2} A^{1-d/2}\qquad(A>0), \tag{9.1}
+\]
+where $s$ runs over the active sides with multiplicity. Indeed for the pair of axes with $\mathbb E\log A\le (2/d)\log v$ through a uniform point of the subfamily, integration over the other coordinates gives $N_*\ge6^{d/2}v\,\mathbb E[A^{-d/2}]\ge6^{d/2}$.
+
+For $n\ge6$ convexity of $x^{1-d/2}$ applied to the $n$ squared sides gives a lower bound $n^{d/2}A^{1-d/2}$ for their contribution alone. For $1\le n\le5$, it suffices to find any active square on the plane, even one outside the chosen subfamily, with
+\[
+                 s\le\sqrt{A/q},\qquad q=49/8. \tag{9.2}
+\]
+Indeed $q^{(d-2)/2}\ge6^{d/2}$ for $d\ge 176$, since $49^{174}\ge 8^{174}6^{176}$ and $q>6$.
+
+\lead{A four-square fact.} Consider a nonempty family of finitely many squares with disjoint interiors in the plane. Assume every generic horizontal or vertical line meeting the family meets at least two members. Then the family has at least four members. With exactly four they are equal and their union has the form
+\[
+              (I_1\cup I_2)\times(J_1\cup J_2), \tag{9.3}
+\]
+where each pair consists of two disjoint half-open intervals of the common side. All four products are squares of the family. Gaps are permitted.
+
+Indeed, let $t$ denote total length in the family on a line. If the area of the family is $a$, line entropy gives $\mathbb E\log t\le(\log a)/2$ on a suitable axis through a uniform point. Then $\int_{t>0}1/t\,dy=a\,\mathbb E[t^{-2}]\ge1$. On each of these lines with $t>0$, the sum of $1/s$ over the square sides it meets is at least $4/t$ by Cauchy--Schwarz. Integration counts the squares. Equality in both steps requires almost every nonempty line in that direction to have the same $t$ and exactly two equal intervals. Thus all squares have the same side.
+
+With four equal squares, neither direction can have a generic line through three. Such a line gives three disjoint intervals on its own axis. Perpendicular lines through their interiors would all have to meet the fourth square, whose projection is too short. Thus the projected intervals on each axis have even coverage. Equal-length intervals with even coverage pair into identical intervals, by taking the leftmost starts first and removing equal pairs. The two resulting intervals on each axis cannot overlap in their interiors, since this would give a line through four. Disjoint interiors of the squares now give (9.3).
+
+\chaptertitle{10 \quad / \quad FIVE SQUARES}{Excluding sides outside the dyadic rationals}
+\small
+If there are any tiles of side outside $G=\mathbb Z[1/2]$, take precisely those as the subfamily. On every generic coordinate line their total length belongs to $G$ by subtraction, so every line meeting the family meets at least two of its tiles. In each plane the four-square fact gives $n\ge4$ whenever $n>0$, with equality impossible since it would give a line of length $2b\in G$ for a side $b\notin G$.
+
+Suppose $n=5$ and fix a largest square $Q$ of the family, of side $b$. Every generic line through $Q$ meets a strictly smaller family member. Otherwise it meets at least three squares of side $b$, since $b,2b\notin G$. Take three perpendicular lines through their respective interiors at the same generic offset from their left ends along the original line. The separations are at least $b$, so no family member meets two of the new lines. Each needs at least two squares, impossible.
+
+Take horizontal lines through $Q$ near the bottom and top with separation greater than every smaller side. They meet distinct smaller members $H_1,H_2$. Vertical lines near the left and right give distinct smaller $V_1,V_2$. The two pairs are disjoint, since a square used both ways would overlap $Q$ in both coordinate projections. Thus these are the four remaining squares. The $H$ squares lie horizontally outside $Q$, and the $V$ squares lie vertically outside. Each chosen line meets just $Q$ and its assigned square among the five. In particular the four smaller sides are all congruent to $-b$ modulo $G$.
+
+A generic line through $Q$ cannot meet both members of the relevant pair, since $b-b-b\notin G$. Hence the horizontal projections of $V_1,V_2$ have disjoint interiors inside the horizontal projection of $Q$. They also have disjoint interiors outside it, because both meet its interior and an overlap extending beyond an end would force an overlap inside too.
+
+Now take vertical lines horizontally outside $Q$. Any such line meeting the family must meet at least three members, since neither $-b$ nor $-2b$ belongs to $G$. At most one $V$ square is available. Hence the two $H$ squares have identical horizontal projections, of a common length $h$, and that whole interval must be covered by the projection of a single $V$ square. Indeed at most one $V$ projection can extend beyond the given end of $Q$. This $V$ square also projects inside $Q$, so its side is strictly greater than $h$. Interchanging axes shows that both $V$ squares have a common side $w$, with some $H$ square strictly larger than $w$. This gives $w>h>w$, a contradiction.
+
+Thus every nonempty plane has $n\ge6$. In the rest of the proof all sides may be assumed dyadic.
+
+\lead{Reduction for the dyadic case.} Call the squares failing the two forms bad, and take the bad tiles as the subfamily. On a plane with $1\le n\le5$ multiply all lengths by a suitable nonnegative power of two so that the largest bad side $b$ lies in $(1,2)$. This works since $b$ was originally strictly below two and is not a power of two. The set of bad squares is unchanged. They are still nonintegral since all are below two. Every nonintegral square in the new units was active initially. Use the scaled area $A$ until the end of the argument.
+
+Suppose for a contradiction that the smallest nonintegral side $z$ satisfies $z>\sqrt{A/q}$. Since $A\ge b^2$ we have $z>1/\sqrt q>3/8$. The nonintegral sides allowed by the two forms are thus restricted to $1/2,3/4,3/2$. More generally $A\ge b^2+(n-1)z^2$ gives
+\[
+                        z> b/\sqrt{q-n+1}. \tag{10.1}
+\]
+\lead{Denominator parity.} Let $2^h$ be the largest reduced denominator among all sides in this plane. Every generic coordinate line meets an even number of squares of this denominator, by multiplying the line length equation by $2^h$ and reducing modulo two. The number of these squares is itself even. Indeed, taking the ambient origin at a corner, every endpoint lies on the mesh $2^{-h}$ by summing lengths on a line from the boundary. The projected intervals of these squares have even coverage and each occupies an odd number of mesh cells. Counting total occupied cells with multiplicity gives the assertion.
+
+\chaptertitle{11 \quad / \quad PARITY}{Large denominators and the four-cycle}
+\small
+For $h\ge3$ all squares of denominator $2^h$ are bad. By parity and the four-square fact, exactly four occur. They have a common side $a$ and form the two-by-two product of intervals in (9.3).
+
+If $n=4$ then $a=b$ and $z>2b/\sqrt q>3/4$. Hence only $3/2$ can occur as another nonintegral side. Every generic line through a row of the product meets two bad squares. Integrality of the total length gives $2a\in(1/2)\mathbb Z$, contradicting $h\ge3$.
+
+If $n=5$ then (10.1) gives $a\ge z>b/\sqrt{q-4}>b/2$. In either axis the product occupies projection length $2a>b$. The fifth square has projection length at most $b$. Hence there is a generic line through a pair of the four squares missing the fifth. All other sides on it have denominator at most four. Therefore $2a\in(1/4)\mathbb Z$, forcing $h=3$. Now the fifth bad side has denominator at most four, so it is $5/4$ or $7/4$. In particular $b\ge5/4$, and (10.1) gives $z>(5/4)/\sqrt{q-4}>3/4$. Reusing the same line gives $2a\in(1/2)\mathbb Z$, impossible.
+
+\lead{All denominators at most four.}
+
+Every bad side is now $5/4$ or $7/4$. We have $z>(5/4)/\sqrt q>1/2$. For $n\ge3$, the stronger inequality $z>(5/4)\sqrt{3/q}>3/4$ holds. In this case precisely the bad squares have denominator four. Parity and the four-square fact force $n=4$ with four equal bad squares of side $b$ arranged in a two-by-two product.
+
+For this product the only other nonintegral side can be $3/2$. Write $x_1<x_2$ for the starts of the two horizontal intervals of length $b$. On generic vertical lines through their union, there are two bad squares and hence an odd number of squares of side $3/2$, since $2b$ is a half-integer. All other generic vertical lines have an even number of squares of side $3/2$. Thus the projections of the squares of side $3/2$, together with the two intervals of length $b$, have even coverage.
+
+Every endpoint of such a family has even multiplicity, by comparing coverage on the two sides of the endpoint. Reduce the endpoints modulo $3/2$. Each interval of length $3/2$ contributes two equal residues. Therefore $x_1,x_1+b,x_2,x_2+b$ must pair modulo $3/2$. Neither single interval has equal endpoint residues. Pairing the two starts would give $x_2-x_1\in(3/2)\mathbb Z$. Yet along a row of the product the gap between the two squares is filled by integral lengths and lengths $3/2$, so $x_2-x_1\in b+(1/2)\mathbb Z$. Cross pairing would give $2b\in(3/2)\mathbb Z$, impossible for both $5/4$ and $7/4$.
+
+\lead{One or two bad squares.}
+
+Here $z>1/2$ still holds. Besides the bad sides, only $3/4$ and $3/2$ may be nonintegral. On every generic horizontal line, count the starts and ends of intervals at each residue modulo one. These counts agree, since interior endpoints cancel and the two ambient endpoints represent the same residue. The four possible residues are $0,1/4,1/2,3/4$, by the mesh observation above.
+
+Integrate the equalities over the vertical coordinate, multiply by four and reduce modulo three. Each square of side $s$ contributes weight $4s$ on an arrow from its left endpoint residue to its right endpoint residue. At each residue the total entering and leaving weights are equal modulo three. Integral sides contribute loops. Sides $3/4$ and $3/2$ have weight zero modulo three. A square of side $5/4$ advances by $1/4$ with weight $-1$, and a square of side $7/4$ retreats by $1/4$ with weight $1$. Reverse the latter arrows and negate their weights. Thus every bad square contributes one forward edge of weight $-1$ around the four-cycle.
+
+Balance at the vertices forces the four forward edge counts to be equal modulo three. With at most two arrows in total the counts are actually equal. This is impossible for $n=1,2$.
+
+All cases contradict $z>\sqrt{A/q}$. The ratio in (9.2) is invariant under the plane's change of scale, so (9.1) follows in the original units. This proves $N_*\ge Z$, a contradiction.
+
+
+\chaptertitle{12 \quad / \quad CONTAINMENT}{All nondyadic tiles lie in the product}
+Return to the selected magnification $S$. By Sections 9--11 every side is now either a power of two or a power of two divided by three, allowing negative exponents. Call the latter tiles nondyadic. We will show that the nondyadic tiles fill exactly $C$ from Section 8.
+
+\lead{An inverse moment.} Let $U$ be a nonempty finite union of positive-volume half-open boxes in dimension $r$, with volume $v$. For a uniform point of $U$, let $t_i$ be the total length in $U$ on the line parallel to axis $i$ through that point. The line entropy inequality gives an axis with $\mathbb E\log t_i\le (\log v)/r$. It applies to any such union by partitioning at the endpoints. In that direction let $t(y)$ be the length on the line with parameter $y$ in the other coordinates. By Jensen's inequality,
+\[
+       \int_{t(y)>0} t(y)^{1-r}\,dy
+          =v\,\mathbb E[t_i^{-r}]
+          \ge v\exp(-r\,\mathbb E\log t_i)
+          \ge1. \tag{12.1}
+\]
+Two applications below use the following arithmetic fact. If $s$ is an integer power of two, then
+\[
+              s\mathbb Z\cap3\mathbb Z[1/2]=3s\mathbb Z.
+\]
+Indeed multiplication by $1/s$ preserves $3\mathbb Z[1/2]$, and an integer in that group is divisible by three.
+
+\lead{A lower bound in slices.}
+
+First consider a nonempty union $U$ of finitely many interior-disjoint cubes of sides that are powers of two in dimension $r$. Suppose every generic coordinate line has total length in $U$ belonging to $3\mathbb Z[1/2]$. On such a line with $t>0$ take the smallest side $s$ met. The others are integer multiples of it, so $t\in3s\mathbb Z$ and $s\le t/3$. Count each cube of side $a$ by integrating $a^{1-r}$ over its projection of measure $a^{r-1}$. In the direction of (12.1) the cube count is therefore at least
+\[
+         \int_{t(y)>0}(t(y)/3)^{1-r}\,dy\ge 3^{r-1}. \tag{12.2}
+\]
+Return to the dissection and temporarily split the tiles of side $4/3$ as in Section 8. If a nondyadic tile extends outside $C=\prod_i C_i$, a generic slice at a coordinate outside some $C_i$ meets one of the nondyadic tiles of this split dissection. No good cube meets that slice. In it, magnify by $3/2$ and take the union of all nondyadic sections. These give cubes of sides that are powers of two. On each generic coordinate line in the slice, the total nondyadic length before magnification is dyadic by subtracting the dyadic lengths from the ambient length. After magnification it belongs to $3\mathbb Z[1/2]$.
+
+By (12.2) in dimension $d-1$ the slice meets at least $3^{d-2}$ nondyadic cubes. Yet Section 8 gives only
+\[
+                 B+O(d^2)(3\tau/2)^d=O(Z)
+\]
+nondyadic cubes outside the good cubes, counting all nonstandard active tiles and the remaining cubes of side $2/3$. This is impossible eventually. The containment holds after undoing the temporary splits as well.
+
+\chaptertitle{13 \quad / \quad COMPRESSION}{No dyadic tile enters the product}
+
+Delete the gaps and margins of each $C_i$ by translation and magnify by $3/2$. This sends $C$ bijectively onto $[0,3)^d$ with the half-open convention. The translation on each axis before magnification is $x\mapsto |C_i\cap[0,x)|$. Every nondyadic cube is contained in $C$, so each of its intervals is translated intact, including across abutting pieces of $C_i$. The image is a cube of side a power of two. Write $D$ for the rest of $[0,3)^d$, a finite union of half-open boxes. Put $v=|D|$.
+
+Every generic coordinate line in the image box meets $D$ in total length belonging to $3\mathbb Z[1/2]$. Indeed the corresponding line in the original ambient cube meets the nondyadic tiles in a dyadic total length by subtraction, and all these tiles lie in $C$. Subtract this total from $|C_i|=2$ and multiply by $3/2$ to obtain the asserted property.
+
+The good cubes in the temporarily split dissection cover at least $K-O(d^2\tau^d)$ volume of $C$ before compression. All belong to the nondyadic part. Hence
+\[
+                v\le O(d^2)(3\tau/2)^d=o(3^d).
+\]
+Suppose $v>0$ and apply (12.1) with $U=D$ in dimension $d$. Lines with $t=3$ contribute at most $v/3^d$ to the integral in (12.1), since their parameter measure is at most $v/3$. On any generic line with $0<t<3$, the image cubes of nondyadic tiles occupy total length $3-t$. Let $s$ be the smallest side among them. If $s>1$ then $s=2$ and necessarily $t=1$, which does not belong to $3\mathbb Z[1/2]$. Thus $s\le1$, so three and every image side on the line are integer multiples of $s$. We get $t\in3s\mathbb Z$ again, hence $s\le t/3<1$.
+
+Only tiles counted by $B$ can yield image sides below one. Count each such image cube by integrating the inverse $(d-1)$st power of its side over its projection as in (12.2). We obtain
+\[
+ B\ge3^{d-1}\int_{0<t(y)<3} t(y)^{1-d}\,dy
+    \ge3^{d-1}(1-v/3^d).
+\]
+This contradicts $B=O(Z)$. Thus $v=0$, and the finite half-open grid then gives $D=\varnothing$.
+
+\lead{Congruence.}
+
+The image cubes fill volume $3^d$, and their volumes are integer powers of $K$, allowing negative exponents. Clearing denominators by a common power of $K$ and reducing modulo $K-1$ gives a nondyadic count congruent to $3^d$. The remaining cubes in the selected units fill volume $S^d-K$, where the ambient side $S$ is a power of two. Applying the same argument to their volumes gives a dyadic count congruent to zero. Thus $N\equiv F\equiv M\pmod{K-1}$.
+
+\lead{Completing the proof.} For exceptional dissections Section 7 gives $N\ge M$, so the congruence puts $N$ in the second progression. In a nonexceptional dissection all volumes in the original units are powers of $K$. Their sum is one, giving $N\equiv1\pmod{K-1}$ by the same argument. Together with the constructions on the first page this proves the classification.
+
+For large $d$, three consecutive counts have distinct residues modulo $K-1$. At least one of the last three integers up to $\lfloor F+\lambda Z\rfloor$ is therefore unattainable. This gives $c(d)>F+\lambda Z-3$ for every fixed $0<\lambda<1$ and all sufficiently large $d$. Taking the lower limit and then letting $\lambda$ increase to one gives the asserted bound. \hfill$\square$
+\end{document}
