@@ -15,6 +15,7 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 
 ## [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md)
 
+- [Two Lean failures in a branching-program argument](problems/p-vs-np/attempts/branching-program-elaboration.md)
 - [Counting can produce a language outside the desired class](problems/p-vs-np/attempts/counting.md)
 - [A very long run of successful depths does not give an induction](problems/p-vs-np/attempts/finite-depth.md)
 - [Beating a restricted family does not defeat every observer](problems/p-vs-np/attempts/restricted-observers.md)
