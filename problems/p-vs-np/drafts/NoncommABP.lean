@@ -4,6 +4,8 @@ import Mathlib
 # Noncommutative ABPs (draft header, replaced below)
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace PvsNP.NcABP
 
 open Finset
@@ -212,7 +214,7 @@ theorem glue_palindrome_iff (d : ℕ) (u v : Fin d → X) :
     have h1 := hp ⟨d + j, by omega⟩
     rw [glue_left _ _ _ _ (by simp [Fin.val_rev]; omega), glue_right _ _ _ _ (by simp)] at h1
     change u (Fin.rev j) = v j
-    convert h1 using 2 <;> exact Fin.ext (by simp [Fin.val_rev]; omega)
+    convert h1 using 2 <;> exact Fin.ext (by first | (simp [Fin.val_rev]; omega) | simp)
   · rintro rfl i
     by_cases hi : (i : ℕ) < d
     · rw [glue_right _ _ _ _ (by simp [Fin.val_rev]; omega), glue_left _ _ _ _ hi]
@@ -233,6 +235,7 @@ theorem partialMatrix_pal (d : ℕ) :
   ext u v
   simp only [partialMatrix, pal, Matrix.of_apply, Matrix.submatrix_apply, Matrix.one_apply,
     Equiv.refl_apply, glue_palindrome_iff]
+  congr
 
 /-- The middle coefficient matrix of the palindrome polynomial has full rank `|X| ^ d`. -/
 theorem rank_partialMatrix_pal (d : ℕ) :
@@ -303,5 +306,209 @@ theorem rank_partialMatrix_ones [Fintype X] [Nonempty X] [Field K] {d k l : ℕ}
     simpa using this
 
 end Ones
+
+/-! ## Part 3: the permanent and the determinant -/
+
+section PermDet
+
+variable {K : Type*} [Field K] {n : ℕ}
+
+/-- The word `(0, τ 0) (1, τ 1) ⋯ (n - 1, τ (n - 1))` in the variables `x_{i j}`. -/
+def rowWord (τ : Fin n → Fin n) : Fin n → Fin n × Fin n := fun i => (i, τ i)
+
+theorem rowWord_inj {τ τ' : Fin n → Fin n} : rowWord τ = rowWord τ' ↔ τ = τ' := by
+  constructor
+  · intro h
+    funext i
+    exact congrArg Prod.snd (congrFun h i)
+  · rintro rfl
+    rfl
+
+/-- The noncommutative polynomial `∑ σ, c σ • x_{0, σ 0} ⋯ x_{n-1, σ (n-1)}` of degree `n` in the
+variables `x_{i j}`, `(i, j) : Fin n × Fin n`. -/
+def permPoly (c : Equiv.Perm (Fin n) → K) : (Fin n → Fin n × Fin n) → K :=
+  fun w => ∑ σ : Equiv.Perm (Fin n), if w = rowWord σ then c σ else 0
+
+/-- The noncommutative permanent: coefficient `1` on `x_{0, σ 0} ⋯ x_{n-1, σ (n-1)}`. -/
+def perm (K : Type*) [Field K] (n : ℕ) : (Fin n → Fin n × Fin n) → K :=
+  permPoly fun _ => 1
+
+/-- The noncommutative determinant: coefficient `sign σ` on `x_{0, σ 0} ⋯ x_{n-1, σ (n-1)}`. -/
+def det (K : Type*) [Field K] (n : ℕ) : (Fin n → Fin n × Fin n) → K :=
+  permPoly fun σ => ((Equiv.Perm.sign σ : ℤ) : K)
+
+/-- The coefficient of the word `rowWord τ` is `c τ` if `τ` is a permutation, and `0` else. -/
+theorem permPoly_rowWord (c : Equiv.Perm (Fin n) → K) (τ : Fin n → Fin n) :
+    permPoly c (rowWord τ) =
+      if h : Function.Bijective τ then c (Equiv.ofBijective τ h) else 0 := by
+  unfold permPoly
+  split_ifs with h
+  · rw [Finset.sum_eq_single (Equiv.ofBijective τ h)]
+    · simp
+    · intro σ _ hσ
+      rw [ite_eq_right_iff]
+      intro heq
+      exfalso
+      apply hσ
+      ext i
+      have := congrFun (rowWord_inj.mp heq) i
+      simp [this]
+    · intro hnot
+      exact absurd (Finset.mem_univ _) hnot
+  · apply Finset.sum_eq_zero
+    intro σ _
+    rw [ite_eq_right_iff]
+    intro heq
+    exfalso
+    apply h
+    rw [rowWord_inj.mp heq]
+    exact σ.bijective
+
+section Split
+
+variable {k l : ℕ} (h : k + l = n)
+
+/-- The `k`-subsets of the columns. -/
+abbrev Subsets (n k : ℕ) := {S : Finset (Fin n) // S.card = k}
+
+include h in
+theorem card_compl_subset (S : Subsets n k) : (S.1ᶜ).card = l := by
+  rw [Finset.card_compl, Fintype.card_fin, S.2]
+  omega
+
+/-- The column function glued from the increasing enumeration of `S` (rows `0, …, k - 1`) and
+the increasing enumeration of the complement of `T` (rows `k, …, n - 1`). -/
+def tau (S T : Subsets n k) : Fin n → Fin n := fun i =>
+  if hi : (i : ℕ) < k then S.1.orderEmbOfFin S.2 ⟨i, hi⟩
+  else (T.1ᶜ).orderEmbOfFin (card_compl_subset h T) ⟨i - k, by omega⟩
+
+/-- The prefix word of length `k` attached to the column set `S`. -/
+def pre (S : Subsets n k) : Fin k → Fin n × Fin n :=
+  fun i => (⟨i, by omega⟩, S.1.orderEmbOfFin S.2 i)
+
+/-- The suffix word of length `l` attached to the column set `T` (using its complement). -/
+def suf (T : Subsets n k) : Fin l → Fin n × Fin n :=
+  fun j => (⟨k + j, by omega⟩, (T.1ᶜ).orderEmbOfFin (card_compl_subset h T) j)
+
+theorem glue_pre_suf (S T : Subsets n k) :
+    glue h (pre h S) (suf h T) = rowWord (tau h S T) := by
+  funext i
+  rw [glue_apply]
+  by_cases hi : (i : ℕ) < k
+  · simp only [hi, ↓reduceDIte, pre, rowWord, tau]
+  · simp only [hi, ↓reduceDIte, suf, rowWord, tau]
+    refine Prod.ext (Fin.ext ?_) rfl
+    simp only
+    omega
+
+theorem tau_bijective (S : Subsets n k) : Function.Bijective (tau h S S) := by
+  rw [← Finite.injective_iff_bijective]
+  intro i j hij
+  unfold tau at hij
+  split_ifs at hij with hi hj hj
+  · have := (S.1.orderEmbOfFin S.2).injective hij
+    exact Fin.ext (by simpa using congrArg Fin.val this)
+  · have h1 := S.1.orderEmbOfFin_mem S.2 ⟨i, hi⟩
+    have h2 := (S.1ᶜ).orderEmbOfFin_mem (card_compl_subset h S) ⟨j - k, by omega⟩
+    rw [hij] at h1
+    exact absurd h1 (Finset.mem_compl.mp h2)
+  · have h1 := S.1.orderEmbOfFin_mem S.2 ⟨j, hj⟩
+    have h2 := (S.1ᶜ).orderEmbOfFin_mem (card_compl_subset h S) ⟨i - k, by omega⟩
+    rw [← hij] at h1
+    exact absurd h1 (Finset.mem_compl.mp h2)
+  · have := ((S.1ᶜ).orderEmbOfFin (card_compl_subset h S)).injective hij
+    have := congrArg Fin.val this
+    simp only at this
+    exact Fin.ext (by omega)
+
+theorem tau_not_bijective {S T : Subsets n k} (hST : S ≠ T) :
+    ¬ Function.Bijective (tau h S T) := by
+  obtain ⟨x, hxT, hxS⟩ : ∃ x ∈ T.1, x ∉ S.1 := by
+    by_contra hx
+    push Not at hx
+    apply hST
+    exact Subtype.ext (Finset.eq_of_subset_of_card_le hx (by rw [S.2, T.2])).symm
+  intro hb
+  obtain ⟨i, hi⟩ := hb.2 x
+  unfold tau at hi
+  split_ifs at hi with hik
+  · exact hxS (hi ▸ S.1.orderEmbOfFin_mem S.2 ⟨i, hik⟩)
+  · have h2 := (T.1ᶜ).orderEmbOfFin_mem (card_compl_subset h T) ⟨i - k, by omega⟩
+    rw [hi] at h2
+    exact Finset.mem_compl.mp h2 hxT
+
+/-- **Nisan's bound for `permPoly`.** If all coefficients `c σ` are nonzero, then the matrix
+`M_k` of `∑ σ, c σ • x_{0, σ 0} ⋯ x_{n-1, σ (n-1)}` has rank at least `n.choose k`: the rows
+`pre S` and columns `suf T`, for `k`-subsets `S`, `T` of the columns, form a diagonal
+submatrix with nonzero diagonal. -/
+theorem choose_le_rank_permPoly (c : Equiv.Perm (Fin n) → K) (hc : ∀ σ, c σ ≠ 0) :
+    n.choose k ≤ (partialMatrix h (permPoly c)).rank := by
+  have key := card_le_rank_of_submatrix_eq_diagonal (partialMatrix h (permPoly c))
+    (pre h) (suf h) (fun S => partialMatrix h (permPoly c) (pre h S) (suf h S)) ?_ ?_
+  · simpa using key
+  · intro S
+    simp only [partialMatrix, Matrix.of_apply, glue_pre_suf, permPoly_rowWord,
+      tau_bijective h S, ↓reduceDIte]
+    exact hc _
+  · ext S T
+    rw [Matrix.submatrix_apply, Matrix.diagonal_apply]
+    split_ifs with hST
+    · rw [hST]
+    · simp only [partialMatrix, Matrix.of_apply, glue_pre_suf, permPoly_rowWord,
+        tau_not_bijective h hST, ↓reduceDIte]
+
+end Split
+
+theorem sign_cast_ne_zero (σ : Equiv.Perm (Fin n)) : ((Equiv.Perm.sign σ : ℤ) : K) ≠ 0 := by
+  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> simp [hs]
+
+/-- `rank (M_k perm) ≥ n.choose k`. -/
+theorem choose_le_rank_perm {k l : ℕ} (h : k + l = n) :
+    n.choose k ≤ (partialMatrix h (perm K n)).rank :=
+  choose_le_rank_permPoly h _ fun _ => one_ne_zero
+
+/-- `rank (M_k det) ≥ n.choose k`. -/
+theorem choose_le_rank_det {k l : ℕ} (h : k + l = n) :
+    n.choose k ≤ (partialMatrix h (det K n)).rank :=
+  choose_le_rank_permPoly h _ sign_cast_ne_zero
+
+/-- `∑ k ≤ n, n.choose k = 2 ^ n`, summed over `Fin (n + 1)`. -/
+theorem sum_fin_choose (n : ℕ) : ∑ k : Fin (n + 1), n.choose k = 2 ^ n := by
+  rw [Fin.sum_univ_eq_sum_range (fun k => n.choose k), Nat.sum_range_choose]
+
+/-- Every noncommutative ABP for `permPoly c` (all `c σ ≠ 0`) has at least `2 ^ n` nodes. -/
+theorem permPoly_size (c : Equiv.Perm (Fin n) → K) (hc : ∀ σ, c σ ≠ 0)
+    (A : ABP (Fin n × Fin n) K n) (hA : A.Computes (permPoly c)) : 2 ^ n ≤ A.size := by
+  rw [← sum_fin_choose]
+  refine le_trans ?_ (sum_rank_partialMatrix_le_size A hA)
+  exact Finset.sum_le_sum fun k _ => choose_le_rank_permPoly _ c hc
+
+/-- **Permanent, width.** Every noncommutative ABP for the `n × n` permanent has at least
+`n.choose k` nodes in layer `k`. -/
+theorem perm_width (A : ABP (Fin n × Fin n) K n) (hA : A.Computes (perm K n)) {k : ℕ}
+    (hk : k ≤ n) : n.choose k ≤ A.width k :=
+  (choose_le_rank_perm (Nat.add_sub_of_le hk)).trans
+    (rank_partialMatrix_le_width A hA (Nat.add_sub_of_le hk))
+
+/-- **Determinant, width.** Every noncommutative ABP for the `n × n` determinant has at least
+`n.choose k` nodes in layer `k`. -/
+theorem det_width (A : ABP (Fin n × Fin n) K n) (hA : A.Computes (det K n)) {k : ℕ}
+    (hk : k ≤ n) : n.choose k ≤ A.width k :=
+  (choose_le_rank_det (Nat.add_sub_of_le hk)).trans
+    (rank_partialMatrix_le_width A hA (Nat.add_sub_of_le hk))
+
+/-- **Permanent, size.** Every noncommutative ABP for the `n × n` permanent has at least
+`2 ^ n` nodes. -/
+theorem perm_size (A : ABP (Fin n × Fin n) K n) (hA : A.Computes (perm K n)) :
+    2 ^ n ≤ A.size :=
+  permPoly_size _ (fun _ => one_ne_zero) A hA
+
+/-- **Determinant, size.** Every noncommutative ABP for the `n × n` determinant has at least
+`2 ^ n` nodes. -/
+theorem det_size (A : ABP (Fin n × Fin n) K n) (hA : A.Computes (det K n)) :
+    2 ^ n ≤ A.size :=
+  permPoly_size _ sign_cast_ne_zero A hA
+
+end PermDet
 
 end PvsNP.NcABP
