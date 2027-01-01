@@ -8,6 +8,8 @@ For an integer $d\ge 1$, let $c(d)$ be the least integer such that for every int
 
 [The follow-up](sharpened.md) sharpens the asymptotic coefficient to one and proves a matching asymptotic for the first dissection with an exceptional side. The [error estimate](error-term.md) bounds the shortfall from $3^d$ by $O(2.76^d)$. This first note supplies the explicit estimate and the geometric lemmas that proof uses.
 
+The [exact result for large dimensions](exact.md) then proposes $m_d=3^d-2^d+1$ and characterizes equality. It needs the two-scale argument and only the planar lemma from the error estimate.
+
 ## Explicit estimate
 
 For $d\ge32$ set
