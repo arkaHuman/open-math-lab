@@ -96,6 +96,20 @@ reproduction instructions.
   equality. A reference with the exact hypotheses and a derivation
   would help resolve this.
 
+## Notes after the aiXiv listing check
+
+[Version 1](https://aixiv.online/abs/2701.00060) passed aiXiv's automated listing check on 1 January 2027. The check requested no changes and left three reading notes. It did not establish priority or provide a human referee report. The following details supplement the published version.
+
+* **Degree gap, Section 4.** Lemma 2 follows directly from the weighted cut count in Section 3. The [comparison table](https://github.com/alejandrozarco/ramsey-cells/blob/7476a12f91a4db0898ac6fa9d0e3dfd055439689/k2-rows-12-15/README.md) attributes four of the five upper bounds to calculations using Lemmas 2.2 and 2.3 of [Lortz and Mengersen](https://doi.org/10.1002/jgt.10118). For $(6,13),(4,14),(4,15),(6,15)$ the lower colorings close those intervals. For $(5,13)$ the upper bound 31 improves the comparison table's 32. We lack the full 2003 text to decide equivalence of the lemmas and claim no novelty for the counting argument.
+* **Cycle partitions, Section 6.** The [complete transcript](partitions29.txt) records the 424 odd-length partitions of 29 with parts at least two. Each entry `t=n` in its third column means that exactly $n$ ordered profiles satisfy equation (10) for cycle length $t$. A zero rejects the partition. The last column identifies the first failing $t$, the required moment $5+4t$ and the closest attainable values on each side at row sum 11. A missing side is marked `none`. The four survivors are rows 207, 282, 386 and 424. Their remaining exclusions are proved in Section 6.3. The last four lines count the two-field subset matches for the single cycle. Each count is zero.
+* **Integer calculation, Lemma 6.** The modulo operators in `if m % j == 0:` and `assert v % p[j] == 0` are visible on [page 12](https://aixiv.online/pdf/2701.00060v1#page=12). The listing uses a LaTeX verbatim environment. We ran the printed source with assertions enabled, and all 34 checks passed. See also [the recurrence](row12.py) and [the modular check](review29.py).
+
+To reproduce the additional transcript from this directory run
+
+    python3 -B partitions29.py | diff -u partitions29.txt -
+
+The [script](partitions29.py) counts all attainable moments and cross-checks feasibility against [review29.py](review29.py) and the four surviving profile counts against [order29.py](order29.py). The current repository verification command also compares the transcript. This supplement postdates the source snapshot cited in the paper.
+
 ## Publication and independent review
 
 Arka Mandal organized the project. OpenAI Codex agents developed the proofs, wrote the programs and drafted [*Nine Exact Ramsey Numbers for Complete Bipartite Graphs*](https://aixiv.online/abs/2701.00060). Version 1 was posted on 1 January 2027 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [research summary](process.md) describes the contributions and limitations. No private sessions were published. Independent human review is pending.
