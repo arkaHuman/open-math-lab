@@ -1,0 +1,9 @@
+g=0 orbits=4 labeled=2100
+g=1 orbits=21 labeled=5280
+g=2 orbits=50 labeled=5435
+g=3 orbits=62 labeled=5385
+g=4 orbits=17 labeled=1512
+g=5 orbits=3 labeled=200
+g=6 orbits=0 labeled=0
+g=7 orbits=0 labeled=0
+Total representatives=157 labeled templates=19912

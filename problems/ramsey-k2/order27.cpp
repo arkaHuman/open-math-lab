@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <numeric>
+#include <string>
 #include <vector>
 
 namespace {
@@ -21,6 +22,7 @@ int first(Mask a) { return __builtin_ctz(a); }
 constexpr Mask bit(int i) { return 1u<<i; }
 constexpr Mask ALL=bit(N)-1;
 int g;
+bool audit=false;
 Small A,C;
 Big Y; // The neighbors of an exterior vertex in the seven-set
 Small B; // The transpose relation
@@ -114,6 +116,13 @@ void solve(Mask remaining, int depth) {
 // All the edges except those within the exterior set are now fixed.
 void testY() {
     ++templates;
+    if(audit) {
+        cout << g;
+        for(auto mask:A) cout << ' ' << mask;
+        for(auto mask:C) cout << ' ' << mask;
+        cout << endl;
+        return;
+    }
     for(int i=0;i<M;++i){
         B[i]=0;
         for(int j=0;j<N;++j) if(Y[j]&bit(i)) B[i]|=bit(j);
@@ -225,10 +234,14 @@ void run() {
         } while(next_permutation(p.begin(),p.end()));
         shapes=templates=feasible=options=maxOptions=nodes=0;
         chooseA(0);
-        cout<<"g "<<g<<" shapes "<<shapes<<" templates "<<templates<<" feasible "<<feasible
+        if(!audit) cout<<"g "<<g<<" shapes "<<shapes<<" templates "<<templates<<" feasible "<<feasible
             <<" choices "<<options<<" max "<<maxOptions<<" nodes "<<nodes<<endl;
     }
 }
 }
 
-int main() { run(); }
+int main(int argc,char** argv) {
+    audit=argc==2 && std::string(argv[1])=="--audit";
+    if(argc!=1 && !audit) return 1;
+    run();
+}
