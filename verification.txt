@@ -2,6 +2,7 @@ Reproduced a402716/classify.txt
 Reproduced a402716/small.txt
 Reproduced ramsey-k2/audit27.txt
 Reproduced ramsey-k2/order27.txt
+Reproduced ramsey-k2/review27.txt
 No cyclic subset within the cap: 29 11 4
 No cyclic subset within the cap: 31 10 3
 2 0 additional isomorphism classes []
@@ -18,6 +19,11 @@ Reproduced a402716/arithmetic.txt
 Reproduced ramsey-k2/verification.txt
 Reproduced ramsey-k2/four14.txt
 Reproduced ramsey-k2/six15.txt
+Reproduced ramsey-k2/nine.g6
+Reproduced ramsey-k2/check_g6.txt
+Reproduced ramsey-k2/reviewfive.txt
+Reproduced ramsey-k2/review29.txt
+Reproduced ramsey-k2/extend.txt
 Reproduced ramsey-k2/order29.txt
 Reproduced ramsey-k2/row12.txt
 Reproduced ramsey-k2/defect.txt

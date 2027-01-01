@@ -39,6 +39,9 @@ def main():
                                check=True, encoding="utf-8")
         compare(audited.stdout, "ramsey-k2/audit27.txt")
         compare(run(str(order27)), "ramsey-k2/order27.txt")
+        review27 = work/"review27"
+        run("c++", "-O3", "-std=c++17", "ramsey-k2/review27.cpp", "-o", str(review27))
+        compare(run(str(review27)), "ramsey-k2/review27.txt")
         sums = work/"sums"
         run("c++", "-O2", "-std=c++17", "ramsey-k2/sums.cpp", "-o", str(sums))
         for n,k,a in (("29","11","4"), ("31","10","3")):
@@ -52,6 +55,9 @@ def main():
     compare(python("ramsey-k2/check.py"),"ramsey-k2/verification.txt")
     compare(python("ramsey-k2/four14.py"),"ramsey-k2/four14.txt")
     compare(python("ramsey-k2/six15.py"),"ramsey-k2/six15.txt")
+    compare(python("ramsey-k2/export_g6.py"),"ramsey-k2/nine.g6")
+    for program in ("check_g6", "reviewfive", "review29", "extend"):
+        compare(python(f"ramsey-k2/{program}.py"),f"ramsey-k2/{program}.txt")
     compare(python("ramsey-k2/order29.py"),"ramsey-k2/order29.txt")
     compare(python("ramsey-k2/row12.py"),"ramsey-k2/row12.txt")
     compare(python("ramsey-k2/defect.py"),"ramsey-k2/defect.txt")
