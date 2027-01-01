@@ -1,0 +1,6 @@
+Side 4/2, dimension 2: 40 tilings
+Side 6/2, dimension 2: 10668 tilings
+Side 6/3, dimension 2: 10668 tilings
+Side 4/2, dimension 3: 2098 tilings
+Side 4/4, dimension 3: 2098 tilings
+All checks passed on 25572 grid tilings and one additional example

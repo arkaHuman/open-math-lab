@@ -8,7 +8,7 @@ Each status describes this repository's progress. A candidate still needs extern
 | --- | --- | --- |
 | [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md) | Partial result | Is the limiting density greater than 7/8, or can one directly exclude the remaining close pairs? |
 | [A402716 · All minimizing graphs](problems/a402716/README.md) | Candidate proof | Audit the disjoint count on page 3 or independently enumerate the small cases. |
-| [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md) | Partial result | Try to combine two consecutive magnifications to control tiles that are close to half a unit. |
+| [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md) | Partial result | Review the residue argument and entropy estimates. How close is the corner construction to the exact minimum? |
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
 | [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md) | Open | Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison. |
 | [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md) | Candidate proof | Check the order-29 cut and cycle arguments independently. Can they also bound (6,12)? |
@@ -47,7 +47,7 @@ The minimum was known. Our draft classifies equality, including seven extra grap
 
 How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?
 
-A candidate lower bound gives liminf c(d)/3^d at least log₂(4/3). The general growth rate remains open.
+Candidate asymptotic m_d ∼ 3^d for the first exceptional side, giving liminf c(d)/3^d ≥ 1. The general cutoff remains open.
 
 [Source](https://www.erdosproblems.com/769)
 

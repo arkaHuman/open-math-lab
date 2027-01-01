@@ -6,7 +6,9 @@ For an integer $d\ge 1$, let $c(d)$ be the least integer such that for every int
 
 [Erdős problem 769](https://www.erdosproblems.com/769) asks for good bounds on this cutoff. The particular proposal $c(d)\gg d^d$ has been refuted. The more general growth problem remains. [Ivaj's December 2026 note](https://github.com/Ivaj1/erdos-769-cube-dissection/blob/30ecd0e056ec1555bc4bd72f2b88ffd31f0f47f9/informe.txt) proposes $c(d)\ge\lceil 3^d/18\rceil$. We use its scaling and projection strategy. The changes are to use line sections at the first range of scales, prove a stronger planar bound at areas seven and eight, and exploit integer area thresholds separately.
 
-## Claim
+[The follow-up](sharpened.md) sharpens the asymptotic coefficient to one and proves a matching asymptotic for the first dissection with an exceptional side. This first note supplies the explicit estimate and the geometric lemmas that proof uses.
+
+## Explicit estimate
 
 For $d\ge32$ set
 
@@ -174,4 +176,4 @@ Run `python3 -B problems/erdos-769/verify.py` from the lab root. Python 3.9.6 wa
 
 Expected totals are 1,352 endpoint checks and 101 side inventories across 21,499 tilings. These finite tests do not certify the general mathematical proof or the entropy argument. The [status note](sources.md) describes the comparison with earlier work. AI tools developed the argument and tests. No human review or priority claim is recorded.
 
-The remaining problem is to close the gap to upper bounds. Even proving that every exceptional tiling needs at least $3^d-2^d+1$ pieces would leave the cutoff's growth on larger scales unresolved. A concrete next step is to test whether a simultaneous argument at two consecutive magnifications can improve the factor $\gamma$.
+The remaining problem is to close the gap to upper bounds. Even proving that every exceptional tiling needs at least $3^d-2^d+1$ pieces would leave the cutoff's growth on larger scales unresolved. The [two-scale argument](sharpened.md) gives the asymptotic version.
