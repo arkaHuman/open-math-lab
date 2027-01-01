@@ -3,7 +3,7 @@
   "status": "partial",
   "source": "https://oeis.org/A371823",
   "question": "In each greedy row of length n ≥ 7, do all pairs of deletions give different patterns?",
-  "progress": "A positive limit for the normalized total pattern count implies at most O(n) missing two-deletion patterns. Exact equality remains open.",
+  "progress": "The normalized total has a positive limit. At every fixed deletion depth, deficits come from a finite list of polynomials. For two deletions the linear coefficient counts adjacent consecutive values. Exact equality remains open.",
   "next": "Is the limiting density greater than 7/8, or can one directly exclude the remaining close pairs?",
   "related": {}
 }

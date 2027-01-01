@@ -17,6 +17,8 @@ published seed as in [Formal Conjectures PR 10481](https://github.com/google-dee
 [Thomas Scheuerle's conjecture A371823](https://oeis.org/A371823) asks
 whether $T(n,n-2)=\binom n2$ for every integer $n\ge7$.
 
+See the [exact local formula for deletion deficits](deficit.md). If $a_n$ counts neighboring positions with consecutive values, then the number of missing two-deletion patterns is $a_n n+O(1)$. The [uniform random model](../random-patterns/README.md) uses a related argument.
+
 ## Result and gap
 
 **Partial result, pending independent review.** Write $\pi_n$ for

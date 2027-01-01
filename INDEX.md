@@ -12,6 +12,7 @@ Each status describes this repository's progress. A candidate still needs extern
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
 | [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md) | Open | Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison. |
 | [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md) | Candidate proof | Check the order-29 cut and cycle arguments independently. Can they also bound (6,12)? |
+| [Distinct patterns in uniform random permutations](problems/random-patterns/README.md) | Candidate proof | Check the bound for two random orders and the localization of all competing occurrences independently. |
 | [TOPP 44 · Coloring great circles](problems/topp-44/README.md) | Partial result | Find a way to preserve constraints on consecutive original vertices or improve the enlargement bounds. |
 
 ## Connections
@@ -19,6 +20,7 @@ Each status describes this repository's progress. A candidate still needs extern
 These are links between ideas or methods. None by itself implies a reduction or a proof.
 
 - [a371823](problems/a371823/README.md) ↔ [erdos-769](problems/erdos-769/README.md) — Both arguments bound counts using entropy. The cube proof conditions on the other coordinates, while the permutation proof encodes subsequence masks with a prefix code.
+- [a371823](problems/a371823/README.md) ↔ [random-patterns](problems/random-patterns/README.md) — Both count subsequence patterns through their deletion masks. The same small rectangles control local swaps. The random model gives no deterministic conclusion about the greedy rows.
 - [a402716](problems/a402716/README.md) ↔ [p-vs-np](problems/p-vs-np/README.md) — Both study Boolean functions via polynomials. A support count in this graph family gives no general circuit lower bound.
 - [a402716](problems/a402716/README.md) ↔ [ramsey-k2](problems/ramsey-k2/README.md) — Both use finite graph enumeration. Here equivalence is up to relabeling. A Ramsey certificate only needs to give one graph achieving a bound.
 - [green-24](problems/green-24/README.md) ↔ [p-vs-np](problems/p-vs-np/README.md) — Both projects have explicit examples that block a natural induction. The mechanisms differ, but each example tests which hypothesis the induction is missing.
@@ -31,7 +33,7 @@ These are links between ideas or methods. None by itself implies a reduction or 
 
 In each greedy row of length n ≥ 7, do all pairs of deletions give different patterns?
 
-A positive limit for the normalized total pattern count implies at most O(n) missing two-deletion patterns. Exact equality remains open.
+The normalized total has a positive limit. At every fixed deletion depth, deficits come from a finite list of polynomials. For two deletions the linear coefficient counts adjacent consecutive values. Exact equality remains open.
 
 [Source](https://oeis.org/A371823)
 
@@ -74,6 +76,14 @@ Find the ordinary Ramsey numbers for pairs of complete bipartite graphs with two
 Eight candidate exact values in rows 12 to 15 and three narrowed intervals. Seven values in rows 10 and 11, including a prior coloring.
 
 [Source](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/#page=22)
+
+### [Distinct patterns in uniform random permutations](problems/random-patterns/README.md)
+
+What is the asymptotic expected number of distinct classical patterns in a uniform permutation of size n?
+
+Candidate mean asymptotic e^(−2) 2^n and a nonconstant limiting distribution for the normalized count. The linked preprint on lower bounds was withdrawn.
+
+[Source](https://arxiv.org/abs/2601.13194)
 
 ### [TOPP 44 · Coloring great circles](problems/topp-44/README.md)
 
