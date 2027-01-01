@@ -6,7 +6,39 @@ import PvsNP.NisanWigderson
 /-!
 # Nisan's generator for constant-depth circuits
 
-TODO docstring
+Nisan (1991): the Nisan–Wigderson generator with parity as the hard function fools
+constant-depth circuits, unconditionally. The seed is `z : Fin L → Bool`, the design is given
+by `m` embeddings `e i : Fin r ↪ Fin L` whose ranges pairwise meet in at most `a` points, and
+output bit `i` is the parity of `z` on the `i`-th set (`gen`, `gen_apply`). Tests are gates `C`
+of a circuit `G : List (Ckt m)` closed under inputs (the model of `PvsNP.ParityAC0`), and the
+gap is in counting form, `gap e T = |#{z | T (gen e z)} * 2 ^ m - #{u | T u} * 2 ^ L|`.
+
+* **Part 1** (`exists_subst_circuit`): replacing each input `i` of `G` by a function of at
+  most `a` variables gives a circuit with at most `G.length + 2 * m * (2 ^ a + 1)` gates in
+  which every gate has depth at most its old depth plus `2` (each literal becomes a DNF with at
+  most `2 ^ a` terms).
+* **Part 2** (`exists_predictor`): a gap `Δ` gives a position `k`, a fixing `y` of the seed
+  outside the `k`-th set, constants `u₀` and a bit `c` such that `c xor C (inner …)` agrees
+  with parity on at least a `1 / 2 + Δ / (m * 2 ^ (m + L))` fraction of the `2 ^ r` free
+  inputs, with every inner function depending on at most `a` bits. This is
+  `PvsNP.NW.distinguisher_gives_approximator` specialised to parity.
+* **Part 3** (`nisan_gap_sq_le`, `nisan_advantage_le`): if `C` has depth at most `d` and
+  `68 * s * (16 * s + 1) ^ (d + 1) ≤ r`, then
+  `gap ^ 2 * 2 ^ (s + 1) ≤ M' * m ^ 2 * 4 ^ (m + L)` with `M' = G.length + 2 * m * (2 ^ a + 1)`,
+  i.e. the advantage `ε = gap / 2 ^ (m + L)` has `ε ^ 2 ≤ M' * m ^ 2 / 2 ^ (s + 1)`. Proof:
+  Part 2, then Part 1 turns the predictor into a depth-`(d + 2)` circuit on `r` bits, and
+  `PvsNP.LMN.correlation_parity_le` bounds its correlation with parity.
+* **Part 4** (`nisan_prime_design`): with the polynomial design over `ZMod p`
+  (`PvsNP.NW.exists_prime_design`), a generator from `p ^ 2` to `p ^ t` bits with this bound.
+* **Part 5** (`nisan_example`): a prime `p` for which `p ^ 2` seed bits are stretched to
+  `p ^ 3` bits and every gate of depth at most `2` in a circuit with at most `2 ^ 100` gates has
+  advantage at most `2 ^ (-100)`.
+
+What is NOT here: the generator fools constant-depth circuits only. Derandomizing `BPP` with
+the Nisan–Wigderson construction would need a function that is hard for general circuits,
+which is open; nothing here says anything about P versus NP. The constants are those of the
+LMN statement in `PvsNP.LMN` and are not optimised; the seed length is not tuned to
+polylogarithmic form.
 -/
 
 namespace PvsNP.NisanAC0
@@ -348,20 +380,20 @@ theorem card_agree_add_card_disagree (f : BoolFn r) :
 at most; the square is unchanged. -/
 theorem corr_xor_sq (c : Bool) (f : BoolFn r) :
     corr (fun x => xor c (f x)) ^ 2 = corr f ^ 2 := by
+  have e1 : (univ.filter fun x : Fin r → Bool => xor c (f x) = parity x) =
+      univ.filter fun x => (c = false ∧ f x = parity x) ∨ (c = true ∧ ¬ f x = parity x) :=
+    filter_congr fun x _ => by cases c <;> cases f x <;> cases parity x <;> decide
+  have e2 : (univ.filter fun x : Fin r → Bool => ¬ xor c (f x) = parity x) =
+      univ.filter fun x => (c = false ∧ ¬ f x = parity x) ∨ (c = true ∧ f x = parity x) :=
+    filter_congr fun x _ => by cases c <;> cases f x <;> cases parity x <;> decide
+  show ((#(univ.filter fun x : Fin r → Bool => xor c (f x) = parity x) : ℤ) -
+      #(univ.filter fun x : Fin r → Bool => ¬ xor c (f x) = parity x)) ^ 2 =
+    ((#(univ.filter fun x : Fin r → Bool => f x = parity x) : ℤ) -
+      #(univ.filter fun x : Fin r → Bool => ¬ f x = parity x)) ^ 2
+  rw [e1, e2]
   cases c
-  · simp only [Bool.false_xor]
-  · have e1 : ({x | xor true (f x) = parity x} : Finset (Fin r → Bool)) =
-        {x | ¬ f x = parity x} := by
-      ext x
-      simp only [mem_filter, mem_univ, true_and]
-      cases f x <;> cases parity x <;> simp
-    have e2 : ({x | ¬ xor true (f x) = parity x} : Finset (Fin r → Bool)) =
-        {x | f x = parity x} := by
-      ext x
-      simp only [mem_filter, mem_univ, true_and]
-      cases f x <;> cases parity x <;> simp
-    unfold corr
-    rw [e1, e2]
+  · simp
+  · simp only [Bool.true_eq_false, false_and, true_and, false_or]
     ring
 
 /-- The arithmetic of Part 3. If `2 ^ r * (K + 2 Δ) ≤ 2 K A` (the predictor agrees with
@@ -422,19 +454,26 @@ theorem nisan_gap_sq_le (e : Fin m → (Fin r ↪ Fin L)) {a : ℕ}
     rw [hφe w]
   have hcorr' : corr (fun w => xor c ((φ C).eval w)) ^ 2 * 2 ^ s ≤
       2 * (G'.length : ℤ) * 4 ^ r := by
-    rw [corr_xor_sq]
+    rw [corr_xor_sq c (φ C).eval]
     exact hcorr
   rw [hfun] at hcorr'
-  set F : BoolFn r := fun w => xor c (C.eval fun i => inner e k y u₀ i w) with hF
-  have hsum := card_agree_add_card_disagree F
+  have hsum := card_agree_add_card_disagree
+    (fun w => xor c (C.eval fun i => inner e k y u₀ i w))
+  beta_reduce at hsum
+  have hpred2 : 2 ^ r * (m * 2 ^ (m + L) + 2 * Δ) ≤ 2 * (m * 2 ^ (m + L)) *
+      #{w | xor c (C.eval fun i => inner e k y u₀ i w) = parity w} := by
+    rw [← mul_assoc]
+    exact hpred
   have hpred' : (2 : ℤ) ^ r * ((m * 2 ^ (m + L) : ℕ) + 2 * Δ) ≤
-      2 * (m * 2 ^ (m + L) : ℕ) * (#{x | F x = parity x} : ℕ) := by
-    exact_mod_cast hpred
+      2 * (m * 2 ^ (m + L) : ℕ) *
+        (#{w | xor c (C.eval fun i => inner e k y u₀ i w) = parity w} : ℕ) := by
+    exact_mod_cast hpred2
   have hKpos : (0 : ℤ) < ((m * 2 ^ (m + L) : ℕ) : ℤ) := by
     have : 0 < m * 2 ^ (m + L) := Nat.mul_pos hm (by positivity)
     exact_mod_cast this
   have key := arith_step (M := G'.length) r s hKpos (Int.natCast_nonneg Δ)
-    (X := corr F) (by unfold corr; linarith) hpred' hcorr'
+    (X := corr fun w => xor c (C.eval fun i => inner e k y u₀ i w))
+    (by unfold corr; beta_reduce; linarith) hpred' hcorr'
   have hlen' : ((G'.length : ℕ) : ℤ) ≤ ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) := by
     exact_mod_cast hlen
   rw [← hΔ]
@@ -445,5 +484,82 @@ theorem nisan_gap_sq_le (e : Fin m → (Fin r ↪ Fin L)) {a : ℕ}
         push_cast
         rw [show (4 : ℤ) = 2 ^ 2 by norm_num, ← pow_mul, mul_comm 2 (m + L), pow_mul]
         ring
+
+/-- **Part 3, advantage form.** Under the hypotheses of `nisan_gap_sq_le`, if moreover
+`M' * m ^ 2 * 4 ^ k ≤ 2 ^ (s + 1)` with `M' = G.length + 2 * m * (2 ^ a + 1)`, then
+`gap * 2 ^ k ≤ 2 ^ (m + L)`: the test `C` tells the generator's output from uniform bits
+with advantage at most `2 ^ (-k)`. -/
+theorem nisan_advantage_le (e : Fin m → (Fin r ↪ Fin L)) {a : ℕ}
+    (ha : ∀ i j, i ≠ j → #(univ.map (e i) ∩ univ.map (e j)) ≤ a) (hm : 0 < m)
+    {G : List (Ckt m)} (hG : SubClosed G) {C : Ckt m} (hC : C ∈ G) {d : ℕ}
+    (hd : C.depth ≤ d) (s : ℕ) (hr : 68 * s * (16 * s + 1) ^ (d + 1) ≤ r) {k : ℕ}
+    (hk : (G.length + 2 * m * (2 ^ a + 1)) * m ^ 2 * 4 ^ k ≤ 2 ^ (s + 1)) :
+    gap e C.eval * 2 ^ k ≤ 2 ^ (m + L) := by
+  have h := nisan_gap_sq_le e ha hm hG hC hd s hr
+  have hk' : ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) * (m : ℤ) ^ 2 * 4 ^ k ≤
+      2 ^ (s + 1) := by exact_mod_cast hk
+  have h4 : ∀ n : ℕ, (4 : ℤ) ^ n = (2 ^ n) ^ 2 := fun n => by
+    rw [← pow_mul, mul_comm, pow_mul]
+    norm_num
+  have hS : (0 : ℤ) < 2 ^ (s + 1) := by positivity
+  have hsq : (gap e C.eval * 2 ^ k) ^ 2 ≤ (2 ^ (m + L)) ^ 2 := by
+    refine le_of_mul_le_mul_right ?_ hS
+    calc (gap e C.eval * 2 ^ k) ^ 2 * 2 ^ (s + 1) =
+          gap e C.eval ^ 2 * 2 ^ (s + 1) * 4 ^ k := by rw [h4 k]; ring
+      _ ≤ ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) * m ^ 2 * 4 ^ (m + L) * 4 ^ k :=
+          mul_le_mul_of_nonneg_right h (by positivity)
+      _ = ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) * m ^ 2 * 4 ^ k * 4 ^ (m + L) := by ring
+      _ ≤ 2 ^ (s + 1) * 4 ^ (m + L) := mul_le_mul_of_nonneg_right hk' (by positivity)
+      _ = (2 ^ (m + L)) ^ 2 * 2 ^ (s + 1) := by rw [h4 (m + L)]; ring
+  exact (pow_le_pow_iff_left₀ (mul_nonneg (gap_nonneg e _) (by positivity)) (by positivity)
+    (by norm_num : (2 : ℕ) ≠ 0)).1 hsq
+
+/-! ## Part 4: the explicit generator from the polynomial design -/
+
+/-- **Part 4 (Nisan's generator with the polynomial design).** For a prime `p` and `t ≤ p`
+there are `p ^ t` embeddings `Fin p ↪ Fin (p ^ 2)` (the graphs of the polynomials of degree
+less than `t` over `ZMod p`, from `PvsNP.NW.exists_prime_design`) whose ranges pairwise
+share at most `t - 1` points, such that the generator `gen e`, stretching `p ^ 2` seed bits
+to `p ^ t` output bits, satisfies the bound of `nisan_gap_sq_le` against every test of depth
+at most `d` whenever `68 * s * (16 * s + 1) ^ (d + 1) ≤ p`. -/
+theorem nisan_prime_design (p : ℕ) [Fact p.Prime] {t : ℕ} (ht : t ≤ p) :
+    ∃ e : Fin (p ^ t) → (Fin p ↪ Fin (p ^ 2)),
+      (∀ i j, i ≠ j → #(univ.map (e i) ∩ univ.map (e j)) ≤ t - 1) ∧
+        ∀ (G : List (Ckt (p ^ t))), SubClosed G → ∀ C ∈ G, ∀ (d s : ℕ), C.depth ≤ d →
+          68 * s * (16 * s + 1) ^ (d + 1) ≤ p →
+            gap e C.eval ^ 2 * 2 ^ (s + 1) ≤
+              ((G.length + 2 * p ^ t * (2 ^ (t - 1) + 1) : ℕ) : ℤ) * ((p ^ t : ℕ) : ℤ) ^ 2 *
+                4 ^ (p ^ t + p ^ 2) := by
+  obtain ⟨e, he⟩ := NW.exists_prime_design p ht
+  have hm : 0 < p ^ t := pow_pos (Fact.out : p.Prime).pos t
+  exact ⟨e, he, fun G hG C hC d s hd hr => nisan_gap_sq_le e he hm hG hC hd s hr⟩
+
+/-! ## Part 5: a numerical instance -/
+
+set_option exponentiation.threshold 1100 in
+/-- **Part 5 (sanity check).** There is a prime `p` and a design such that Nisan's generator
+stretches `p ^ 2` seed bits to `p ^ 3 > p ^ 2` output bits and every test given by a gate of
+depth at most `2` in a circuit with at most `2 ^ 100` gates has advantage at most `2 ^ (-100)`
+(`gap * 2 ^ 100 ≤ 2 ^ (m + L)`, against the trivial bound `gap ≤ 2 ^ (m + L)` of `gap_le`).
+Here `s = 1000` and `p` is a prime with `N < p ≤ 2 N` for `N = 68 * 1000 * 16001 ^ 3`
+(Bertrand's postulate). -/
+theorem nisan_example : ∃ p : ℕ, p.Prime ∧ p ^ 2 < p ^ 3 ∧
+    ∃ e : Fin (p ^ 3) → (Fin p ↪ Fin (p ^ 2)),
+      ∀ (G : List (Ckt (p ^ 3))), SubClosed G → G.length ≤ 2 ^ 100 → ∀ C ∈ G,
+        C.depth ≤ 2 → gap e C.eval * 2 ^ 100 ≤ 2 ^ (p ^ 3 + p ^ 2) := by
+  obtain ⟨p, hp, hNp, hp2N⟩ := Nat.exists_prime_lt_and_le_two_mul (68 * 1000 * 16001 ^ 3)
+    (by norm_num)
+  have hN : 68 * 1000 * (16 * 1000 + 1) ^ (2 + 1) < p := by norm_num at hNp ⊢; exact hNp
+  have : Fact p.Prime := ⟨hp⟩
+  have h3p : 3 ≤ p := le_trans (by norm_num) hN.le
+  have hlt : p ^ 2 < p ^ 3 := Nat.pow_lt_pow_right (by omega) (by norm_num)
+  obtain ⟨e, he⟩ := NW.exists_prime_design p h3p
+  refine ⟨p, hp, hlt, e, fun G hG hlen C hC hd => ?_⟩
+  refine nisan_advantage_le e he (pow_pos hp.pos 3) hG hC hd 1000 hN.le ?_
+  have hb : p ^ 3 ≤ (2 * (68 * 1000 * 16001 ^ 3)) ^ 3 := Nat.pow_le_pow_left hp2N 3
+  calc (G.length + 2 * p ^ 3 * (2 ^ (3 - 1) + 1)) * (p ^ 3) ^ 2 * 4 ^ 100
+      ≤ (2 ^ 100 + 2 * (2 * (68 * 1000 * 16001 ^ 3)) ^ 3 * (2 ^ (3 - 1) + 1)) *
+          ((2 * (68 * 1000 * 16001 ^ 3)) ^ 3) ^ 2 * 4 ^ 100 := by gcongr
+    _ ≤ 2 ^ (1000 + 1) := by norm_num
 
 end PvsNP.NisanAC0
