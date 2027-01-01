@@ -25,6 +25,7 @@ Reproduced a371823/deficit.txt
 Reproduced random-patterns/profile_checks.txt
 Reproduced random-patterns/check.txt
 Reproduced a371823/check.txt
+Reproduced erdos-769/nine.txt
 Reproduced erdos-769/residues.txt
 Reproduced erdos-769/check.txt
 Rounded single-cell checks 52897

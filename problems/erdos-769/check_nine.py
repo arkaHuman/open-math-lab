@@ -1,4 +1,4 @@
-"""Verify two failures of the proposed nine-square test on quarter grids."""
+"""Check both the failed planar test and the replacement projection inequalities."""
 from collections import Counter
 from fractions import Fraction
 
@@ -91,11 +91,37 @@ def check(text, expected):
     smallest = Fraction(min(s for s in histogram if s % 4), 4)
     ratio = area / smallest**2
     assert ratio < 9
-    print(f"{w}x{h} cells, {len(tiles)} squares, A={area}, z={smallest}, A/z^2={ratio}")
+    proj = [set(), set()]
+    for x, y, s in tiles:
+        if s == 5:
+            proj[0].update(range(x, x+s))
+            proj[1].update(range(y, y+s))
+    width = Fraction(max(map(len,proj)),4)
+    assert ratio >= 8 and width / smallest >= Fraction(40,13)
+    assert ratio*width / smallest >= Fraction(132,5)
+    print(f"{w}x{h} cells, {len(tiles)} squares, A={area}, z={smallest}, A/z^2={ratio}, W={width}, WA/z^3={ratio*width/smallest}")
+
+
+def constants():
+    f = Fraction
+    assert 2*f(82,81)/f(19,20) < f(215,100)
+    assert f(40,31)**3 > 2 and f(84,100)*(f(2,3)-f(2,81)) > f(6,81)
+    assert (f(13,8)**2+2+(f(13,8)+2)**2/3) > 9
+    assert f(5,13)*f(9,4) < 1 and f(5,8)**2 < f(6,9)
+    assert 9*8 < f(17,2)**2 and 9*7 < 8**2
+    cases = [
+        (f(4), f(8)), (f(10,3), f(25,3)), (f(33,10), f(8)),
+        (2+f(11,9), 7+f(11,9)**2), (f(40,13),4+4*f(14,13)**2),
+    ]
+    for width, area in cases:
+        assert width >= f(40,13) and area >= 8 and width*area >= f(132,5)
+    assert f(40,13)*f(132,5) == f(1056,13) > 81
+    print("Five projection estimates and four-dimensional coefficient 1056/13 > 81")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
+    constants()
     check(EIGHT, {4:2, 5:8, 6:6})
     check(THREE, {3:29, 4:14, 5:3})

@@ -59,6 +59,7 @@ def main():
     compare(python("random-patterns/profile_checks.py"),"random-patterns/profile_checks.txt")
     compare(python("random-patterns/check.py"),"random-patterns/check.txt")
     compare(python("a371823/check.py"),"a371823/check.txt")
+    compare(python("erdos-769/check_nine.py"),"erdos-769/nine.txt")
     compare(python("erdos-769/check_residues.py"),"erdos-769/residues.txt")
     compare(python("erdos-769/verify.py"),"erdos-769/check.txt")
     print(python("green-24/check.py"),end="")
