@@ -1,0 +1,13 @@
+26 red 0=13 1=78 2=234
+26 blue 11=78 12=169 14=78
+26 completion found and checked
+27 component multisets 29
+high 0 valid 20 fixed-label 2100 rows 305503 calls 19865936
+high 1 valid 136 fixed-label 5280 rows 1595852 calls 4422463
+high 2 valid 269 fixed-label 5435 rows 2498743 calls 2124756
+high 3 valid 213 fixed-label 5385 rows 1620875 calls 1477896
+high 4 valid 44 fixed-label 1512 rows 286655 calls 61944
+high 5 valid 3 fixed-label 200 rows 16056 calls 20247
+high 6 valid 0 fixed-label 0 rows 0 calls 0
+high 7 valid 0 fixed-label 0 rows 0 calls 0
+27 avoiding colorings: none
