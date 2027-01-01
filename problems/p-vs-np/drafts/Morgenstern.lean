@@ -177,7 +177,7 @@ theorem hadamard_mul_transpose (k : ℕ) :
   have h2 : ∀ i : Fin k, ∑ b : Bool, (if x i && b then (-1 : K) else 1) *
       (if z i && b then (-1 : K) else 1) = if x i = z i then 2 else 0 := by
     intro i
-    cases x i <;> cases z i <;> simp <;> norm_num
+    cases x i <;> cases z i <;> norm_num
   calc (hadamard K k * (hadamard K k)ᵀ) x z
       = ∑ y : Fin k → Bool, ∏ i, (if x i && y i then (-1 : K) else 1) *
           (if z i && y i then (-1 : K) else 1) := by
@@ -222,5 +222,188 @@ theorem hadamard_lower_bound {k s : ℕ} {L : List ((Fin k → Bool) → ℝ)} (
   have h1 := morgenstern_real h hA
   rw [abs_det_hadamard] at h1
   exact (pow_le_pow_iff_right₀ (by norm_num : (1 : ℝ) < 2)).1 h1
+
+/-! ## Part 3: the fast Walsh–Hadamard transform -/
+
+section Construction
+
+variable {K : Type*} [NormedField K]
+
+/-- Changing the gate count along an equality. -/
+theorem BCProg.cast {ι : Type*} [DecidableEq ι] {c : ℝ} {s t : ℕ} {L : List (ι → K)}
+    (h : BCProg c s L) (hs : s = t) : BCProg c t L := hs ▸ h
+
+/-- Transporting a program along a linear map sending unit vectors to unit vectors. -/
+theorem BCProg.map {ι κ : Type*} [DecidableEq ι] [DecidableEq κ] {c : ℝ} {s : ℕ}
+    {L : List (ι → K)} (h : BCProg c s L) (f : (ι → K) →ₗ[K] (κ → K)) (g : ι → κ)
+    (hf : ∀ i, f (Pi.single i 1) = Pi.single (g i) 1) : BCProg c s (L.map f) := by
+  induction h with
+  | nil => exact BCProg.nil
+  | input i h ih =>
+    rw [List.map_cons, hf i]
+    exact BCProg.input (g i) ih
+  | gate a b u v h ha hb hu hv ih =>
+    rw [List.map_cons, map_add, map_smul, map_smul]
+    exact BCProg.gate a b (f u) (f v) ih ha hb (List.mem_map.2 ⟨u, hu, rfl⟩)
+      (List.mem_map.2 ⟨v, hv, rfl⟩)
+
+/-- Running two programs one after the other: the gate counts add up. -/
+theorem BCProg.append {ι : Type*} [DecidableEq ι] {c : ℝ} {s t : ℕ} {L M : List (ι → K)}
+    (hL : BCProg c s L) (hM : BCProg c t M) : BCProg c (s + t) (M ++ L) := by
+  induction hM with
+  | nil => simpa using hL
+  | input i h ih => exact BCProg.input i ih
+  | gate a b u v h ha hb hu hv ih =>
+    exact BCProg.gate a b u v ih ha hb (List.mem_append_left _ hu) (List.mem_append_left _ hv)
+
+/-- Adding one gate `a x • u x + b x • v x` for each `x` in a list `l` costs `l.length`. -/
+theorem BCProg.addGates {ι α : Type*} [DecidableEq ι] {c : ℝ} {s : ℕ} {L : List (ι → K)}
+    (h : BCProg c s L) (a b : α → K) (u v : α → ι → K) (ha : ∀ x, ‖a x‖ ≤ c)
+    (hb : ∀ x, ‖b x‖ ≤ c) (hu : ∀ x, u x ∈ L) (hv : ∀ x, v x ∈ L) (l : List α) :
+    BCProg c (s + l.length) (l.map (fun x => a x • u x + b x • v x) ++ L) := by
+  induction l with
+  | nil => simpa using h
+  | cons x l ih =>
+    exact BCProg.gate (a x) (b x) (u x) (v x) ih (ha x) (hb x)
+      (List.mem_append_right _ (hu x)) (List.mem_append_right _ (hv x))
+
+/-- Embed a form on `k` bits into `k + 1` bits, supported on the inputs whose first bit
+is `b`. -/
+def embed (k : ℕ) (b : Bool) : ((Fin k → Bool) → K) →ₗ[K] ((Fin (k + 1) → Bool) → K) where
+  toFun w y := if y 0 = b then w (Fin.tail y) else 0
+  map_add' w w' := by
+    ext y
+    by_cases h : y 0 = b <;> simp [h]
+  map_smul' r w := by
+    ext y
+    by_cases h : y 0 = b <;> simp [h]
+
+/-- The embedding sends the input `x` to the input `Fin.cons b x`. -/
+theorem embed_single (k : ℕ) (b : Bool) (x : Fin k → Bool) :
+    embed (K := K) k b (Pi.single x 1) = Pi.single (Fin.cons b x) 1 := by
+  ext y
+  simp only [embed, LinearMap.coe_mk, AddHom.coe_mk, Pi.single_apply]
+  by_cases h2 : y = Fin.cons b x
+  · subst h2
+    simp
+  · simp only [h2, ↓reduceIte]
+    split_ifs with h3 h4
+    · exact absurd (show y = Fin.cons b x by rw [← h3, ← h4, Fin.cons_self_tail]) h2
+    all_goals rfl
+
+/-- The butterfly recursion: a row of `H (k + 1)` is the sum or difference of two embedded
+rows of `H k`. -/
+theorem hadamard_succ_row (k : ℕ) (x : Fin (k + 1) → Bool) :
+    hadamard K (k + 1) x = embed k false (hadamard K k (Fin.tail x))
+      + (if x 0 then -1 else 1) • embed k true (hadamard K k (Fin.tail x)) := by
+  ext y
+  simp only [hadamard, Matrix.of_apply, embed, LinearMap.coe_mk, AddHom.coe_mk, Pi.add_apply,
+    Pi.smul_apply, smul_eq_mul, Fin.prod_univ_succ]
+  cases y 0 <;> cases x 0 <;> simp [Fin.tail]
+
+/-- **Fast Walsh–Hadamard transform.** A program with `k * 2 ^ k` gates, all with coefficients
+`1` or `-1`, computes the Hadamard matrix of order `N = 2 ^ k` (that is, `N log₂ N` gates). -/
+theorem fwht (k : ℕ) : ∃ L : List ((Fin k → Bool) → K), BCProg 1 (k * 2 ^ k) L ∧
+    Computes L (hadamard K k) := by
+  induction k with
+  | zero =>
+    refine ⟨[Pi.single (fun i => Fin.elim0 i) 1], ?_, ?_⟩
+    · simpa using BCProg.input (c := 1) (fun i => Fin.elim0 i) (BCProg.nil (K := K))
+    · intro x
+      rw [List.mem_singleton]
+      ext y
+      rw [Subsingleton.elim y (fun i => Fin.elim0 i)]
+      simp [hadamard]
+  | succ k ih =>
+    obtain ⟨L, hL, hA⟩ := ih
+    have h0 := hL.map (embed k false) (Fin.cons false) (embed_single k false)
+    have h1 := hL.map (embed k true) (Fin.cons true) (embed_single k true)
+    have h2 := (h0.append h1).addGates (fun _ => (1 : K)) (fun x => if x 0 then -1 else 1)
+      (fun x => embed k false (hadamard K k (Fin.tail x)))
+      (fun x => embed k true (hadamard K k (Fin.tail x)))
+      (fun _ => by simp) (fun x => by split_ifs <;> simp)
+      (fun x => List.mem_append_right _ (List.mem_map.2 ⟨_, hA _, rfl⟩))
+      (fun x => List.mem_append_left _ (List.mem_map.2 ⟨_, hA _, rfl⟩))
+      (Finset.univ : Finset (Fin (k + 1) → Bool)).toList
+    refine ⟨_, h2.cast ?_, ?_⟩
+    · simp only [Finset.length_toList, Finset.card_univ, Fintype.card_fun, Fintype.card_bool,
+        Fintype.card_fin]
+      ring
+    · intro x
+      refine List.mem_append_left _ (List.mem_map.2 ⟨x, by simp, ?_⟩)
+      simp only [one_smul]
+      exact (hadamard_succ_row k x).symm
+
+end Construction
+
+/-- **Complexity of the Walsh–Hadamard transform in the bounded-coefficient model.** For
+`N = 2 ^ k`, some program with real coefficients bounded by `1` computes `H k` with
+`N log₂ N = k * 2 ^ k` gates, and every such program needs at least
+`(N / 2) log₂ N = k * 2 ^ (k - 1)` gates. -/
+theorem hadamard_complexity (k : ℕ) :
+    (∃ L : List ((Fin k → Bool) → ℝ), BCProg 1 (k * 2 ^ k) L ∧ Computes L (hadamard ℝ k)) ∧
+    ∀ (s : ℕ) (L : List ((Fin k → Bool) → ℝ)), BCProg 1 s L → Computes L (hadamard ℝ k) →
+      k * 2 ^ (k - 1) ≤ s :=
+  ⟨fwht k, fun _ _ h hA => hadamard_lower_bound h hA⟩
+
+/-! ## Part 4: the general logarithmic form, and why the coefficient bound is needed -/
+
+section General
+
+variable {K : Type*} [NormedField K] {ι : Type*} [DecidableEq ι]
+
+/-- **Morgenstern's theorem, general logarithmic form.** If `2 * c > 1`, a program with
+coefficients of norm at most `c` computing `A` has at least `log_{2c} ‖det A‖` gates. -/
+theorem morgenstern_logb [Fintype ι] {c : ℝ} (hc : 1 < 2 * c) {s : ℕ} {L : List (ι → K)}
+    (h : BCProg c s L) {A : Matrix ι ι K} (hA : Computes L A) :
+    Real.logb (2 * c) ‖A.det‖ ≤ s := by
+  have h1 := morgenstern hc.le h hA
+  rcases eq_or_ne A.det 0 with h0 | h0
+  · simp [h0]
+  · rw [Real.logb_le_iff_le_rpow hc (norm_pos_iff.2 h0), Real.rpow_natCast]
+    exact h1
+
+/-- With coefficients of norm `‖r‖`, one gate per element of `l` produces the scaled unit
+vectors `r • x i` for all `i ∈ l`. -/
+theorem scalar_prog (r : K) (l : List ι) :
+    ∃ L : List (ι → K), BCProg ‖r‖ l.length L ∧ ∀ i ∈ l, r • Pi.single i 1 ∈ L := by
+  induction l with
+  | nil => exact ⟨[], BCProg.nil, by simp⟩
+  | cons i l ih =>
+    obtain ⟨L, hL, hm⟩ := ih
+    refine ⟨(r • Pi.single i 1 + (0 : K) • Pi.single i 1) :: Pi.single i 1 :: L,
+      BCProg.gate r 0 _ _ (BCProg.input i hL) le_rfl (by simp) (by simp) (by simp), ?_⟩
+    intro j hj
+    rcases List.mem_cons.1 hj with rfl | hj
+    · simp
+    · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (hm j hj))
+
+/-- The scalar matrix `r • 1` of size `n` is computed with `n` gates of coefficient norm
+`‖r‖`; its determinant is `r ^ n`. -/
+theorem scalar_computes [Fintype ι] (r : K) :
+    ∃ L : List (ι → K), BCProg ‖r‖ (Fintype.card ι) L ∧ Computes L (r • (1 : Matrix ι ι K)) := by
+  obtain ⟨L, hL, hm⟩ := scalar_prog r (Finset.univ : Finset ι).toList
+  refine ⟨L, by simpa using hL, fun i => ?_⟩
+  have : (r • (1 : Matrix ι ι K)) i = r • Pi.single i 1 := by
+    ext j
+    simp [Matrix.one_apply, Pi.single_apply, eq_comm]
+  rw [this]
+  exact hm i (by simp)
+
+/-- **The coefficient bound is necessary.** Without a bound on the coefficients, `n` gates
+compute real `n × n` matrices of arbitrarily large determinant, so no bound of the form
+`|det A| ≤ f(s)` holds. -/
+theorem unbounded_coefficients {n : ℕ} (hn : n ≠ 0) (B : ℝ) :
+    ∃ (c : ℝ) (L : List (Fin n → ℝ)) (A : Matrix (Fin n) (Fin n) ℝ),
+      BCProg c n L ∧ Computes L A ∧ B < |A.det| := by
+  obtain ⟨L, hL, hA⟩ := scalar_computes (ι := Fin n) (|B| + 1)
+  refine ⟨‖(|B| + 1 : ℝ)‖, L, _, by simpa using hL, hA, ?_⟩
+  rw [Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin, abs_pow,
+    abs_of_pos (by positivity : (0 : ℝ) < |B| + 1)]
+  calc B ≤ |B| := le_abs_self B
+    _ < |B| + 1 := by linarith
+    _ ≤ (|B| + 1) ^ n := le_self_pow₀ (by linarith [abs_nonneg B]) hn
+
+end General
 
 end PvsNP.Morgenstern
