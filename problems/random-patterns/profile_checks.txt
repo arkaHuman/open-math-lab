@@ -1,0 +1,3 @@
+Two-swap codes and touched positions: 236008
+Prefix substitutions with one outside point: 148688
+Hypergeometric weights and exponential moment: 1639

@@ -166,6 +166,8 @@ Map types and compatible linear orders (58, 24316)
 Eligible masks with radii and forbidden masks (13522, 4214)
 ```
 
+For the follow-ups, run `python3 -B profile_checks.py`. The [additional checks](profile_checks.py) test the conditional two-swap bijection and affected rows through order seven, the short-prefix substitution after restricting to the earlier points and one outsider through order seven, and fixed-mask probabilities through order twelve. See [recorded results](profile_checks.txt) and [two failed extensions](attempts/empty-and-sparse.md).
+
 These checks concern finite identities only. They do not establish the asymptotic claims.
 
 ## Sources and limitations
