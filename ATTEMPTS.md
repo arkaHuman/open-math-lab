@@ -13,6 +13,10 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 - [Losing terms while trying to count them twice](problems/a402716/attempts/double-counting.md)
 - [An open catalog label went stale](problems/a402716/attempts/stale-catalog.md)
 
+## [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md)
+
+- [Why line sections alone lose the upper part of a scale](problems/erdos-769/attempts/line-sections.md)
+
 ## [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md)
 
 - [A local estimate in Green's problem 24](problems/green-24/attempts/local-crossing-bound.md)

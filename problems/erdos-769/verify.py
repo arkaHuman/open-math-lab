@@ -1,0 +1,102 @@
+"""Exact, deterministic checks of the cube dissection note. Python 3.9+, stdlib."""
+
+from collections import Counter
+from fractions import Fraction as F
+from functools import lru_cache
+from math import ceil
+
+
+def require(condition, data):
+    if not condition:
+        raise ValueError(data)
+
+
+def constants():
+    # Bound the logarithm via integer powers. No floating-point logarithms.
+    require(2**83 < F(4, 3)**200 and F(4, 3)**7 < 8, "gamma bounds")
+    for d in range(32, 201):
+        p = d - 2
+        t = 1 - 2 * F(3, 4)**p
+        target = F(3, 7) * (3*t)**d  # above gamma * (3t)^d
+        require(t > F(99, 100), t)
+        require(F(10, 9)**p >= 5 and F(4, 3)**p >= 20, p)
+        # At the left endpoint 1-log2(3t/2) >= gamma by monotonicity.
+        require(2*(3*t/2) == 3*t and 3*t/2 <= F(3, 2), d)
+        # At the right endpoint -log2(t) >= 1-t.
+        require((4*t)**d * (1-t) >= target, d)
+        rows = [
+            (2, 5, 5*F(3, 2)**p, 2*t, F(54, 25)),
+            (2, 7, F(3, 2)**p / 6, F(54, 25), F(5, 2)),
+            (2, 9, F(4, 3)**p / 8, F(5, 2), 3*t),
+        ]
+        for r, threshold, cost, lo, hi in rows:
+            require(lo < hi, (d, lo, hi))
+            for radius in (lo, hi):
+                count = cost * (threshold - radius**r) * radius**(d-r)
+                require(count >= target, (d, r, radius, count))
+                if radius in (F(54, 25), F(5, 2)):
+                    require(count > F(3, 7)*3**d, (d, radius, count))
+    print("Section bounds at 1352 endpoints, dimensions 32 through 200")
+
+
+def inventories(n, minimum):
+    """Count all square tilings of the n by n cell board with sides >= minimum.
+
+    A height in each column records the number of filled cells starting at the
+    bottom. The next square must start at the leftmost lowest unfilled cell.
+    Its base can use only columns currently at exactly that height. This fixes
+    the order for any given tiling. Counts include rotations and reflections.
+    """
+    @lru_cache(maxsize=None)
+    def visit(heights):
+        y = min(heights)
+        if y == n:
+            return Counter({(): 1})
+        x = heights.index(y)
+        counts = Counter()
+        for size in range(minimum, min(n-y, n-x)+1):
+            if max(heights[x:x+size]) != y:
+                break
+            new = heights[:x] + (y+size,)*size + heights[x+size:]
+            for inv, ways in visit(new).items():
+                counts[tuple(sorted((size,) + inv))] += ways
+        return counts
+
+    result = visit((0,)*n)
+    visit.cache_clear()
+    return result
+
+
+def planar():
+    # (board side measured in denominator units, denominator, minimum side in units)
+    cases = [(4, 2, 1), (6, 2, 1), (6, 3, 1)]
+    cases += [(3*q, q, ceil(F(3*q, 4))) for q in range(3, 9)]
+    checked = total = 0
+    seen = set()
+    for n, q, minimum in cases:
+        counts = inventories(n, minimum)
+        require(counts[(n,)] == 1, (n, "trivial tiling"))
+        if minimum == 1:
+            require(counts[(1,)*(n*n)] == 1, (n, "fine grid"))
+        for inventory, ways in counts.items():
+            require(sum(s*s for s in inventory) == n*n, inventory)
+            checked += 1
+            total += ways
+            sides = [F(s, q) for s in inventory if s % q]
+            area = sum((s*s for s in sides), F(0))
+            require(area.denominator == 1, area)
+            seen.add(int(area))
+            if 1 <= area <= 8:
+                limit = F(1, 2) if area < 4 else F(2, 3) if area <= 6 else F(3, 4)
+                require(min(sides) <= limit, (area, inventory, q))
+                if area == 4:
+                    require(sum(s**(-30) for s in sides) >= 5*F(3, 2)**30, inventory)
+        print(f"Grid {n}x{n} / {q}, minimum {minimum}/{q}: "
+              f"{len(counts)} inventories, {sum(counts.values())} tilings")
+    require(seen == set(range(10)), seen)
+    print(f"Checked {checked} inventories across {total} planar grid tilings")
+
+
+if __name__ == "__main__":
+    constants()
+    planar()

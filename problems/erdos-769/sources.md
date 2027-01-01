@@ -1,0 +1,19 @@
+# Source and status check, 1 January 2027
+
+## Question
+
+The [Erdős Problems listing no. 769](https://www.erdosproblems.com/769) was inaccessible to the web reader during this check. I used the [statement recorded in Formal Conjectures issue 932](https://github.com/google-deepmind/formal-conjectures/issues/932) and read the [current mathematical formulation](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/769.lean). Its positive-dimensional tiling definition uses exactly one half-open tile at each point. The model allows arbitrary positive real sides.
+
+The broad question asks for good bounds on the least eventual cutoff. A narrower proposal of a lower bound by a positive constant times $d^d$ has already been refuted along odd dimensions. See the [linked Lean development](https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-769/Research/Solution.lean). I did not replay that development. The candidate lower bound in this folder does not answer the narrower proposal anew or determine whether $\log c(d)/(d\log d)$ converges.
+
+## Recent work and corrections
+
+* The [28 December 2026 review](https://www.erdosproblemaday.com/day/769-cube-dissection-base-3-lower-bound) describes Ivaj's general bound, earlier estimates and a separate four-dimensional result. I then checked the [27 December source note, sections 1–3](https://github.com/Ivaj1/erdos-769-cube-dissection/blob/30ecd0e056ec1555bc4bd72f2b88ffd31f0f47f9/informe.txt). It gives $c(d)\ge\lceil3^d/18\rceil$. The active-volume scaling, projection method, modular restriction and the use of a large square's companions come from that argument. The note's stronger intermediate constant for large dimensions is $(101/200)3^{d-2}$ for exceptional tilings.
+* This folder changes the length-one contribution to use conditional entropy, proves sharper area-specific inequalities in the plane and varies the integer threshold with the active volume. The resulting proposed asymptotic coefficient of $3^d$ is $\log_2(4/3)$. The proof of the bound here includes the geometric reductions it needs. It does not assume the earlier preprint has been certified.
+* [Ivaj's current repository](https://github.com/Ivaj1/erdos-769-cube-dissection) also describes a subsequent proposed computational resolution in dimension three. [Open pull request 1](https://github.com/Ivaj1/erdos-769-cube-dissection/pull/1) concerns one local reduction for 47 cubes in that dimension. The present note makes no claim about that calculation.
+* Searches of open and closed issues and pull requests for 769 in Formal Conjectures found the [status discrepancy](https://github.com/google-deepmind/formal-conjectures/issues/4806), the [formal proof link update](https://github.com/google-deepmind/formal-conjectures/pull/4578) and the [positive-dimension correction](https://github.com/google-deepmind/formal-conjectures/pull/5288). Those address the distinction between the answered subquestion and the broader growth question or the formal definition. No open pull request answering the general question was identified in those searches.
+* Searches for cube dissection cutoffs, the recent $3^d/18$ bound and improvements, including GitHub issues and pull requests for Ivaj's project and this lab, did not identify this particular coefficient. This is a limited search and does not establish novelty. All calculations and the exposition here were developed with OpenAI Codex, with no human referee report.
+
+## Next check
+
+A useful adversarial test is to seek a plane section of active area eight whose smallest active side exceeds $3/4$. That would invalidate the entry needed for the highest range of active volumes. The standalone grid checks cannot exclude an arbitrary real configuration.
