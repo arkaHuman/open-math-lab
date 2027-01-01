@@ -10,6 +10,10 @@ With Python 3.9 or newer, from the repository root, run
 
 This validates metadata, cross-references, both generated indexes and simple relative Markdown file links. It does not fetch external sources or check section anchors.
 
+To test the contributor tools in a temporary folder, including overwrite protection, links, connections and stale metadata, run
+
+    python3 -B -m unittest discover -s tests -v
+
 ## Four computational projects
 
 Use Python 3.9 or newer and GCC or Clang with C++17 support, available as c++. Use a temporary directory that permits running the compiled executables. On a Unix-like system, run
