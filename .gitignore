@@ -1,0 +1,23 @@
+# Machine-local settings, secrets and generated artifacts
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.aux
+*.out
+.cache/
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.lake/
+*.olean
+*.ilean
+build/
+dist/
+tmp/
+*.o
+a.out
