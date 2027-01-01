@@ -1,0 +1,8 @@
+Vertices 36 red degree histogram [(13, 36)]
+Search masks agree on all 1296 entries after change of origins
+Pairs 630
+blue 2 10 18
+blue 5 13 378
+red 1 11 18
+red 4 14 216
+Order 37 degree estimates checked for 0 through 36
