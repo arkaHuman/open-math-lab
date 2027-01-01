@@ -2,15 +2,15 @@
 
 **Status, 1 January 2027.** Partial result with a candidate proof. This is an AI-assisted argument for external review. [Source and status check](sources.md) · [Failed approach](attempts/line-sections.md) · [Exact tests](verify.py).
 
-**[Read the 21-page proof draft](output/pdf/counts.pdf)** · [TeX source](counts.tex) · [Constant-factor argument](constant.md)
+**[Read the 22-page proof draft](output/pdf/counts.pdf)** · [TeX source](counts.tex) · [Weighted argument](weighted.md)
 
-For each fixed $0<\lambda<1/81$ and all sufficiently large $d$, we propose that the attainable counts through $(1+\lambda)3^d$ lie on exactly two progressions. Their first terms are $1$ and $3^d-2^d+1$, both with step $2^d-1$. The proof has no explicit starting dimension. This gives the candidate bound
+For each fixed $0<\lambda<1/9$ and all sufficiently large $d$, we propose that the attainable counts through $(1+\lambda)3^d$ lie on exactly two progressions. Their first terms are $1$ and $3^d-2^d+1$, both with step $2^d-1$. The proof has no explicit starting dimension. The threshold 3094 applies only to the local estimate in Section 19. This gives the candidate bound
 
 $$
-                        \liminf_{d\to\infty} c(d)/3^d\ge 82/81 .
+                        \liminf_{d\to\infty} c(d)/3^d\ge 10/9 .
 $$
 
-The key step uses both the area and the longer projection of a set of squares. The [failed planar estimate](attempts/nine-dyadic.md) has two exact counterexamples. See [sides outside the dyadic rationals](nine-nondyadic.md) and [the four-dimensional proof](four-sections.md) for the replacement arguments.
+The key step uses both the area and the longer projection of a set of squares. The [failed planar estimate](attempts/nine-dyadic.md) has two exact counterexamples. See [sides outside the dyadic rationals](nine-nondyadic.md) and [the four-dimensional proof](four-sections.md) for the replacement arguments. The [first transfer](constant.md) gives 82/81. The [weighted estimate](weighted.md) retains more of the planar contribution and gives 10/9.
 
 To rebuild the paper, run `python3 paper.py` in this folder with Tectonic, pypdf and ReportLab installed. Compiling `counts.tex` alone gives the proof without the running heads and diagrams. The notes below record how the bound evolved.
 

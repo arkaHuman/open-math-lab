@@ -3,8 +3,8 @@
   "status": "partial",
   "source": "https://www.erdosproblems.com/769",
   "question": "How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?",
-  "progress": "Candidate first exceptional count 3^d − 2^d + 1 with a unique minimizing dissection up to symmetry. Two proposed progressions through (1 + λ)3^d for fixed 0 < λ < 1/81 in sufficiently large dimensions.",
-  "next": "Review the two projections in the four-dimensional argument. What is the next possible residue class?",
+  "progress": "Candidate first exceptional count 3^d − 2^d + 1 with a unique minimizing dissection up to symmetry. Two proposed progressions through (1 + λ)3^d for fixed 0 < λ < 1/9 in sufficiently large dimensions.",
+  "next": "Review the change of scale and the two levels of section averaging. What is the next possible residue class?",
   "related": {
     "a371823": "Both arguments bound counts using entropy. The cube proof conditions on the other coordinates, while the permutation proof encodes subsequence masks with a prefix code."
   }
