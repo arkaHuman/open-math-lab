@@ -85,3 +85,27 @@ Expect lower bound 27 and maxima 2 and 14, exit code zero and an empty diff agai
 OpenAI Codex developed the reduction, implementation and tests. Tested with Apple Clang 21.0.0 and Python 3.9.6. [Search notes and limits](attempts/order27-neighborhood.md). No external review or priority claim.
 
 A second enumeration of the 157 neighborhoods chose the graph of missing pairs first, then singleton counts, degree labels and internal edges. It reproduced the same counts by group. This was a separate calculation of the initial configurations. The completion search still relies on the C++ implementation.
+
+## Checking that the symmetry reductions cover every case
+
+Run the following after compiling the search as above.
+
+    "$work/order27" --audit > "$work/orbits"
+    python3 -B audit27.py < "$work/orbits"
+
+The [independent Python count](audit27.py) gives [19,912 labeled templates in 157 orbits](audit27.txt). Labels here fix which $g$ of the seven neighbors are high, and the exterior columns are unordered. The audit checks the templates entering the completion search. It does not independently repeat the completion recursion.
+
+**Counting before symmetry.** Choose every internal graph $A$ with the appropriate degree caps, deciding the edges to all larger labels together at each vertex. After allowing for the common root and the common neighbors within $S$, discard a graph if any pair already exceeds its cap. For the pairs exactly at their cap, put the pair in the forced set $F$ of edges of the missing-pair graph $C$. Write $f=|F|$.
+
+The required number of singleton columns at $i$ is $h_i+\deg_C(i)-\deg_A(i)$. Hence every vertex with $\deg_A(i)>h_i$ must be incident to an edge of $C$. One edge suffices because $\deg_A(i)\le1+h_i$. Let $r$ count such vertices still uncovered by $F$. For each choice of $e$ empty columns, we need $t=2+m-e-f$ additional edges. For $t\ge0$ the number of choices is
+
+$$
+            \sum_{k=0}^r(-1)^k\binom rk
+                      \binom{\binom{7-k}{2}-f}{t}.
+$$
+
+Indeed, excluding any $k$ uncovered vertices leaves all $f$ forced edges on the remaining vertices. Inclusion-exclusion therefore imposes exactly the remaining incidence conditions. The singleton counts are determined and total $m-2e$, so no other choices remain.
+
+**Counting after symmetry.** For every representative emitted by the solver, reconstruct the columns, test nonnegative multiplicities and check the codegree caps directly. Relabel $A$ and $C$ together by all permutations preserving the high labels. Keep the number of distinct images and use a single minimum of the combined edge colors to detect repeated orbits. Distinct valid orbits with total size equal to the pre-symmetry count cover every legal template. In particular, the [incompatible-minima failure](attempts/incompatible-minima.md) cannot have deleted a template orbit here.
+
+As negative controls, omitting the first representative reduced coverage for $g=0$ to 1,995 of 2,100. Duplicating it instead triggered the repeated-orbit check. Both runs correctly failed.

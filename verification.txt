@@ -1,5 +1,6 @@
 Reproduced a402716/classify.txt
 Reproduced a402716/small.txt
+Reproduced ramsey-k2/audit27.txt
 Reproduced ramsey-k2/order27.txt
 No cyclic subset within the cap: 29 11 4
 No cyclic subset within the cap: 31 10 3

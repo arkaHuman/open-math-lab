@@ -33,6 +33,11 @@ def main():
             (work/(name+".txt")).write_text(log,encoding="utf-8")
         order27 = work/"order27"
         run("c++", "-O3", "-std=c++17", "ramsey-k2/order27.cpp", "-o", str(order27))
+        representatives=run(str(order27), "--audit")
+        audited=subprocess.run([sys.executable,"-B","ramsey-k2/audit27.py"],
+                               cwd=ROOT, input=representatives, stdout=subprocess.PIPE,
+                               check=True, encoding="utf-8")
+        compare(audited.stdout, "ramsey-k2/audit27.txt")
         compare(run(str(order27)), "ramsey-k2/order27.txt")
         sums = work/"sums"
         run("c++", "-O2", "-std=c++17", "ramsey-k2/sums.cpp", "-o", str(sums))
