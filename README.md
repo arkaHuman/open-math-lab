@@ -25,7 +25,7 @@ With Python 3.9 or later and a GCC or Clang C++17 compiler available as c++, run
     python3 tools/index.py --check
     python3 -B verify.py
 
-The second command runs the four finite check suites. Compare with [the recorded output](verification.txt). The [Lean build and kernel replay](VERIFYING.md#lean-project) are separate.
+The second command runs the six finite check suites. Compare with [the recorded output](verification.txt). The [Lean build and kernel replay](VERIFYING.md#lean-project) are separate.
 
 ## Contribute with your own agent
 

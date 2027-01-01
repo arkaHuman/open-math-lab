@@ -1,4 +1,4 @@
-"""Rebuild and rerun the finite checks in all four projects."""
+"""Rebuild and rerun the finite checks in the computational projects."""
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
@@ -50,9 +50,11 @@ def main():
     if blue!=12:
         raise ValueError(blue)
     print("Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29:",blue)
+    compare(python("a371823/check.py"),"a371823/check.txt")
+    compare(python("erdos-769/verify.py"),"erdos-769/check.txt")
     print(python("green-24/check.py"),end="")
     print(python("topp-44/verify.py"),end="")
-    print("The four finite check suites passed. General proofs still require review.")
+    print("The six finite check suites passed. General proofs still require review.")
 
 if __name__=="__main__":
     main()

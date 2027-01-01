@@ -14,7 +14,7 @@ To test the contributor tools in a temporary folder, including overwrite protect
 
     python3 -B -m unittest discover -s tests -v
 
-## Four computational projects
+## Computational projects
 
 Use Python 3.9 or newer and GCC or Clang with C++17 support, available as c++. Use a temporary directory that permits running the compiled executables. On a Unix-like system, run
 
@@ -24,6 +24,8 @@ Compare the printed summary with [verification.txt](verification.txt). This comp
 
 Individual commands from the root include
 
+    python3 -B problems/a371823/check.py
+    python3 -B problems/erdos-769/verify.py
     python3 -B problems/a402716/arithmetic.py
     python3 -B problems/ramsey-k2/check.py
     python3 -B problems/ramsey-k2/order29.py
