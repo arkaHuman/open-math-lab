@@ -6,7 +6,7 @@ Each status describes this repository's progress. A candidate still needs extern
 
 | Problem | Status | Next investigation |
 | --- | --- | --- |
-| [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md) | Partial result | Is the limiting density greater than 7/8, or can one directly exclude the remaining close pairs? |
+| [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md) | Partial result | Can a later rotation expose a pair that started at opposite ends? Can distance-three pairs be excluded under the greedy rule? |
 | [A402716 · All minimizing graphs](problems/a402716/README.md) | Candidate proof | Audit the disjoint count on page 3 or independently enumerate the small cases. |
 | [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md) | Partial result | Review the change of scale and the two levels of section averaging. What is the next possible residue class? |
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
@@ -33,7 +33,7 @@ These are links between ideas or methods. None by itself implies a reduction or 
 
 In each greedy row of length n ≥ 7, do all pairs of deletions give different patterns?
 
-The normalized total has a positive limit. At every fixed deletion depth, deficits come from a finite list of polynomials. For two deletions the linear coefficient counts adjacent consecutive values. Exact equality remains open.
+The two largest entries cannot be adjacent eventually, by a candidate proof. Other consecutive-value adjacencies are confined near the two largest labels on almost all rows. The proportion of distinct two-deletion patterns tends to one.
 
 [Source](https://oeis.org/A371823)
 

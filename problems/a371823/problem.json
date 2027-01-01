@@ -3,7 +3,7 @@
   "status": "partial",
   "source": "https://oeis.org/A371823",
   "question": "In each greedy row of length n ≥ 7, do all pairs of deletions give different patterns?",
-  "progress": "The normalized total has a positive limit. At every fixed deletion depth, deficits come from a finite list of polynomials. For two deletions the linear coefficient counts adjacent consecutive values. Exact equality remains open.",
-  "next": "Is the limiting density greater than 7/8, or can one directly exclude the remaining close pairs?",
+  "progress": "The two largest entries cannot be adjacent eventually, by a candidate proof. Other consecutive-value adjacencies are confined near the two largest labels on almost all rows. The proportion of distinct two-deletion patterns tends to one.",
+  "next": "Can a later rotation expose a pair that started at opposite ends? Can distance-three pairs be excluded under the greedy rule?",
   "related": {}
 }

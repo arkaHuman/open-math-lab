@@ -17,6 +17,12 @@ published seed as in [Formal Conjectures PR 10481](https://github.com/google-dee
 [Thomas Scheuerle's conjecture A371823](https://oeis.org/A371823) asks
 whether $T(n,n-2)=\binom n2$ for every integer $n\ge7$.
 
+The [two largest entries](maxima.md) cannot be linearly adjacent in
+sufficiently late greedy rows, according to a candidate proof. Any other
+adjacency of consecutive values must lie within a [fixed distance of
+one of the largest two entries](typical.md) except on at most
+$N^{1/2+o(1)}$ row indices through $N$. Both results await review.
+
 See the [exact local formula for deletion deficits](deficit.md). If $a_n$ counts neighboring positions with consecutive values, then the number of missing two-deletion patterns is $a_n n+O(1)$. The [uniform random model](../random-patterns/README.md) uses a related argument.
 
 ## Result and gap
@@ -289,7 +295,20 @@ $k\le(1/2-\epsilon)\log_2 n$ with fixed $0<\epsilon<1/2$.
 
 ## What remains
 
-The [adjacency argument](adjacencies.md) localizes any late consecutive-value adjacency to within $O(\sqrt n)$ positions of one of the three largest labels. It also explains the obstacle to turning this into an exclusion.
+The [adjacency argument](adjacencies.md) gives an $O(\sqrt n)$
+distance to one of the largest two labels for every sufficiently
+late row. The [fixed distance result](typical.md) allows exceptional
+rows. Neither bound eliminates all adjacencies.
+
+There is a specific way an old pair can become adjacent. Insertion
+and rotation preserve the circular order of older labels. If $k-1,k$
+are adjacent at a later step, they were circular neighbors at step
+$k$, and no insertion since then has separated them along that arc.
+For sufficiently large $k$, the [maxima argument](maxima.md) forces
+them to have occupied the first and last positions at step $k$.
+A subsequent change of the cut can place them together in the linear
+row. We also need to exclude pairs at distance three, where the
+[universal rank bound fails](attempts/distance-three.md).
 
 A positive limiting density still allows some bad pairs. A lower
 bound $\rho>7/8$ would rule out sufficiently late failures of the
@@ -298,6 +317,10 @@ Homberger and Tenner a failure requires Manhattan distance at most
 three. Its block has size at most three, so the mask argument costs
 at least $1/8$ of all masks. No such numerical lower bound follows
 from this proof. See [the failed inference](attempts/positive-density.md).
+The [checkpoint estimate](checkpoint.md) gives an explicit sufficient
+condition using a single finite score. For instance a density above
+0.896256 at row 32,000 would suffice for that row and all later rows.
+The required score has not been established.
 
 ## Reproduction and review
 
