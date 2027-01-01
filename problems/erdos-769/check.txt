@@ -1,4 +1,5 @@
 Seven-square argument: rational thresholds and d = 2729 local estimate
+Eight-square argument: rational thresholds and d = 3332 local estimate
 Section bounds at 1352 endpoints, dimensions 32 through 200
 Grid 4x4 / 2, minimum 1/2: 7 inventories, 40 tilings
 Grid 6x6 / 2, minimum 1/2: 31 inventories, 10668 tilings

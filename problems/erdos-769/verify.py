@@ -12,7 +12,7 @@ def require(condition, data):
 
 
 def constants():
-    # Sections 7 to 13 of counts.tex. Check squared inequalities exactly.
+    # Earlier seven-square version. Check squared inequalities exactly.
     q = F(701, 100)
     require(q**2727 >= 7**2729 and q**2726 < 7**2728, "local threshold")
     require(6*q < F(13, 2)**2 and q-5 < F(142, 100)**2, "six-square sweep")
@@ -25,6 +25,22 @@ def constants():
     require(F(5, 4)**2/(q-1) > F(1, 2)**2, "two arrows")
     require(F(7, 4) < F(4, 3)**2 and F(63, 16) < 4, "scale transfer")
     print("Seven-square argument: rational thresholds and d = 2729 local estimate")
+    # Stronger estimate in the current draft, Sections 7 through 14.
+    q = F(801, 100)
+    require(q**3330 >= 8**3332 and q**3329 < 8**3331, "local threshold")
+    require(F(9*8, 16) < F(17, 8)**2 and 8 < 9, "magnification and compression")
+    require(6*q < 49 and 7*q < 64 and q-5 < F(174, 100)**2, "projection lengths")
+    require(F(74, 100)**2 < 6/q and (1-F(100,174))*F(17,8)<1, "gap exclusion")
+    require(1/q > F(1,4)**2 and 1/(q-1)>F(3,8)**2, "eighth denominator")
+    require(F(3,8)**2*q < F(9,8)**2 and q-5<4, "four maximal denominators")
+    require(4*F(9,8)**2/q > F(3,4)**2, "four bad squares")
+    require(4*F(7,8)**2+F(5,4)**2 > q*F(3,4)**2, "fifth square")
+    require(4*F(5,8)**2+F(5,4)**2 < q*F(5,8)**2, "exception requiring arrows")
+    require(q*F(5,8)**2 < 4*F(5,8)**2+min(F(7,4)**2,2*F(5,4)**2), "one extra")
+    require(F(25,8)/q>F(1,2)**2 and (-4+2)%3!=0, "eighths flow")
+    require(3*F(5,4)**2/q > F(3,4)**2 and 2*F(5,4)**2/q > F(1,2)**2,
+            "quarter denominator")
+    print("Eight-square argument: rational thresholds and d = 3332 local estimate")
     # Bound the logarithm via integer powers. No floating-point logarithms.
     require(2**83 < F(4, 3)**200 and F(4, 3)**7 < 8, "gamma bounds")
     # Section dimension and error rate in error-term.md.
