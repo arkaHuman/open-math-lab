@@ -1,0 +1,20 @@
+1 order 16 representatives 4150 candidate_pairs 272 none
+2 order 16 representatives 4116 candidate_pairs 248 none
+3 order 16 representatives 4183 candidate_pairs 8416 none
+4 order 16 representatives 4150 candidate_pairs 1568 none
+5 order 16 representatives 4243 candidate_pairs 3104 none
+6 order 16 representatives 4123 candidate_pairs 48 none
+7 order 16 representatives 4216 candidate_pairs 28672 none
+8 order 16 representatives 4156 candidate_pairs 13536 none
+9 order 16 representatives 4216 candidate_pairs 30144 none
+10 order 16 representatives 4156 candidate_pairs 5712 none
+11 order 16 representatives 4276 candidate_pairs 111616 none
+12 order 16 representatives 4156 candidate_pairs 0 none
+13 order 16 representatives 4216 candidate_pairs 0 none
+14 order 16 representatives 4336 candidate_pairs 5619712 none
+1 order 18 representatives 14602 candidate_pairs 600 none
+2 order 18 representatives 14828 candidate_pairs 108 none
+3 order 18 representatives 14624 candidate_pairs 216 none
+4 order 18 representatives 14680 candidate_pairs 1266 none
+5 order 18 representatives 14848 candidate_pairs 0 none
+none 11 3 4 14
