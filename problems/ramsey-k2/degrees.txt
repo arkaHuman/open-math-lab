@@ -1,0 +1,6 @@
+Orders 2 to 6, labeled graphs and rooted incidences [(2, 1), (8, 8), (64, 96), (1024, 2048), (32768, 81920)]
+Starting red degrees at 32 [10, 11, 12, 13]
+Starting red degrees at 33 [9, 10, 11, 12, 13]
+First-color degree 13 other-color counts 160 > 156
+First-color degree 13 other-color counts 172 > 168
+First-color degree 23 other-color counts 91 > 88
