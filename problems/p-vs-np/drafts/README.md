@@ -30,3 +30,9 @@ A draft is not an audited theorem. Check the latest diff and read the assumption
 - [StreamingLB](StreamingLB.lean)
 - [SymmetricUpper](SymmetricUpper.lean)
 - [UniqueDisj](UniqueDisj.lean)
+
+## Checks at import
+
+The final snapshots of ImpagliazzoHardCore, Morgenstern, NisanAC0 and NoncommABP each passed a separate Lean invocation using the pinned project environment. ImpagliazzoHardCore emitted an unused section variable warning. These individual checks do not put the files into the main axiom audit. The other 16 snapshots are exploratory and were not evaluated as a group.
+
+Two intermediate drafts failed before those checks passed. NisanAC0 had a counting identity where simplification and rewriting did not match the goal, and Morgenstern needed a more precise type for the embedding. The earlier revisions remain in the commit history. The [branching-program note](../attempts/branching-program-elaboration.md) records another failure and its correction.
