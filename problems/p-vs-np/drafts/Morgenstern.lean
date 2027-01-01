@@ -295,10 +295,10 @@ theorem embed_single (k : ℕ) (b : Bool) (x : Fin k → Bool) :
 rows of `H k`. -/
 theorem hadamard_succ_row (k : ℕ) (x : Fin (k + 1) → Bool) :
     hadamard K (k + 1) x = embed k false (hadamard K k (Fin.tail x))
-      + (if x 0 then -1 else 1) • embed k true (hadamard K k (Fin.tail x)) := by
+      + (if x 0 then (-1 : K) else 1) • embed k true (hadamard K k (Fin.tail x)) := by
   ext y
   simp only [hadamard, Matrix.of_apply, embed, LinearMap.coe_mk, AddHom.coe_mk, Pi.add_apply,
-    Pi.smul_apply, smul_eq_mul, Fin.prod_univ_succ]
+    Pi.smul_apply, Fin.prod_univ_succ]
   cases y 0 <;> cases x 0 <;> simp [Fin.tail]
 
 /-- **Fast Walsh–Hadamard transform.** A program with `k * 2 ^ k` gates, all with coefficients
@@ -316,8 +316,10 @@ theorem fwht (k : ℕ) : ∃ L : List ((Fin k → Bool) → K), BCProg 1 (k * 2 
       simp [hadamard]
   | succ k ih =>
     obtain ⟨L, hL, hA⟩ := ih
-    have h0 := hL.map (embed k false) (Fin.cons false) (embed_single k false)
-    have h1 := hL.map (embed k true) (Fin.cons true) (embed_single k true)
+    have h0 := hL.map (embed k false) (fun x => (Fin.cons false x : Fin (k + 1) → Bool))
+      (embed_single k false)
+    have h1 := hL.map (embed k true) (fun x => (Fin.cons true x : Fin (k + 1) → Bool))
+      (embed_single k true)
     have h2 := (h0.append h1).addGates (fun _ => (1 : K)) (fun x => if x 0 then -1 else 1)
       (fun x => embed k false (hadamard K k (Fin.tail x)))
       (fun x => embed k true (hadamard K k (Fin.tail x)))
@@ -332,7 +334,7 @@ theorem fwht (k : ℕ) : ∃ L : List ((Fin k → Bool) → K), BCProg 1 (k * 2 
     · intro x
       refine List.mem_append_left _ (List.mem_map.2 ⟨x, by simp, ?_⟩)
       simp only [one_smul]
-      exact (hadamard_succ_row k x).symm
+      exact (hadamard_succ_row (K := K) k x).symm
 
 end Construction
 
