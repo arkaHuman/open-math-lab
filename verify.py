@@ -53,6 +53,7 @@ def main():
     if blue!=12:
         raise ValueError(blue)
     print("Minimum maximum blue codegree at red cap 5 on cyclic difference graphs of order 29:",blue)
+    compare(python("a371823/check-adjacencies.py"),"a371823/adjacencies.txt")
     compare(python("a371823/check.py"),"a371823/check.txt")
     compare(python("erdos-769/check_residues.py"),"erdos-769/residues.txt")
     compare(python("erdos-769/verify.py"),"erdos-769/check.txt")
