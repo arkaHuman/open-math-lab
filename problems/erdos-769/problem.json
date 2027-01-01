@@ -3,8 +3,8 @@
   "status": "partial",
   "source": "https://www.erdosproblems.com/769",
   "question": "How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?",
-  "progress": "Candidate first exceptional count 3^d − 2^d + 1 with a unique minimizing dissection up to symmetry. Two proposed progressions through 3^d + λ 6^(d/2) for fixed 0 < λ < 1 in sufficiently large dimensions.",
-  "next": "Check the six-square obstruction and the compression argument independently. Can the range reach a fixed fraction beyond 3^d?",
+  "progress": "Candidate first exceptional count 3^d − 2^d + 1 with a unique minimizing dissection up to symmetry. Two proposed progressions through 3^d + λ 7^(d/2) for fixed 0 < λ < 1 in sufficiently large dimensions.",
+  "next": "Check the seven-square obstruction and the compression argument independently. Can the range reach a fixed fraction beyond 3^d?",
   "related": {
     "a371823": "Both arguments bound counts using entropy. The cube proof conditions on the other coordinates, while the permutation proof encodes subsequence masks with a prefix code."
   }
