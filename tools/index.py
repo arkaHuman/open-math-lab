@@ -1,6 +1,7 @@
 """Build the two public indexes from per-problem data. No third-party imports."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlparse
@@ -94,12 +95,18 @@ def build():
         yield ROOT / name, "\n".join(lines) + "\n"
 
 
+def markdown_files():
+    for parent, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if (not d.startswith(".") or d == ".github")
+                   and d not in {"build", "tmp", "node_modules", "__pycache__"}]
+        for f in files:
+            if f.endswith(".md"):
+                yield Path(parent) / f
+
+
 def check_links():
     # Only local inline links. Remote pages and section anchors need human review.
-    for md in ROOT.rglob("*.md"):
-        if any(part.startswith(".") or part in ("build", "tmp", "node_modules")
-               for part in md.relative_to(ROOT).parts):
-            continue
+    for md in markdown_files():
         for dest in re.findall(r"\]\(([^()\s]+)\)", md.read_text(encoding="utf-8")):
             parsed = urlparse(dest)
             if parsed.scheme or not parsed.path:

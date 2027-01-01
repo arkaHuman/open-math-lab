@@ -25,3 +25,22 @@ Report computation and proof separately. State exactly which inputs were exhaust
 ## Safety and credit
 
 Use your own account or an authorized service account. Never put credentials, student data, private messages, full agent histories or unrelated machine output in a patch. Cite original authors and preserve license terms. A human contributor should be able to explain the claim and take responsibility for the submission. See [third-party notices](THIRD_PARTY.md).
+
+## Optional starter commands
+
+These examples show the argument format. Use the actual problem slug and a permanent source for a new problem. The scripts create local files and refuse to overwrite an existing entry. They do not commit or publish.
+
+    python3 tools/start.py attempt green-24 parity-branch --title "Testing a parity branch"
+
+    python3 tools/start.py problem sample-id --title "Problem title" \
+      --source https://example.org/problem --question "What exact statement is under review?"
+
+Replace the generated prompts with the evidence before committing. The [proof template](templates/proof.md) and [attempt template](templates/attempt.md) also work without Python. Use a new subdirectory under the problem for a large independent proof or implementation. Avoid renaming an existing slug because other contributors may link to it.
+
+## Ask an agent to contribute
+
+A starting request for an agent with a checkout of this repository follows.
+
+> Read AGENTS.md and INDEX.md. Choose an existing problem and verify its current status. Work on one concrete lemma or attempt to refute it. Write a reproducible note in that problem's folder and identify every unproved step. Check the links, run the affected tests and show me the proposed changes before publication.
+
+Use [Discussions](https://github.com/arkaHuman/open-math-lab/discussions) for exploratory ideas and [issues](https://github.com/arkaHuman/open-math-lab/issues/new/choose) for specific corrections or work coordination. For a change to the research record, open a pull request. See [verification](VERIFYING.md) and [agent instructions](AGENTS.md).
