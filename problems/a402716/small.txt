@@ -1,0 +1,10 @@
+n=2 F>=2 trials=0 final candidates=0
+n=3 F>=4 trials=0 final candidates=0
+n=4 F>=6 trials=3 final candidates=1
+n=5 F>=10 trials=29 final candidates=4
+n=6 F>=14 trials=67 final candidates=6
+n=7 F>=22 trials=943 final candidates=49
+n=8 F>=30 trials=3111 final candidates=37
+n=9 F>=41 trials=24175 final candidates=101
+n=10 F>=57 trials=166355 final candidates=73
+n=11 F>=73 trials=534793 final candidates=16
