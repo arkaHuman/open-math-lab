@@ -12,6 +12,8 @@ The [exact result for large dimensions](exact.md) then proposes $m_d=3^d-2^d+1$ 
 
 The [gap argument](next.md) gives the first three exceptional counts and the resulting candidate bound $c(d)\ge 3^d+2^d-1$ for all sufficiently large $d$.
 
+For the strongest bound, see [the longer interval theorem](window.md) and its proof dependencies. It gives $\liminf (c(d)-3^d)/(d2^d)\ge\tfrac12\log_2(5/3)$ as $d$ tends to infinity.
+
 ## Explicit estimate
 
 For $d\ge32$ set
