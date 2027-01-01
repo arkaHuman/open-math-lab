@@ -32,6 +32,7 @@ A failed approach can disprove a proposed lemma or rule out a search space. It r
 
 - [Why deleting the diagonal cannot rescue these cyclic sums](problems/ramsey-k2/attempts/cyclic-diagonal.md)
 - [Restricting the Ramsey search to cyclic differences](problems/ramsey-k2/attempts/cyclic-differences.md)
+- [Fixed points and equal cycles in four remaining Ramsey intervals](problems/ramsey-k2/attempts/fixed-points.md)
 - [Reconstructing a coloring from a seven-vertex neighborhood](problems/ramsey-k2/attempts/order27-neighborhood.md)
 - [Testing cyclic sums beyond the Ramsey table](problems/ramsey-k2/attempts/row12-sums.md)
 
