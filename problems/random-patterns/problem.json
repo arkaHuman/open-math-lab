@@ -1,0 +1,11 @@
+{
+  "title": "Distinct patterns in uniform random permutations",
+  "status": "candidate",
+  "source": "https://arxiv.org/abs/2601.13194",
+  "question": "What is the asymptotic expected number of distinct classical patterns in a uniform permutation of size n?",
+  "progress": "Candidate mean asymptotic e^(−2) 2^n and a nonconstant limiting distribution for the normalized count. The linked preprint on lower bounds was withdrawn.",
+  "next": "Check the bound for two random orders and the localization of all competing occurrences independently.",
+  "related": {
+    "a371823": "Both count subsequence patterns through their deletion masks. The same small rectangles control local swaps. The random model gives no deterministic conclusion about the greedy rows."
+  }
+}
