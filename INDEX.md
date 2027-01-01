@@ -8,7 +8,7 @@ Each status describes this repository's progress. A candidate still needs extern
 | --- | --- | --- |
 | [A371823 · Deleting entries from greedy permutations](problems/a371823/README.md) | Partial result | Is the limiting density greater than 7/8, or can one directly exclude the remaining close pairs? |
 | [A402716 · All minimizing graphs](problems/a402716/README.md) | Candidate proof | Audit the disjoint count on page 3 or independently enumerate the small cases. |
-| [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md) | Partial result | Check the seven-square obstruction and the compression argument independently. Can the range reach a fixed fraction beyond 3^d? |
+| [Erdős 769 · Dissecting cubes into cubes](problems/erdos-769/README.md) | Partial result | Check the eight-square obstruction and the compression argument independently. Can the range reach a fixed fraction beyond 3^d? |
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
 | [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md) | Open | Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison. |
 | [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md) | Candidate proof | Check the order-29 cut and cycle arguments independently. Can they also bound (6,12)? |
@@ -49,7 +49,7 @@ The minimum was known. Our draft classifies equality, including seven extra grap
 
 How fast does the least cutoff c(d) grow if all counts at or above it must tile the d-dimensional unit cube by homothetic cubes?
 
-Candidate first exceptional count 3^d − 2^d + 1 with a unique minimizing dissection up to symmetry. Two proposed progressions through 3^d + λ 7^(d/2) for fixed 0 < λ < 1 in sufficiently large dimensions.
+Candidate first exceptional count 3^d − 2^d + 1 with a unique minimizing dissection up to symmetry. Two proposed progressions through 3^d + λ 8^(d/2) for fixed 0 < λ < 1 in sufficiently large dimensions.
 
 [Source](https://www.erdosproblems.com/769)
 

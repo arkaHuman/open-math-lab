@@ -2,9 +2,9 @@
 
 **Status, 1 January 2027.** Partial result with a candidate proof. This is an AI-assisted argument for external review. [Source and status check](sources.md) · [Failed approach](attempts/line-sections.md) · [Exact tests](verify.py).
 
-**[Read the 16-page proof draft](output/pdf/counts.pdf)** · [TeX source](counts.tex) · [Proof dependencies](exponential.md)
+**[Read the 17-page proof draft](output/pdf/counts.pdf)** · [TeX source](counts.tex) · [Proof dependencies](exponential.md)
 
-For each fixed $0<\lambda<1$ and all sufficiently large $d$, we propose that the attainable counts through $3^d+\lambda 7^{d/2}$ lie on exactly two progressions. Their first terms are $1$ and $3^d-2^d+1$, both with step $2^d-1$. The proof has no explicit starting dimension. The threshold 2729 on page 10 is for one local estimate only.
+For each fixed $0<\lambda<1$ and all sufficiently large $d$, we propose that the attainable counts through $3^d+\lambda 8^{d/2}$ lie on exactly two progressions. Their first terms are $1$ and $3^d-2^d+1$, both with step $2^d-1$. The proof has no explicit starting dimension. The threshold 3332 on page 10 is for one local estimate only.
 
 To rebuild the paper, run `python3 paper.py` in this folder with Tectonic, pypdf and ReportLab installed. Compiling `counts.tex` alone gives the proof without the running heads and cover diagram. The notes below record how the bound evolved.
 
@@ -20,7 +20,7 @@ The [exact result for large dimensions](exact.md) then proposes $m_d=3^d-2^d+1$ 
 
 The [gap argument](next.md) gives the first three exceptional counts and the resulting candidate bound $c(d)\ge 3^d+2^d-1$ for all sufficiently large $d$.
 
-The [exponential interval theorem](exponential.md) gives the strongest bound here, $\liminf (c(d)-3^d)/7^{d/2}\ge1$.
+The [exponential interval theorem](exponential.md) gives the strongest bound here, $\liminf (c(d)-3^d)/8^{d/2}\ge1$.
 
 The earlier approach is in [the longer interval theorem](window.md) and its proof dependencies. It gives $\liminf (c(d)-3^d)/(d2^d)\ge\tfrac12$ as $d$ tends to infinity.
 

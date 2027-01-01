@@ -1,6 +1,6 @@
 # A seven-square threshold for the planar obstruction
 
-**Candidate lemma, 1 January 2027.** This is the planar part of [the complete draft](output/pdf/counts.pdf), Sections 9–13. It improves [the six-square estimate](six.md). The [section entropy inequality](README.md) supplies the averaging step. The [cutoff argument](exponential.md) uses this lemma at a particular magnification.
+**Candidate lemma, 1 January 2027.** This is the planar part of [the previous draft](https://github.com/arkaHuman/open-math-lab/blob/b57722d/problems/erdos-769/output/pdf/counts.pdf), Sections 9–13. It improves [the six-square estimate](six.md). The [section entropy inequality](README.md) supplies the averaging step. See [the eight-square argument](eight.md) for the current version.
 
 Assume the ambient cube has integral side, every nonintegral tile side is below two, and every integral side is of one of the two forms $2^j$ and $3\cdot 2^j$ with $j\in\mathbb Z$. If any side fails the two forms we claim the number $N_*$ of nonintegral tiles is at least $Z=7^{d/2}$. This part works in every dimension $d\ge2729$ meeting these hypotheses.
 
