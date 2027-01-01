@@ -90,7 +90,7 @@ def furniture(number, total):
     c.drawString(66, 32, "Research draft for review     /     1 January 2027")
     if number == 1:
         corner_example(c)
-    elif number == 19 and total == 21:
+    elif number == 19 and total == 22:
         obstruction(c)
     c.save()
     result.seek(0)
