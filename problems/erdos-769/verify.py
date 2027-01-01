@@ -12,6 +12,19 @@ def require(condition, data):
 
 
 def constants():
+    # Sections 7 to 13 of counts.tex. Check squared inequalities exactly.
+    q = F(701, 100)
+    require(q**2727 >= 7**2729 and q**2726 < 7**2728, "local threshold")
+    require(6*q < F(13, 2)**2 and q-5 < F(142, 100)**2, "six-square sweep")
+    require(6/q > F(1, 2)**2 and F(42, 100) < F(1, 2), "gap exclusion")
+    require(1/q > F(3, 8)**2 and 4/q > F(3, 4)**2, "smallest sides")
+    require(q-4 < 4 and F(5, 4)**2/(q-4) > F(5, 8)**2, "five squares")
+    require((4*F(7, 8)**2 + F(5, 4)**2)/q > F(3, 4)**2, "eighths")
+    require(F(5, 4)**2/(q-5) > F(3, 4)**2, "six squares")
+    require(3*F(5, 4)**2/q > F(3, 4)**2, "quarter denominator")
+    require(F(5, 4)**2/(q-1) > F(1, 2)**2, "two arrows")
+    require(F(7, 4) < F(4, 3)**2 and F(63, 16) < 4, "scale transfer")
+    print("Seven-square argument: rational thresholds and d = 2729 local estimate")
     # Bound the logarithm via integer powers. No floating-point logarithms.
     require(2**83 < F(4, 3)**200 and F(4, 3)**7 < 8, "gamma bounds")
     # Section dimension and error rate in error-term.md.
