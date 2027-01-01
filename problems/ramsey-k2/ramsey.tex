@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=156mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{096B65}
+\definecolor{navy}{HTML}{132D47}
+\definecolor{slate}{HTML}{486277}
+\newcommand{\projectname}{Arka Mandal}
+\newcommand{\laburl}{https://github.com/arkaHuman/open-math-lab}
+\newcommand{\revision}{80db54eda8ef3bdfbcd55de22fbdaeecddff5dff}
+\newcommand{\dataurl}{\laburl/tree/\revision/problems/ramsey-k2}
+\title{Nine Exact Ramsey Numbers for Complete Bipartite Graphs}
+\author{Arka Mandal (project organizer)}
+\date{1 January 2027}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Nine Exact Ramsey Numbers for Complete Bipartite Graphs},
+ pdfauthor={\projectname},pdfsubject={Ordinary two-color Ramsey numbers, math.CO}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\color{slate}\footnotesize\sffamily
+    OPEN MATH LAB\hfil Nine exact Ramsey numbers\hfil\color{sea}Combinatorics}%
+    \vskip5pt\color{sea}\hrule height.45pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hbox to \textwidth{\color{slate}\footnotesize\sffamily
+    AI-authored preprint\hfil 1 January 2027\hfil\color{navy}\bfseries\thepage}}%
+  \let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}%
+  {-3ex plus -.8ex minus -.2ex}{1.6ex plus .2ex}{\large\sffamily\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}%
+  {-2.5ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\normalsize\sffamily\bfseries\color{sea}}}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{sea}\bfseries COMBINATORICS\hfill
+ AI-AUTHORED PREPRINT\hfill 1 JANUARY 2027}\par
+\smallskip{\color{sea}\hrule height.9pt}
+\vspace{6mm}
+{\raggedright\sffamily\bfseries\color{navy}\fontsize{24}{28}\selectfont
+ \noindent Nine Exact Ramsey Numbers for\\Complete Bipartite Graphs\par}
+\medskip
+\noindent{\sffamily\large\projectname\quad{\small\color{slate}Project organizer}\hfill
+  \small\href{\laburl}{github.com/arkaHuman/open-math-lab}}\par
+\vspace{4mm}
+\noindent{\color{sea}\sffamily\bfseries Abstract}\quad
+Write $R(s,t)=R(K_{2,s},K_{2,t})$ for the ordinary two-color Ramsey number. We give matching bounds for nine pairs. We obtain $R(5,12)=29$, $R(4,13)=28$, $R(5,13)=31$, $R(6,13)=34$, $R(4,14)=30$, $R(6,14)=35$, $R(3,15)=27$, $R(4,15)=32$ and $R(6,15)=37$. We specify all nine colorings explicitly. Four copies of the affine plane of order three give the 36-vertex coloring for the last pair. A weighted count separates possible degrees into incompatible classes in five cases. A Laplacian identity gives three more exclusions by rigidity, cycle structure and trace parity. For $R(3,15)$ we give an exhaustive search and a second implementation with different enumeration and branching rules.
+
+\section{Results and scope}\label{sec:main}
+
+Write $R(s,t)=R(K_{2,s},K_{2,t})$ for the least $N$ such that every
+red and blue coloring of the edges of $K_N$ contains a red $K_{2,s}$
+or a blue $K_{2,t}$ as a subgraph. For distinct vertices $u,v$ let
+$r_{uv},c_{uv}$ count their common red and common blue neighbors.
+Put $a=s-1$, $b=t-1$. A coloring is \emph{avoiding} exactly when
+$r_{uv}\le a$ and $c_{uv}\le b$ for every pair, irrespective of the
+color of $uv$. The two-vertex part of either target can be any pair.
+
+\begin{theorem}\label{thm:main}
+The values of $R(s,t)$ for the nine pairs below are as shown.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrll@{}}
+\toprule
+$(s,t)$ & Range in \cite{zarco} & $R(s,t)$ & Coloring at $R-1$ & Exclusion at $R$\\
+\midrule
+$(5,12)$ & 29--30 & \textbf{29} & Cyclic blocks & Cycles (\S\ref{sec:29})\\
+$(4,13)$ & 28--29 & \textbf{28} & Cyclic blocks & Rigidity (\S\ref{sec:28})\\
+$(5,13)$ & 31--32 & \textbf{31} & Cyclic blocks & Degree gap (\S\ref{sec:gap})\\
+$(6,13)$ & 32--34 & \textbf{34} & Cyclic sums & Degree gap (\S\ref{sec:gap})\\
+$(4,14)$ & 29--30 & \textbf{30} & Explicit rows & Degree gap (\S\ref{sec:gap})\\
+$(6,14)$ & 34--36 & \textbf{35} & Cyclic sums & Trace parity (\S\ref{sec:35})\\
+$(3,15)$ & 27--28 & \textbf{27} & Cyclic blocks & Enumeration (\S\ref{sec:27})\\
+$(4,15)$ & 30--32 & \textbf{32} & Symmetric design & Degree gap (\S\ref{sec:gap})\\
+$(6,15)$ & 35--37 & \textbf{37} & Affine planes & Degree gap (\S\ref{sec:gap})\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent\textbf{Authorship and review.} OpenAI Codex agents developed the
+arguments, wrote and ran the programs, checked the results and wrote this
+paper. Arka Mandal set the research goals and requested independent
+checks. External review is pending. We make no claim of priority.
+
+\bigskip
+{\color{sea}\hrule height.45pt}
+\smallskip
+\noindent{\sffamily\small\color{slate}Check the results\hfill
+\href{\laburl/blob/\revision/problems/ramsey-k2/nine.g6}{Nine graphs}\hfill
+\href{\laburl/blob/\revision/problems/ramsey-k2/check_g6.py}{Standalone checker}\hfill
+\href{\dataurl}{All proof files at \texttt{80db54e}}}
+
+\newpage
+\subsection*{What the comparison establishes}
+Table IVc of the survey \cite{survey} ends at $t=11$. Our numerical
+baseline is the public computation record \cite{zarco} for $12\le t\le15$.
+The four $K_{2,n}$ entries reported in \cite{quant} concern other pairs.
+The ranges on page one refer to a specific revision of \cite{zarco}.
+Our search of the literature was incomplete, and earlier theorems
+or constructions may imply additional bounds.
+
+For $(5,12),(4,13),(5,13),(3,15)$ the matching lower bounds already
+appear in \cite{zarco}. For $(6,13),(4,14),(4,15),(6,15)$ that record
+gives the matching upper bounds, crediting numerical evaluations of
+Lemmas 2.2 and 2.3 of Lortz and Mengersen \cite{lm}. We give direct
+proofs for these bounds. The pair $(6,14)$ requires improving both
+endpoints of its recorded interval.
+
+The constructions in \S\ref{sec:lower} settle the lower bounds.
+For the upper bounds, the common count in \S\ref{sec:weights} has two
+uses. Nonnegativity alone rules out many degrees. When the residual
+weights are small, their support restricts the red graph through a
+matrix identity. The last exclusion, in \S\ref{sec:27}, uses a
+separate enumeration. Section~\ref{sec:replay} gives instructions for
+checking the computations and links to the exact source revision.
+
+\input{construct}
+
+\section{A weighted count and its Laplacian}\label{sec:weights}
+
+Suppose that $K_N$ has an avoiding coloring. Denote red degrees by
+$d_u$, and set $e_{uv}=1$ on red edges and $0$ on blue edges. Of the
+$N-2$ vertices other than $u,v$, exactly $d_u+d_v-2e_{uv}-r_{uv}$
+are joined in red to at least one of them. Thus
+\begin{equation}\label{eq:inc}
+ c_{uv}=N-2-d_u-d_v+2e_{uv}+r_{uv}.
+\end{equation}
+Define a nonnegative integral weight $w_{uv}$ on each edge. Equation
+\eqref{eq:inc} and the two common-neighbor bounds give
+\begin{equation}\label{eq:wt}
+ \begin{array}{lll}
+ uv\text{ red}  & w_{uv}=b-c_{uv} & \ge d_u+d_v-(N+a-b),\\
+ uv\text{ blue} & w_{uv}=a-r_{uv} & \ge N-2+a-b-d_u-d_v .
+ \end{array}
+\end{equation}
+At a vertex of red degree $d$ the sum of the incident weights equals
+\begin{equation}\label{eq:sum}
+ S(d)=a(N-1-d)+bd-d(N-1-d).
+\end{equation}
+Indeed, let $U$ and $T$ be its red and blue neighborhoods. An edge of
+the cut between $U$ and $T$ contributes once to the subtracted counts.
+A blue edge contributes at its endpoint in $U$, and a red edge at its
+endpoint in $T$. The cut has $d(N-1-d)$ edges.
+
+Let $L$ be the red graph Laplacian and $Q$ the weighted graph
+Laplacian. Each is the diagonal matrix of its degrees minus the
+corresponding adjacency matrix. Write $J$ for the all-ones matrix.
+We have
+\begin{equation}\label{eq:lap}
+             L^2-(N+a-b)L=aJ-aNI+Q .
+\end{equation}
+In fact, the entry on the left at $u\ne v$ is
+$r_{uv}+e_{uv}(N+a-b-d_u-d_v)=a-w_{uv}$ by \eqref{eq:inc}.
+Both sides have zero row sums, which determines the diagonal.
+Since $LJ=JL=0$, it follows that $L$ and $Q$ commute. We will use
+\[
+ x^\top Qx=\sum_{u<v}w_{uv}(x_u-x_v)^2 .
+\]
+In particular $\ker Q$ consists of the vectors constant on each
+connected component of the graph of positive weights.
+
+\paragraph{Packing estimate.}
+Suppose $h>0$ subsets of size $p$ in a set of size $N-h$ have
+pairwise intersections of size at most $c$. If $m_i$ counts subsets
+containing element $i$, then $\sum_i m_i=hp$ and
+$\sum_i m_i^2\le hp+h(h-1)c$, by counting ordered pairs of sets.
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:pack}
+                  hp^2\le (N-h)\big(p+(h-1)c\big).
+\end{equation}
+Typically the $h$ sets are chosen inside the neighborhoods of $h$
+vertices, using only vertices outside that group.
+
+\section{Five upper bounds from gaps in the degrees}\label{sec:gap}
+
+\begin{lemma}\label{lem:gap}
+Suppose integers $0\le u<u+1<v\le N-1$ satisfy $u+v=N-1+a-b$
+and $S(d)<(d-u-1)(d-v+1)$ for every possible degree $d$.
+Then $R(s,t)\le N$.
+\end{lemma}
+\begin{proof}
+The product is nonpositive on $u+1\le d\le v-1$, whereas $S(d)\ge0$.
+Thus every vertex is low ($d\le u$) or high ($d\ge v$).
+
+At a low vertex each blue edge to another low has weight at least
+$v-1-d$ by \eqref{eq:wt}. There are fewer than $u+1-d$ such edges.
+Counting the vertex itself and at most $d$ red neighbors as well,
+we obtain at most $u+1$ low vertices if there is any low vertex.
+
+At a high vertex each red edge to another high has weight at least
+$d-u-1$. There are fewer than $d-v+1$ such edges, so at least $v$
+of its red neighbors are low. Thus a high vertex forces at least
+$v>u+1$ lows, which is impossible. If every vertex is low, then
+$N\le u+1$, also impossible.
+\end{proof}
+
+The difference $\Delta=(d-u-1)(d-v+1)-S(d)$ is constant in each
+row below. All five constants are positive, so the lemma excludes an
+avoiding coloring of every indicated order.
+\begin{center}
+\begin{tabular}{@{}crcrrr@{}}
+\toprule
+$(s,t)$ & $N$ & $S(d)$ & $u$ & $v$ & $\Delta$\\
+\midrule
+$(5,13)$ & 31 & $(d-11)^2-1$ & 10 & 12 & 1\\
+$(6,13)$ & 34 & $(d-13)^2-4$ & 11 & 15 & 3\\
+$(4,14)$ & 30 & $d^2-19d+87$ & 7 & 12 & 1\\
+$(4,15)$ & 32 & $(d-10)^2-7$ & 7 & 13 & 3\\
+$(6,15)$ & 37 & $(d-12)(d-15)$ & 12 & 15 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Rigidity at order 28 for the pair (4,13)}\label{sec:28}
+
+\begin{proposition}
+$R(4,13)\le28$.
+\end{proposition}
+\begin{proof}
+Here $a=3,b=12$ and $S(d)=(d-9)^2$. Call vertices high, ordinary
+or low according as their red degree is greater than, equal to or
+less than nine. For every ordinary vertex $z$, all incident weights
+are zero. Thus $Qe_z=0$, where $e_z$ is the corresponding unit vector.
+By commutation $QLe_z=0$. The description of $\ker Q$ shows that
+the endpoints of any edge of positive weight have the same adjacency
+to each ordinary vertex.
+
+At degree $9+i$, $i>0$, each red edge to another high has weight at
+least $i$. The sum $i^2$ permits at most $i$ such edges, giving at
+least nine red neighbors outside the highs. Similarly at degree $9-i$,
+each blue edge to another low has weight at least $i$, giving at least
+eighteen blue neighbors outside the lows. Applying \eqref{eq:pack}
+with $(p,c)=(9,3)$ and $(18,12)$ gives at most seven highs and four
+lows, respectively.
+
+Two highs joined by an edge of positive weight would share at least
+$9-4=5$ ordinary red neighbors, exceeding three. In particular there
+are no red edges among the highs. Each high therefore has at least ten
+red neighbors outside the highs. Applying \eqref{eq:pack} again with
+$(p,c)=(10,3)$ gives at most five highs. Two lows joined by an edge
+of positive weight would now have at least $18-5=13$ common ordinary
+blue neighbors, exceeding twelve. Hence every pair of lows is red.
+
+Any positive weight must now join a high and a low with identical
+ordinary neighborhoods. If there are $\ell$ lows, the high has at
+most $\ell$ red neighbors of exceptional degree and the low has at
+least $\ell-1$. Their red degrees would differ by at most one in the
+high's favor, yet their difference is at least two.
+
+All weights vanish and all degrees are nine. Equation \eqref{eq:lap}
+then gives $A^2+A=6I+3J$ for the adjacency matrix $A=9I-L$.
+On the orthogonal complement of the constant vector, its 27 eigenvalues
+are $2$ or $-3$. If $m$ of them are $2$, trace zero requires
+$9+2m-3(27-m)=0$, or $5m=72$, a contradiction.
+\end{proof}
+
+\input{order29}
+
+\section{Trace parity at order 35 for the pair (6,14)}\label{sec:35}
+
+Assume an avoiding coloring with $N=35$, $a=5$, $b=13$. Writing
+$d=13+x$ gives $S(d)=1+x^2$. Call a vertex high when $x>0$ and low
+when $x<0$.
+
+\subsection{The components of the weight graph}
+
+At a high vertex each red edge to another high has weight at least
+$x$. There are at most $x+1$ of these edges, leaving at least twelve
+red neighbors outside the highs. At a low vertex the blue degree is
+$21-x$, and each blue edge to another low has weight at least $-x$.
+This leaves at least twenty blue neighbors outside the lows. By
+\eqref{eq:pack} with $(p,c)=(12,5),(20,13)$ there are at most nine
+highs and six lows.
+
+If $x\ge2$, every red edge to a vertex of degree at least 13 has
+weight at least $x-1$, so the number of lows is at least
+\[
+ 13+x-\left\lfloor\frac{1+x^2}{x-1}\right\rfloor
+   =12-\left\lfloor\frac{2}{x-1}\right\rfloor\ge10 .
+\]
+For $x\le-2$, using blue edges and replacing $13,x$ by $21,-x$ in
+the same count forces at least eighteen highs. Thus $|x|\le1$.
+
+The multigraph with edge multiplicities $w_{uv}$ has degrees one
+and two, with at most fifteen vertices of degree two. Each component
+is a path on two to seventeen vertices or a cycle on two to fifteen
+vertices, allowing a double edge as a cycle of order two.
+
+\subsection{An arithmetic check on path and cycle spectra}
+
+Each eigenvalue $\lambda$ of $Q$ has the form
+$2-\zeta-\zeta^{-1}$ for a root of unity $\zeta$ of order $m\le34$.
+Indeed, a path on $j$ vertices has Laplacian eigenvalues
+$2-2\cos(\pi r/j)$ for $0\le r<j$. Substitution of the vectors with
+entries $\cos(\pi r(i+1/2)/j)$ for $0\le i<j$ gives the $j$ distinct
+eigenvalues. On a cycle the Fourier basis gives $2-2\cos(2\pi r/j)$,
+including $0,4$ for the double edge.
+
+\begin{lemma}\label{lem:norm}
+For every such $\lambda$, the element $29+4\lambda$ is not a square
+in $\mathbb Q(\lambda)$.
+\end{lemma}
+\begin{proof}
+Its norm is the product of $37-4(z+z^{-1})$ over primitive $m$th
+roots $z$ up to inversion. This follows from cyclotomic conjugacy,
+since two roots have the same sum with their inverses precisely
+when they agree up to inversion. A square would have square norm.
+The norm is a positive integer, so it suffices to compare it to
+consecutive integer squares.
+
+Let $\alpha,\beta$ be the two roots of $X^2-37X+16$. Then
+$37-4(z+z^{-1})=(\alpha-4z)(\beta-4z)/(-4z)$. Multiplying over
+all $m$th roots, including those of smaller order, gives
+\[
+ \prod_{z^m=1}\big(37-4(z+z^{-1})\big)
+  = \frac{(\alpha^m-4^m)(\beta^m-4^m)}{-4^m}
+  = u_m-2\cdot4^m ,
+\]
+where $u_m=\alpha^m+\beta^m$ satisfies $u_0=2$, $u_1=37$ and
+$u_m=37u_{m-1}-16u_{m-2}$. Divide out the products for primitive
+roots of every proper divisor of $m$. For $m>2$, the result is the
+square of the norm since inverse pairs are counted twice. The following
+exact integer calculation gives no square norms for $1\le m\le34$.
+\begin{verbatim}
+from math import isqrt
+p = {}
+x, y = 2, 37
+for m in range(1, 35):
+    v = y - 2*4**m
+    for j in p:
+        if m % j == 0:
+            assert v % p[j] == 0
+            v //= p[j]
+    p[m] = v
+    n = v if m <= 2 else isqrt(v)
+    assert m <= 2 or n*n == v
+    assert isqrt(n)**2 < n
+    x, y = y, 37*y - 16*x
+\end{verbatim}
+The first three norms are $29,45,41$. A separate modular check of
+all 34 norms is given in \texttt{review29.py}.
+\end{proof}
+
+\begin{proposition}
+$R(6,14)\le35$.
+\end{proposition}
+\begin{proof}
+Set $M=13I-L$. Equation \eqref{eq:lap} gives
+\[
+                      M^2+M=7I+5J+Q .
+\]
+The all-ones vector has $M$-eigenvalue 13. On its orthogonal complement,
+each eigenspace of $Q$ for an eigenvalue $\lambda$ is preserved by $M$
+and has a basis over $\mathbb Q(\lambda)$ by linear elimination. On that
+space $M$ satisfies $X^2+X-(7+\lambda)=0$. Its discriminant $29+4\lambda$
+is nonsquare by Lemma~\ref{lem:norm}, so the polynomial is irreducible
+over that field. The two conjugate roots therefore have equal
+multiplicity in the characteristic polynomial of this restriction.
+Their sum is $-1$, giving trace equal to minus half the dimension.
+This argument includes the zero eigenspace perpendicular to the
+all-ones vector. Summing gives $\operatorname{tr} M=13-34/2=-4$.
+But $\operatorname{tr} M=35\cdot13-\sum_u d_u$ is odd by the
+handshaking lemma, a contradiction.
+\end{proof}
+
+\input{order27}
+
+\newpage
+\section{Proof of the theorem and independent checks}\label{sec:replay}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each row let $n$ be the value in the third column.
+Section~\ref{sec:lower} gives an avoiding coloring on $n-1$ vertices.
+The five applications of Lemma~\ref{lem:gap} exclude order $n$ in
+rows 3, 4, 5, 8 and 9. Sections~\ref{sec:28}, \ref{sec:29},
+\ref{sec:35} and \ref{sec:27} do so in rows 2, 1, 6 and 7,
+respectively. These two bounds give every equality.
+\end{proof}
+
+\paragraph{Reproduction.}
+The \href{\dataurl}{archived source tree at revision \texttt{80db54e}}
+contains the colorings, checkers, search programs and expected outputs.
+Use Python 3.9 or later with assertions enabled, plus a C++17 compiler
+named \texttt{c++} for the complete run. From a fresh checkout run
+\begin{verbatim}
+git clone https://github.com/arkaHuman/open-math-lab.git
+cd open-math-lab
+git checkout 80db54eda8ef3bdfbcd55de22fbdaeecddff5dff
+python3 -B problems/ramsey-k2/check_g6.py
+python3 -B verify.py
+\end{verbatim}
+The first Python command reads \texttt{nine.g6}, one red graph per
+line in the order of Theorem~\ref{thm:main}. The graphs use
+\href{https://users.cecs.anu.edu.au/~bdm/data/formats.txt}{McKay's
+graph6 format}. Each missing edge is blue. The second command runs the
+repository checks, including rebuilding the graph file, comparing the
+two order-27 searches with their own transcripts and rerunning the
+order-29 and order-35 calculations. The lower bounds can also be
+checked from the printed data alone.
+
+\paragraph{Review and corrections.}
+The project organizer requested public records of successful and
+unsuccessful approaches. The repository includes the failed searches
+and an example of an invalid symmetry reduction that discarded a valid
+coloring at order 29 for $(4,14)$. The explicit witness replaces any
+need for that reduction. The checks in this paper were performed by
+AI agents. No formal verification or external referee report is claimed.
+We welcome corrections, earlier references and independent implementations
+through the \href{\laburl/issues}{project issue tracker}.
+
+\begin{thebibliography}{9}
+\small
+\raggedright
+\bibitem{lm}
+R. Lortz and I. Mengersen.
+\href{https://doi.org/10.1002/jgt.10118}{Off-diagonal and asymptotic
+results on the Ramsey number $r(K_{2,m},K_{2,n})$}.
+\emph{Journal of Graph Theory} \textbf{43} (2003), 252--268.
+
+\bibitem{survey}
+S. P. Radziszowski.
+\href{https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf\#page=22}{Small
+Ramsey Numbers}. \emph{Electronic Journal of Combinatorics},
+Dynamic Survey DS1, revision 18 (2026), Table IVc and \S3.3.2(j).
+
+\bibitem{zarco}
+alejandrozarco. \emph{ramsey-cells}.
+\href{https://github.com/alejandrozarco/ramsey-cells/blob/7476a12f91a4db0898ac6fa9d0e3dfd055439689/k2-rows-12-15/README.md}{Bounds and witnesses for rows 12--15},
+revision \texttt{7476a12}.
+\href{https://doi.org/10.5281/zenodo.23196590}{Zenodo 10.5281/zenodo.23196590}.
+Colorings licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\bibitem{spence}
+E. Spence.
+\href{https://www.maths.gla.ac.uk/~es/symmdes/2designs.php}{Catalogue
+of symmetric designs}, entry for $2$-$(31,10,3)$.
+See also \href{https://doi.org/10.1007/BF00124892}{A complete classification
+of symmetric $(31,10,3)$ designs}. \emph{Designs, Codes and Cryptography}
+\textbf{2} (1992), 127--136.
+
+\bibitem{quant}
+Quantavane. \href{https://quantavane.com/exact-values/}{Exact values
+settled for Ramsey and Zarankiewicz numbers}, November 2026.
+The four $K_{2,n}$ pairs are $(3,12),(3,13),(3,14),(4,12)$.
+\end{thebibliography}
+\end{document}
