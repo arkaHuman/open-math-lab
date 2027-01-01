@@ -331,4 +331,119 @@ theorem exists_predictor (e : Fin m → (Fin r ↪ Fin L)) {a : ℕ}
   exact ⟨k, y, u₀, c, h, fun i =>
     ⟨card_dep_le e ha k i, fun w w' hw => inner_congr e k y u₀ i hw⟩⟩
 
+/-! ## Part 3: Nisan's theorem -/
+
+/-- The correlation of `f` with parity, in counting form: agreements minus disagreements. -/
+def corr (f : BoolFn r) : ℤ := (#{x | f x = parity x} : ℤ) - #{x | ¬ f x = parity x}
+
+/-- Agreements plus disagreements count every input once. -/
+theorem card_agree_add_card_disagree (f : BoolFn r) :
+    (#{x | f x = parity x} : ℤ) + #{x | ¬ f x = parity x} = 2 ^ r := by
+  have h := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Fin r → Bool)))
+    fun x => f x = parity x
+  rw [Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin] at h
+  exact_mod_cast h
+
+/-- Complementing the function (xor with a constant `c`) changes the sign of the correlation
+at most; the square is unchanged. -/
+theorem corr_xor_sq (c : Bool) (f : BoolFn r) :
+    corr (fun x => xor c (f x)) ^ 2 = corr f ^ 2 := by
+  cases c
+  · simp only [Bool.false_xor]
+  · have e1 : ({x | xor true (f x) = parity x} : Finset (Fin r → Bool)) =
+        {x | ¬ f x = parity x} := by
+      ext x
+      simp only [mem_filter, mem_univ, true_and]
+      cases f x <;> cases parity x <;> simp
+    have e2 : ({x | ¬ xor true (f x) = parity x} : Finset (Fin r → Bool)) =
+        {x | f x = parity x} := by
+      ext x
+      simp only [mem_filter, mem_univ, true_and]
+      cases f x <;> cases parity x <;> simp
+    unfold corr
+    rw [e1, e2]
+    ring
+
+/-- The arithmetic of Part 3. If `2 ^ r * (K + 2 Δ) ≤ 2 K A` (the predictor agrees with
+parity on `A` of the `2 ^ r` inputs) and the correlation `X = 2 A - 2 ^ r` satisfies
+`X ^ 2 * 2 ^ s ≤ 2 M 4 ^ r`, then `Δ ^ 2 * 2 ^ (s + 1) ≤ M K ^ 2`. -/
+theorem arith_step {K Δ A X M : ℤ} (r s : ℕ) (hK : 0 < K) (hΔ : 0 ≤ Δ)
+    (hX : X = 2 * A - 2 ^ r) (hpred : 2 ^ r * (K + 2 * Δ) ≤ 2 * K * A)
+    (hcorr : X ^ 2 * 2 ^ s ≤ 2 * M * 4 ^ r) :
+    Δ ^ 2 * 2 ^ (s + 1) ≤ M * K ^ 2 := by
+  have hR : (0 : ℤ) < 2 ^ r := by positivity
+  have h4 : (4 : ℤ) ^ r = (2 ^ r) ^ 2 := by
+    rw [← pow_mul, mul_comm, pow_mul]
+    norm_num
+  obtain ⟨R, hRdef⟩ : ∃ R : ℤ, R = 2 ^ r := ⟨_, rfl⟩
+  rw [← hRdef] at hR hX hpred
+  rw [h4, ← hRdef] at hcorr
+  have h1 : 2 * R * Δ ≤ K * X := by rw [hX]; linarith
+  have h0 : 0 ≤ 2 * R * Δ := by positivity
+  have h2 : (2 * R * Δ) ^ 2 ≤ (K * X) ^ 2 := pow_le_pow_left₀ h0 h1 2
+  have hS : (0 : ℤ) < 2 ^ s := by positivity
+  have h3 : (2 * R * Δ) ^ 2 * 2 ^ s ≤ K ^ 2 * (2 * M * R ^ 2) := by
+    calc (2 * R * Δ) ^ 2 * 2 ^ s ≤ (K * X) ^ 2 * 2 ^ s :=
+          mul_le_mul_of_nonneg_right h2 hS.le
+      _ = K ^ 2 * (X ^ 2 * 2 ^ s) := by ring
+      _ ≤ K ^ 2 * (2 * M * R ^ 2) := mul_le_mul_of_nonneg_left hcorr (by positivity)
+  have hR2 : (0 : ℤ) < 2 * R ^ 2 := by positivity
+  refine le_of_mul_le_mul_left ?_ hR2
+  calc 2 * R ^ 2 * (Δ ^ 2 * 2 ^ (s + 1)) = (2 * R * Δ) ^ 2 * 2 ^ s := by ring
+    _ ≤ K ^ 2 * (2 * M * R ^ 2) := h3
+    _ = 2 * R ^ 2 * (M * K ^ 2) := by ring
+
+/-- **Part 3 (Nisan's theorem, counting form).** Let `e` be a design: `m ≥ 1` sets of size
+`r` in a seed of `L` bits, pairwise intersections of size at most `a`. Let the test be a gate
+`C` of depth at most `d` in a circuit `G` on `m` inputs (a sub-closed list of gates). If
+`68 * s * (16 * s + 1) ^ (d + 1) ≤ r`, then with `M' = G.length + 2 * m * (2 ^ a + 1)`,
+`gap ^ 2 * 2 ^ (s + 1) ≤ M' * m ^ 2 * 4 ^ (m + L)`. Normalized, the distinguishing advantage
+`ε = gap / 2 ^ (m + L)` satisfies `ε ^ 2 ≤ M' * m ^ 2 / 2 ^ (s + 1)`. -/
+theorem nisan_gap_sq_le (e : Fin m → (Fin r ↪ Fin L)) {a : ℕ}
+    (ha : ∀ i j, i ≠ j → #(univ.map (e i) ∩ univ.map (e j)) ≤ a) (hm : 0 < m)
+    {G : List (Ckt m)} (hG : SubClosed G) {C : Ckt m} (hC : C ∈ G) {d : ℕ}
+    (hd : C.depth ≤ d) (s : ℕ) (hr : 68 * s * (16 * s + 1) ^ (d + 1) ≤ r) :
+    gap e C.eval ^ 2 * 2 ^ (s + 1) ≤
+      ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) * m ^ 2 * 4 ^ (m + L) := by
+  obtain ⟨Δ, hΔ⟩ : ∃ Δ : ℕ, (Δ : ℤ) = gap e C.eval :=
+    ⟨(gap e C.eval).toNat, Int.toNat_of_nonneg (gap_nonneg e _)⟩
+  obtain ⟨k, y, u₀, c, hpred, hdep⟩ := exists_predictor e ha C.eval Δ hm hΔ.le
+  obtain ⟨G', φ, hG', hlen, hφ⟩ := exists_subst_circuit hG (inner e k y u₀) (dep e k)
+    (fun i => (hdep i).1) (fun i => (hdep i).2)
+  obtain ⟨hφG, hφd, hφe⟩ := hφ C hC
+  have hdepth : (φ C).depth ≤ d + 2 := by omega
+  have hcorr := LMN.correlation_parity_le hG' hφG hdepth s (by
+    rw [show d + 2 - 1 = d + 1 by omega]
+    exact hr)
+  -- the predictor is `xor c` of the substituted circuit
+  have hfun : (fun w => xor c ((φ C).eval w)) =
+      fun w => xor c (C.eval fun i => inner e k y u₀ i w) := by
+    funext w
+    rw [hφe w]
+  have hcorr' : corr (fun w => xor c ((φ C).eval w)) ^ 2 * 2 ^ s ≤
+      2 * (G'.length : ℤ) * 4 ^ r := by
+    rw [corr_xor_sq]
+    exact hcorr
+  rw [hfun] at hcorr'
+  set F : BoolFn r := fun w => xor c (C.eval fun i => inner e k y u₀ i w) with hF
+  have hsum := card_agree_add_card_disagree F
+  have hpred' : (2 : ℤ) ^ r * ((m * 2 ^ (m + L) : ℕ) + 2 * Δ) ≤
+      2 * (m * 2 ^ (m + L) : ℕ) * (#{x | F x = parity x} : ℕ) := by
+    exact_mod_cast hpred
+  have hKpos : (0 : ℤ) < ((m * 2 ^ (m + L) : ℕ) : ℤ) := by
+    have : 0 < m * 2 ^ (m + L) := Nat.mul_pos hm (by positivity)
+    exact_mod_cast this
+  have key := arith_step (M := G'.length) r s hKpos (Int.natCast_nonneg Δ)
+    (X := corr F) (by unfold corr; linarith) hpred' hcorr'
+  have hlen' : ((G'.length : ℕ) : ℤ) ≤ ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) := by
+    exact_mod_cast hlen
+  rw [← hΔ]
+  calc (Δ : ℤ) ^ 2 * 2 ^ (s + 1) ≤ (G'.length : ℤ) * ((m * 2 ^ (m + L) : ℕ) : ℤ) ^ 2 := key
+    _ ≤ ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) * ((m * 2 ^ (m + L) : ℕ) : ℤ) ^ 2 :=
+        mul_le_mul_of_nonneg_right hlen' (by positivity)
+    _ = ((G.length + 2 * m * (2 ^ a + 1) : ℕ) : ℤ) * m ^ 2 * 4 ^ (m + L) := by
+        push_cast
+        rw [show (4 : ℤ) = 2 ^ 2 by norm_num, ← pow_mul, mul_comm 2 (m + L), pow_mul]
+        ring
+
 end PvsNP.NisanAC0
