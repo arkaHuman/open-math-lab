@@ -2,7 +2,22 @@
 
 Write $R(s,t)=R(K_{2,s},K_{2,t})$. In the complete host graph, red and blue edges color every unordered pair of distinct vertices. We seek the least order at which red necessarily contains $K_{2,s}$ or blue contains $K_{2,t}$ as ordinary subgraphs.
 
-For row 12, see the [candidate proof of $R(5,12)=29$](order29.md), including the [exceptional degree reduction](row12-exception.md). For (3,15), the [order-27 computer-assisted argument](order27.md) reduces the search to 157 neighborhood configurations. See [rows 13 to 15](row12.md) for five further candidate exact values and three narrowed intervals, with [their checks](row12.txt).
+## Rows 12 to 15
+
+These eight proposed values are compared with the [ramsey-cells table](https://github.com/alejandrozarco/ramsey-cells/tree/main/k2-rows-12-15). We also checked [Quantavane’s later update](https://quantavane.com/exact-values/). Earlier certificates are credited in the notes. A listed interval can lag current work, and independent review is pending.
+
+| Pair | Listed | Candidate | Main step |
+|---|---|---|---|
+| 5,12 | 29–30 | [29](order29.md) | Four possible partitions after a [degree reduction](row12-exception.md) |
+| 4,13 | 28–29 | [28](row12.md) | Degree rigidity |
+| 5,13 | 31–32 | [31](row12.md) | Degree gap |
+| 6,13 | 32–34 | [34](row12.md) | [33-vertex construction](row12.py) |
+| 4,14 | 29–30 | [30](four14.md) | [29-vertex construction](four14.py) |
+| 6,14 | 34–36 | [35](row12.md) | Trace parity |
+| 3,15 | 27–28 | [27](order27.md) | [157 configurations](order27.cpp) |
+| 4,15 | 30–32 | [32](row12.md) | A 31-point design |
+
+The [remaining intervals](row12.md) are 32–33 for (5,14), 33–34 for (5,15) and 36–37 for (6,15). One [failed symmetry reduction](attempts/incompatible-minima.md) eliminated the very coloring we needed at (4,14).
 
 ## Rows 10 and 11
 
