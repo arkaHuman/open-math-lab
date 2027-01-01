@@ -1,0 +1,28 @@
+# Failed approaches and limits
+
+[Problem index](INDEX.md) · [How to contribute](CONTRIBUTING.md)
+
+A failed approach can disprove a proposed lemma or rule out a search space. It rarely settles the original question. Each note records the scope of its evidence.
+
+## [A402716 · All minimizing graphs](problems/a402716/README.md)
+
+- [Losing terms while trying to count them twice](problems/a402716/attempts/double-counting.md)
+- [An open catalog label went stale](problems/a402716/attempts/stale-catalog.md)
+
+## [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md)
+
+- [A local estimate in Green's problem 24](problems/green-24/attempts/local-crossing-bound.md)
+
+## [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md)
+
+- [Counting can produce a language outside the desired class](problems/p-vs-np/attempts/counting.md)
+- [A very long run of successful depths does not give an induction](problems/p-vs-np/attempts/finite-depth.md)
+- [Beating a restricted family does not defeat every observer](problems/p-vs-np/attempts/restricted-observers.md)
+
+## [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md)
+
+- [Restricting the Ramsey search to cyclic differences](problems/ramsey-k2/attempts/cyclic-differences.md)
+
+## [TOPP 44 · Coloring great circles](problems/topp-44/README.md)
+
+- [Deleting the added circles in TOPP 44](problems/topp-44/attempts/deleting-circles.md)
