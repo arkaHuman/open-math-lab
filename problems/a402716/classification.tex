@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,xcolor,geometry,hyperref,fancyhdr}
+\geometry{letterpaper,left=0.94in,right=0.94in,top=0.97in,bottom=0.95in,headheight=15pt}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{teal}{HTML}{006C72}
+\definecolor{muted}{HTML}{405C6D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={All minimizers of the reduced edge polynomial support}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{teal}\textsf{EXTREMAL GRAPH THEORY\quad /\quad A402716}}
+\rhead{\small\color{muted}\textsf{Research draft \quad 31 December 2026}}
+\lfoot{\small\color{muted}\textsf{AI-assisted draft for review \quad / \quad Classification of minimizers}}
+\rfoot{\small\color{teal}\textsf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.09}
+\newcommand{\nodeat}[2]{\put(#1,#2){\makebox(0,0){\color{teal}\rule{5pt}{5pt}}}}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\color{teal}\large\bfseries #1}\par}
+\newcommand{\key}[1]{\textbf{\color{teal}#1}}
+
+\newcommand{\F}{W}
+\begin{document}
+\color{ink}
+{\LARGE\bfseries All minimizers of the reduced edge\\[3pt]polynomial support}\par
+\medskip
+For a connected simple graph $G$ on $n$ vertices, how few nonzero terms can
+$1-\prod_{uv\in E(G)}(1-x_ux_v)$ have after imposing $x_v^2=x_v$?
+Paweł Kwaczyński proposed a formula in \href{https://oeis.org/A402716}{OEIS A402716}.
+\href{https://oeis.org/A402716/a402716.pdf}{Po-Han Shih} proved the value and explicitly separated the question of which graphs attain it. We address that second question.
+
+\sect{1. The proposed classification}
+
+\key{Theorem.} For every $n\ge9$ there is exactly one minimizing graph up to
+isomorphism. It is a clique with pendant leaves distributed as evenly as possible.
+This description also gives the unique graph for $1\le n\le4$. For $5\le n\le8$ the
+additional minimizers are precisely the trees in the table.
+
+Write $S(t_1,\ldots,t_r)$ for a star with $r$ arms, with $t_i$ new leaves attached
+to its $i$th neighbor of the center. Thus $S(1,1)$ is the five-vertex path.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{ccl}
+\hline
+$n$ & Minimum terms & Additional isomorphism classes\\ \hline
+5 & 9  & $S(1,1)$\\
+6 & 13 & $S(1,1,0)$\\
+7 & 21 & $S(1,1,1),\ S(1,1,0,0),\ S(2,1,0)$\\
+8 & 29 & $S(1,1,1,0),\ S(2,1,0,0)$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(380,48)
+\put(30,24){\rule{108pt}{0.85pt}}
+\put(66,24){\rule{0.85pt}{18pt}}
+\nodeat{30}{24}\nodeat{66}{24}\nodeat{66}{42}\nodeat{102}{24}\nodeat{138}{24}
+\put(232,24){\rule{108pt}{0.85pt}}
+\nodeat{232}{24}\nodeat{259}{24}\nodeat{286}{24}\nodeat{313}{24}\nodeat{340}{24}
+\put(84,5){\makebox(0,0){Two centers, three leaves}}
+\put(286,5){\makebox(0,0){The path $S(1,1)$}}
+\end{picture}
+
+{\small\color{muted}The two minimizers on five vertices each give nine nonconstant terms.}
+\end{center}
+\key{Counting convention.} Let $P_G=\prod_{uv\in E(G)}(1-x_ux_v)$ in the
+idempotent quotient over the integers. It indicates independence on the Boolean cube.
+Write $\F(G)$ for its number of nonzero squarefree coefficients, including the
+constant. The quantity in A402716 is $\F(G)-1$.
+
+For integers $x\ge0$ and $r\ge1$ define
+\[
+ g(x,r)=\min_{\substack{e_1+\cdots+e_r=x\\e_i\ge0}}
+ \sum_{i=1}^r(2^{e_i}-1)=(r+s)2^q-r,\qquad x=qr+s,\quad 0\le s<r .
+\]
+The minimum uses parts differing by at most one. Transferring one unit from
+$u$ to $v$ when $u\ge v+2$ saves $2^{u-1}-2^v>0$.
+The balanced clique construction on $k$ centers has cost
+\[
+ C_k(n)=2^k-k+2^{k-1}g(n-k,k),\qquad T(n)=\min_{1\le k\le n} C_k(n).
+ \tag{1}
+\]
+We show that every minimizer has this form for $n\ge12$ by a strict
+inequality for nonclique covers. A finite check handles $n\le11$.
+
+\newpage
+\sect{2. A bound from a coloring of the vertex cover}
+
+Let $A$ be a maximum independent set and $B=V(G)\setminus A$, of size $k$.
+For $n\ge2$ every vertex has a neighbor and $k\ge1$.
+Use $N_D(J)$ for the vertices of $D$ adjacent to at least one vertex of $J$.
+
+\key{Clique case.} By inclusion-exclusion on Boolean inputs, for $U\subseteq A$
+and $R\subseteq B$ the coefficient on $U\cup R$, up to sign $(-1)^{|U|+|R|}$, is
+\[
+ \sum_{\substack{I\subseteq R\ \mathrm{independent}\\ U\subseteq N_A(I)}}(-1)^{|I|}.
+ \tag{2}
+\]
+Indeed the sum over subsets of $U\setminus N_A(I)$ vanishes unless this set
+is empty. If $B$ is a clique, the sum is $1-|R|$ when $U$ is empty. Otherwise
+it is minus the number of vertices in $R$ adjacent to all of $U$.
+
+Assign each vertex in $A$ to one neighboring center in $B$. Each nonempty
+subset of a group gives $2^{k-1}$ supports by including its center in $R$.
+When each leaf has just one neighbor, no subset meeting two groups contributes. This proves the construction count in (1).
+If any vertex has two centers, its singleton also contributes with the second
+center present and the assigned one absent. Thus $\F(G)\ge C_k(n)$, strictly
+unless all leaves are pendant and the allocation is balanced.
+
+\key{Restriction principle.} Fixing variables at zero or one can only decrease the
+support count. Each surviving monomial has at least one original preimage.
+This holds also when counting only terms involving a specified set of free
+variables in a prescribed way. Setting a maximum independent set of any graph
+$H$ to one leaves $\prod_{v\notin A_H}(1-x_v)$, so
+$\F(H)\ge2^{|V(H)|-\alpha(H)}$. In particular $\F(G)\ge2^k$.
+
+\key{A set of representatives.} Choose a maximum matching of the bipartite
+graph between $B$ and $A$, and let $M\subseteq A$ be its saturated vertices.
+Every independent $I\subseteq B$ can be matched into $M$. Indeed, each $J\subseteq I$
+has $|N_A(J)|\ge|J|$ since $J$ can replace $N_A(J)$ in $A$. Hall's theorem
+gives a matching into $A$. Augment it to a maximum matching preserving saturation
+of $I$. Its symmetric difference with the chosen maximum has only even paths and
+cycles, since an odd path would augment one matching. Switching just the paths
+whose two ends lie in $A$ gives the required right endpoints $M$ while retaining
+the saturated left vertices. Thus $M$ meets every $B$-vertex's neighborhood.
+
+\key{Grouping lemma.} Suppose $B$ is partitioned into $r$ nonempty independent
+sets. Then
+\[
+ \boxed{\displaystyle\F(G)\ \ge\ 2^k\bigl[1+g(\max(0,n-2k),r)\bigr].} \tag{3}
+\]
+Assign the vertices of $A\setminus M$ to groups containing a neighbor. Terms
+avoiding all assigned vertices contribute at least $2^k$, by setting $M$ to one
+in the induced graph on $B\cup M$. We next count terms using just one group.
+
+\newpage
+\sect{3. Proof of the lemma and the strict bound}
+
+Fix a group $J\subseteq B$ and the set $E$ assigned to it. Set all other
+assigned variables to zero. Put $Z=N_M(J)$ and set $J\cup(M\setminus Z)$ to
+one, an independent choice. Every vertex of $E\cup Z$ is forced to zero in
+any accepted input. Let $D\subseteq B\setminus J$ consist of vertices with no
+neighbor among the variables set to one. The restricted polynomial is exactly
+\[
+ P_{G[D]}\prod_{v\in E\cup Z\cup(B\setminus(J\cup D))}(1-x_v).
+\]
+A maximum independent set in $D$ together with $J$ must be matchable into
+$Z$. Hence $\alpha(G[D])+|J|\le |Z|$. The number of terms meeting $E$ is at least
+\[
+ (2^{|E|}-1)2^{|Z|+k-|J|-|D|}\,2^{|D|-\alpha(G[D])}
+ \ \ge\ (2^{|E|}-1)2^k.
+\]
+Their original preimages meet $E$ and avoid every other assigned group.
+Thus all counts are disjoint. There are $|A\setminus M|\ge n-2k$
+assigned vertices. Minimizing the sum over allocations and using monotonicity
+of $g$ in its first argument proves (3).
+
+\key{Nonclique case.} Combine any nonadjacent pair of $B$ into a group and leave
+the other vertices in singleton groups. This gives $r=k-1$. For $n\ge1024$
+put $h=\lceil\sqrt n\rceil\ge32$. Since $n-h\le h(h-1)$,
+\[
+ T(n)\le C_h(n)\le 2^h+h2^{2h-2}<h2^{2h-1}<2^{3h-1}.
+\]
+If $k\ge3h$, the restriction principle suffices. Otherwise
+$x=n-2k>0$, and $q=\lfloor x/k\rfloor\ge\lfloor h/3\rfloor-3\ge7$,
+using $n>(h-1)^2$. The largest part of a minimizing allocation for $g(x,k-1)$
+has size $e\ge q$. Splitting it into $e-1,1$ gives
+\[
+ g(x,k-1)-g(x,k)\ \ge\ 2^{e-1}-1\ >\ 3h/2\ >\ k/2.
+\]
+The middle inequality holds for $h=32,33,34$ and persists in steps of three
+since the lower bound from $q\ge\lfloor h/3\rfloor-3$ more than doubles.
+As $C_k(n)=2^k[1+g(x,k)]+k(2^{k-1}-1)$, (3) now gives $\F(G)>T(n)$.
+
+\key{Uniqueness of the integer $k$.} An optimal center count $j$ is less than
+$3h$ since $C_j(n)\ge 2^{j-1}$. It is also greater than $h/4$.
+Otherwise the largest center degree is at least $n/j-1>4h-9>3h$.
+Setting a center of degree $d$ to one forces all its neighbors to zero, so
+$C_j(n)\ge 2^d$, a contradiction. Two optima $k<j$ would give $2^{k-1}\mid(j-k)$
+by (1), impossible since $2^{k-1}>2^{h/4-1}>3h$. The last estimate holds
+at $h=32$ and the ratio $2^{h/4-1}/h$ increases thereafter.
+
+\newpage
+\sect{4. Finite verification and reproducibility}
+
+\key{Intermediate orders.} For $12\le n<1024$, \texttt{arithmetic.py} computes
+(1) exactly, checks uniqueness of its minimizing index and loops over $k\ge2$
+with $2^k\le T(n)$. In 44,431 cases, $x=n-2k>0$ and the right side of (3)
+with $r=k-1$ strictly exceeds $T(n)$. Only $(12,6)$ and $(14,7)$ remain,
+both with $n=2k$. It also checks uniqueness of the minimizing index for
+$4\le n\le11$.
+
+\key{The two balanced cases.} Choose a maximum independent set $A$ with
+some $u\in A$ having no private neighbor, meaning no vertex of $B$ is
+adjacent to $u$ alone among $A$. Such a choice exists. If each vertex of $A$
+has a private neighbor, equal cardinalities make the cross edges a perfect
+matching. Connectivity then gives an edge $b_i b_j$ in $B$. Swap the leaf
+of $b_j$ for $b_j$ in $A$. The leaf of $b_i$ now has no private neighbor.
+
+Thus $A\setminus\{u\}$ is maximal in $G-u$, yielding at least $2^k$ terms
+avoiding $u$. Take a maximal independent set containing a neighbor of $u$.
+Setting its variables to one forces at least $k$ vertices, including $u$, to
+zero. It gives at least $2^{k-1}$ terms containing $u$. Hence $\F(G)\ge
+3\cdot2^{k-1}$, strictly above $89$ and $153$ respectively.
+
+\key{Small orders.} The single vertex is immediate. For $2\le n\le11$,
+\texttt{classify.cpp} enumerates independent $A$ and ordered complements $B$
+with $2^{|B|}\le T(n)$. Add the vertices of $B$ in nondecreasing order of
+their positive degrees into $A$. Label previously unseen neighbors in $A$
+consecutively at first encounter. All subsets of earlier $B$ and seen $A$
+are available, and every $A$-vertex must be seen by the end. This retains a
+labeling of every possible connected minimizer.
+
+Maintain $f(S)=\sum_{I\subseteq S,\ I\ {\rm independent}}(-1)^{|I|}$ using
+$f(S\cup\{v\})=f(S)-f(S\setminus N(v))$ for each new $v$ and earlier $S$.
+The nonzeros count support by (2). At a prefix of $b$ centers, reserve
+$2^k-2^b$ more terms, one for each missing $B$-mask by fixing $A$ to one.
+The mask $\{v\}$ alone costs $2^{|N_A(v)|}-1$ terms. Prune only when the
+lower bound exceeds $T(n)$. Test connectivity and the balanced clique form
+at surviving leaves. The checker \texttt{exceptions.py} compares the remaining
+graphs under all permutations within degree classes and recovers the table
+on page 1. The resulting isomorphism counts at orders $2$ through $11$ are
+$1,1,1,2,2,4,3,1,1,1$. At orders two and three the tied center counts
+describe the same graph. This completes the computer-assisted argument. \hfill$\square$
+
+\small
+\key{Sources and status.}
+\href{https://oeis.org/A402716}{P. Kwaczyński, A402716} and
+\href{https://oeis.org/A402716/a402716.pdf}{P.-H. Shih, \emph{Minimum support of an idempotent edge polynomial}} (2026).
+The classification and code were developed by AI agents for human review.
+The supplied checks cover the finite parts. The general proof has no Lean
+certificate here. No claim of priority or external review is made.
+\end{document}
