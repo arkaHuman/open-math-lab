@@ -2,6 +2,14 @@
 
 **Status, 1 January 2027.** Partial result with a candidate proof. This is an AI-assisted argument for external review. [Source and status check](sources.md) · [Failed approach](attempts/line-sections.md) · [Exact tests](verify.py).
 
+**[Read the 14-page proof draft](output/pdf/counts.pdf)** · [TeX source](counts.tex) · [Proof dependencies](exponential.md)
+
+For each fixed $0<\lambda<1$ and all sufficiently large $d$, we propose that the attainable counts through $3^d+\lambda 6^{d/2}$ lie on exactly two progressions. Their first terms are $1$ and $3^d-2^d+1$, both with step $2^d-1$. The proof has no explicit starting dimension. The threshold 176 on page 10 is for one local estimate only.
+
+To rebuild the paper, run `python3 paper.py` in this folder with Tectonic, pypdf and ReportLab installed. Compiling `counts.tex` alone gives the proof without the running heads and cover diagram. The notes below record how the bound evolved.
+
+## First lower bound
+
 For an integer $d\ge 1$, let $c(d)$ be the least integer such that for every integer $k\ge c(d)$ the unit $d$-cube can be tiled by exactly $k$ axis-parallel cubes of positive real side lengths. Tiles may have different sizes. Use half-open boxes throughout so coverage is exact and disjoint.
 
 [Erdős problem 769](https://www.erdosproblems.com/769) asks for good bounds on this cutoff. The particular proposal $c(d)\gg d^d$ has been refuted. The more general growth problem remains. [Ivaj's December 2026 note](https://github.com/Ivaj1/erdos-769-cube-dissection/blob/30ecd0e056ec1555bc4bd72f2b88ffd31f0f47f9/informe.txt) proposes $c(d)\ge\lceil 3^d/18\rceil$. We use its scaling and projection strategy. The changes are to use line sections at the first range of scales, prove a stronger planar bound at areas seven and eight, and exploit integer area thresholds separately.
