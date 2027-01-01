@@ -1,0 +1,207 @@
+\section{Nine lower-bound colorings}\label{sec:lower}
+
+Each row below gives a coloring of $K_N$ proving $R(s,t)\ge N+1$.
+In each case the maxima of $r_{uv}$ and $c_{uv}$ over all distinct
+pairs are $a=s-1$ and $b=t-1$, respectively.  The columns headed
+$\#r$ and $\#c$ count the unordered pairs attaining the corresponding
+maximum, regardless of the color of the pair.  We include the number
+of red edges as a further check.
+
+\begin{center}
+\begin{tabular}{@{}crrrrrrl@{}}
+\toprule
+$(s,t)$ & $N$ & Red edges & $\max r$ & $\#r$ & $\max c$ & $\#c$ & Construction\\
+\midrule
+$(5,12)$ & 28 & 140 & 4 & 168 & 11 &  98 & Cyclic blocks\\
+$(4,13)$ & 27 & 117 & 3 & 270 & 12 & 126 & Cyclic blocks\\
+$(5,13)$ & 30 & 150 & 4 & 270 & 12 & 390 & Cyclic blocks\\
+$(6,13)$ & 33 & 208 & 5 & 345 & 12 & 227 & Cyclic sums\\
+$(4,14)$ & 29 & 129 & 3 & 256 & 13 & 156 & Explicit rows\\
+$(6,14)$ & 34 & 213 & 5 & 322 & 13 & 220 & Cyclic sums\\
+$(3,15)$ & 26 &  91 & 2 & 234 & 14 &  78 & Cyclic blocks\\
+$(4,15)$ & 31 & 150 & 3 & 378 & 14 & 192 & Symmetric design\\
+$(6,15)$ & 36 & 234 & 5 & 378 & 14 & 216 & Affine planes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We specify a symmetric binary matrix $M$ in each construction.
+For $u\ne v$ color $uv$ red if $M_{uv}=1$ and blue otherwise.
+Diagonal entries play no role.  For clarity, the entire numerical
+check of the table once $M$ is given can be written as follows in
+Python.  The two lists use all $\binom N2$ pairs, a total of $4079$
+over the nine rows.
+\begin{verbatim}
+N = len(M)
+assert all(len(row) == N for row in M)
+V = range(N)
+assert all(M[i][j] == M[j][i] in (0,1) for i in V for j in V)
+E = sum(M[i][j] for j in V for i in range(j))
+def counts(x):
+    return [sum(M[i][k] == M[j][k] == x for k in V if k != i and k != j)
+            for j in V for i in range(j)]
+Reds, Blues = counts(1), counts(0)
+print(N, E, max(Reds), Reds.count(max(Reds)),
+            max(Blues), Blues.count(max(Blues)))
+\end{verbatim}
+
+\subsection{Cyclic blocks and explicit rows}
+
+Number rows, columns and bits starting at zero.  A decimal integer
+$z$ encodes a row by its bits
+$\beta_j(z)=\lfloor z/2^j\rfloor\bmod 2$.
+For $N=km$, take $k$ blocks of size $m$.  Give the first row of
+block $i$ by an integer $z_i$.  Translate each of its $k$ blocks of
+bits cyclically by $x$ to obtain row $im+x$.  Explicitly, for
+$0\le i,j<k$ and $0\le x,y<m$, put
+\[
+ M_{im+x,jm+y}=\beta_{jm+((y-x)\bmod m)}(z_i).
+\]
+Use the following integers in order.
+\begin{center}
+\begin{tabular}{@{}crl@{}}
+\toprule
+$(s,t)$ & $m$ & $z_0,\ldots,z_{k-1}$\\
+\midrule
+$(5,12)$ &  7 & $50901698,7361063,21955012,190062744$\\
+$(4,13)$ &  9 & $28052016,50436225,67639641$\\
+$(5,13)$ & 10 & $76577872,170009537,812163217$\\
+$(3,15)$ & 13 & $2728128,16813217$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four lower bounds are recorded in \cite{zarco}.  The $28$-vertex
+coloring is re-encoded from that collection under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0},
+with color~2 red. The $30$- and $26$-vertex examples agree with its
+colorings up to relabeling. Our $27$-vertex example has 18 pairs
+with $(r_{uv},c_{uv})=(0,8)$, whereas the earlier one has none.
+
+For $(4,14)$, use $M_{ij}=\beta_j(z_i)$ directly.  The following
+array lists $z_0,\ldots,z_{28}$ in row order, read left to right.
+\[
+\begin{array}{rrrrr}
+268693762&391381249&272380424&448872964&487085088\\
+296945680&281969792&505456704&145230851& 84053004\\
+ 33889104&  5269408&168961045& 25450629& 71903257\\
+152634049& 35963945& 81793633& 23143494& 76595540\\
+ 38311974&201785764&135678026& 50995560&142910002\\
+ 76616842& 36323986& 23105944&      255&
+\end{array}
+\]
+
+\subsection{Two cyclic sums}
+
+On $\mathbb Z/N\mathbb Z$ put $M_{ij}=1$ exactly when $i+j\in S$,
+using the sets
+\[
+\begin{aligned}
+ N=33,\quad &(s,t)=(6,13), & S&=\{0,1,2,3,4,6,8,13,16,19,23,27,28\},\\
+ N=34,\quad &(s,t)=(6,14), & S&=\{0,1,2,3,4,6,9,12,16,17,21,28,30\}.
+\end{aligned}
+\]
+Here is a shorter check of the two bounds.  The rows, including the
+diagonal, have supports $S-i$.  Their intersections at shift $h$
+have size $f(h)=|S\cap(S+h)|$.  Counting differences within each
+displayed set gives $f(h)=5$ for all nonzero shifts except
+\[
+\begin{array}{ccl}
+N=33 & f(h)=4 & h=\pm9,\ \pm16,\\
+N=34 & f(h)=4 & h=\pm10,\ \pm14,\ 17,\\
+     & f(h)=3 & h=\pm11.
+\end{array}
+\]
+The complementary rows intersect in $N-2|S|+f(h)\le N-21$
+positions.  Omitting the two endpoints can only decrease the counts
+in both colors.
+
+\subsection{A symmetric incidence matrix on 31 points}
+
+For $(4,15)$ we use the classical design parameters
+$2$-$(31,10,3)$, catalogued in \cite{spence}.  We specify the
+symmetric incidence matrix explicitly since symmetry of the chosen
+matrix is needed to define an undirected graph.
+
+Use ten blocks of size three on the first thirty points, with an
+extra point numbered $30$.  Apply the cyclic block formula with
+$m=3$ and $k=10$ for the first thirty rows and columns, taking the
+following integers in row order.
+\[
+\begin{array}{rrrrr}
+1898221952&1177621040&1211149318&13704584&203195145\\
+151230561&168064145&908069961&818978865&113545286
+\end{array}
+\]
+The entry in column $30$ in row $3i+x$ is $\beta_{30}(z_i)$,
+independent of $x$.  Equivalently, the last point is incident to the
+first nine points and itself.  Its row is encoded by $1073742335$.
+Keep the diagonal in the following calculation.  Each row has ten
+ones, $M=M^{\mathsf T}$, and
+\[
+                    M^2=7I+3J .
+\]
+For a direct check, the scalar products
+$\sum_{w=0}^{30}M_{uw}M_{vw}$ are $10$ for $u=v$ and $3$
+otherwise.  Simultaneous cyclic translation fixes point $30$,
+so it suffices to take $u=0,3,\ldots,30$ and $0\le v\le30$.
+Distinct rows of $J-M$ therefore have $31-20+3=14$ common ones.
+Ignoring the endpoints gives $r_{uv}\le3$ and $c_{uv}\le14$.
+
+\subsection{Four affine planes for (6,15)}
+
+Take four copies of $F=\mathbb F_3^2$, with vertices $(i,x)$ for
+$0\le i<4$ and $x\in F$.  Write the four directions as subspaces
+\[
+ U=\langle(1,0)\rangle,\quad V=\langle(0,1)\rangle,\quad
+ D=\langle(1,1)\rangle,\quad E=\langle(1,2)\rangle .
+\]
+Within copy $i$, two distinct points are red neighbors if and only
+if their difference belongs to one of the two directions in $L_i$,
+where
+\[
+ L_0=\{U,V\},\qquad L_1=\{V,E\},\qquad
+ L_2=\{U,D\},\qquad L_3=\{D,E\}.
+\]
+Between copies $i,j$, use the single direction $H_{ij}=H_{ji}$ given by
+\[
+ H_{01}=H_{23}=U,\qquad H_{02}=H_{13}=V,\qquad H_{03}=H_{12}=E.
+\]
+The edge is red exactly when the difference belongs to $H_{ij}$,
+including a zero difference between copies.  Take $M$ to be the
+red adjacency matrix.  At each copy the three connecting directions
+are distinct.  Also, $H_{ij}$ belongs to exactly one of $L_i,L_j$.
+
+Every vertex has $d_u=4+3\cdot3=13$.  By inclusion-exclusion,
+$c_{uv}=10+r_{uv}$ on red edges and $c_{uv}=8+r_{uv}$ on blue edges.
+Thus we need $r_{uv}\le4$ on red edges and $r_{uv}\le5$ on blue edges.
+
+\paragraph{Both vertices in one copy.}
+Use its two internal directions as coordinate axes.  A red pair
+has one internal common red neighbor, the third point on its line.
+A blue pair has two, the other corners of its rectangle.
+In each other copy the two red neighborhoods are parallel lines.
+They coincide exactly when the difference of the two vertices
+belongs to the corresponding connecting direction.  Since these
+directions are distinct and the difference is nonzero, at most one
+other copy contributes, giving at most three additional neighbors.
+
+\paragraph{Vertices in different copies $i,j$.}
+In each of the other two copies, the red neighborhoods are lines in
+distinct directions and meet once.  In each of $i,j$ we must intersect
+a line parallel to $H_{ij}$ with the two internal lines through the
+local vertex, omitting the vertex itself.  For a red pair the parallel
+line passes through that vertex.  It contributes two points where
+$H_{ij}$ is internal and zero in the other copy.  For a blue pair
+the line misses the vertex.  It meets one internal line where
+$H_{ij}$ is internal, and both in distinct points in the other copy.
+Thus $r_{uv}=2+2+0=4$ for red and $r_{uv}=2+1+2=5$ for blue.
+This proves $R(6,15)\ge37$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{planes.pdf}
+\caption{Red neighborhoods of $A=(0,(0,0))$ and $B=(1,(1,0))$,
+with the endpoints marked separately. The four squares are the
+common red neighbors. Coordinates increase to the right and upwards
+from the lower left corner of each copy.}
+\end{figure}

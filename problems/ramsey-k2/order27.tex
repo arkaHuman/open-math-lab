@@ -1,0 +1,210 @@
+\section{Excluding order 27 for the pair (3,15)}\label{sec:27}
+
+The order-26 witness of \cite{zarco} in \S\ref{sec:lower} gives
+$R(3,15)\ge 27$. To prove the reverse inequality we reconstruct the
+neighborhood of one vertex, then test all possible completions.
+We give the enumeration in \texttt{review27.cpp} in detail because it
+requires few symmetry reductions. We also report a second search with
+different enumeration and branching rules.
+
+\begin{lemma}
+In any avoiding coloring of $K_{27}$ for $(3,15)$, all red degrees
+belong to $\{7,8\}$ and some vertex has red degree seven.
+\end{lemma}
+\begin{proof}
+For distinct vertices $u,v$, write $e_{uv}=1$ for a red edge and
+$e_{uv}=0$ otherwise. We have
+\[
+ r_{uv}\le 2,\qquad
+ c_{uv}=25-d_u-d_v+2e_{uv}+r_{uv}\le 14.
+\]
+In particular $d_u+d_v\ge 11$. Counting ordered pairs of red neighbors
+at each vertex gives
+\[
+ \sum_u d_u(d_u-1)=\sum_{u\ne v}r_{uv}\le 2\cdot27\cdot26=1404.
+\]
+A degree at most three would force all other degrees to be at least
+eight, contributing at least $26\cdot8\cdot7=1456$.
+
+At a vertex $o$ of red degree $d$, let $U$ and $T$ be its red and blue
+neighborhoods. Each vertex in $U$ has at most fourteen blue neighbors
+in $T$, by the blue bound with $o$. Each vertex in $T$ has at most
+two red neighbors in $U$, by the red bound with $o$. No pair in $U$
+can occur twice as such a two-element neighborhood, since the pair
+already shares $o$ as a red neighbor. Thus the number of red edges
+between the two sets satisfies
+\[
+ d(12-d)\le e_R(U,T)\le 26-d+\binom d2 .
+\]
+For $d=4,5,6$ the lower bounds $32,35,36$ exceed the respective upper
+bounds $28,31,35$. Hence all degrees are at least seven. It follows that
+\[
+ 6d_u\le\sum_{v:\,e_{uv}=1}(d_v-1)
+       =\sum_{v\ne u}r_{uv}\le52 ,
+\]
+so $d_u\le8$. If every degree were eight, the ordered pair count
+would be $27\cdot56>1404$.
+\end{proof}
+
+\subsection*{Fixing eight rows}
+
+Choose $o$ of degree seven and label it $7$. Give $U$ the labels
+$0,\ldots,6$ and $T$ the labels $8,\ldots,26$. A row at $u$ records
+the two sets $R_u,B_u$ of red and blue neighbors, partitioning the
+vertices other than $u$. Two rows at distinct vertices are
+\emph{compatible} when
+\[
+ (v\in R_u)\ \Longleftrightarrow\ (u\in R_v),\qquad
+ |R_u\cap R_v|\le 2,\qquad |B_u\cap B_v|\le14 .
+\]
+Testing this condition for every pair of rows is equivalent to having
+an avoiding coloring.
+
+The red graph $A$ induced on $U$ has maximum degree at most two,
+since $\deg_A(u)=r_{ou}$. Its components are paths, including
+singletons, and cycles of length at least three. For each multiset of
+component types on seven vertices, sort the components by increasing
+order, placing paths before cycles of equal order. Assign consecutive
+labels along each path or cycle in this order. This covers $A$ up to
+relabeling $U$. We keep every possible attachment to these labels.
+
+For $v\in T$ put $Y_v=R_v\cap U$. We saw that $|Y_v|\le2$ and that
+the two-element sets do not repeat. If $p$ of the sets are pairs,
+the cut bound gives $35\le\sum_{v\in T}|Y_v|\le19+p$, so
+$16\le p\le19$. We may relabel $T$ freely. Place the pairs first,
+ordered by larger endpoint and then by smaller endpoint, followed by
+the singletons in nondecreasing order and then the empty sets.
+The degrees in $T$ and the edges within $T$ are still unspecified.
+The following loops generate the fixed rows.
+
+\begin{quote}\small
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+\textbf{for each} multiset of paths and cycles on seven vertices \textbf{do}\\
+\>Form $A$ on $U$ as above.\\
+\>\textbf{for each} subset $P$ of the $21$ pairs of $U$ with $16\le |P|\le19$ \textbf{do}\\
+\>\>\textbf{for each} nondecreasing list in $U$ of length $0$ through $19-|P|$ \textbf{do}\\
+\>\>\>Form $(Y_v)_{v\in T}$ from $P$, the list and the remaining empty sets.\\
+\>\>\>Set $R_o=U$ and $R_u=\{o\}\cup N_A(u)\cup\{v\in T:u\in Y_v\}$ for $u\in U$.\\
+\>\>\>\textbf{if} all eight degrees are $7$ or $8$ and the rows are pairwise compatible\\
+\>\>\>\>\textbf{then} test completion of these eight rows.
+\end{tabbing}
+\end{quote}
+
+Any avoiding coloring admits such a labeling. In particular the search
+does not assume that the coloring has a nontrivial automorphism.
+
+\subsection*{Completing the exterior}
+
+For each $v\in T$ make a list of all rows with
+\[
+ R_v=Y_v\cup Z,\qquad Z\subseteq T\setminus\{v\},\qquad
+ |Z|\in\{7-|Y_v|,8-|Y_v|\}
+\]
+that are compatible with every fixed row. The blue set is always the
+complement of the red set off the diagonal. Reject the configuration
+if any list is empty. Sort the lists once by increasing size, breaking
+ties by vertex label. A completion is precisely a choice of one row
+from each list such that all chosen rows are pairwise compatible.
+
+\begin{quote}\small
+\begin{tabbing}
+\quad\=\quad\=\quad\=\kill
+$\mathrm{Complete}(L_1,\ldots,L_m)$\\
+\>\textbf{if} $m=0$ \textbf{then return} true.\\
+\>\textbf{for each} row $x\in L_1$ \textbf{do}\\
+\>\>For $j=2,\ldots,m$ set $L'_j=\{y\in L_j:y\text{ is compatible with }x\}$.\\
+\>\>\textbf{if} every $L'_j$ is nonempty and $\mathrm{Complete}(L'_2,\ldots,L'_m)$\\
+\>\>\>\textbf{then return} true.\\
+\>\textbf{return} false.
+\end{tabbing}
+\end{quote}
+
+After each choice the lists contain exactly the rows compatible with
+all rows chosen so far. This holds initially by construction and is
+preserved by intersection. Thus along the branch choosing rows of any
+given completion, the remaining rows of that completion always survive.
+Conversely, a successful branch gives all the rows of an avoiding
+coloring. The program implements the intersections by bit sets. For
+each $x$ it computes the compatible rows in a later list on first use
+against the entire original list, so a branch cannot restrict the
+cached set used by another branch.
+
+\subsection*{Counts and checks}
+
+There are 29 component multisets, the coefficient of $z^7$ in
+$\prod_{k=1}^7(1-z^k)^{-1}\prod_{k=3}^7(1-z^k)^{-1}$.
+All 685 configurations passing the eight-row test have nonempty
+initial lists at every exterior vertex. This can also be checked
+on the 157 orbit representatives below, since the \texttt{feasible}
+and \texttt{templates} columns of \texttt{order27.txt} agree for every
+group and relabeling preserves list sizes. The table groups the search by
+$g$, the number of degree-eight vertices in $U$. The first three
+counts give the number of these configurations,
+the total number of retained rows in the initial exterior lists, and
+the number of calls to $\mathrm{Complete}$ including the initial calls.
+The last two columns use different labeling conventions for the same
+configurations.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrr@{}}
+\hline
+$g$ & Configurations & Exterior rows & Calls & Fixed labels & Orbits\\
+\hline
+0 & 20  & $305\,503$    & $19\,865\,936$ & $2\,100$ & 4\\
+1 & 136 & $1\,595\,852$ & $4\,422\,463$  & $5\,280$ & 21\\
+2 & 269 & $2\,498\,743$ & $2\,124\,756$  & $5\,435$ & 50\\
+3 & 213 & $1\,620\,875$ & $1\,477\,896$  & $5\,385$ & 62\\
+4 & 44  & $286\,655$    & $61\,944$      & $1\,512$ & 17\\
+5 & 3   & $16\,056$     & $20\,247$      & $200$    & 3\\
+6, 7 & 0 & 0 & 0 & 0 & 0\\
+\hline
+Total & 685 & $6\,323\,684$ & $27\,973\,242$ & $19\,912$ & 157\\
+\hline
+\end{tabular}
+\end{center}
+
+For the fixed-label column, retain labels on $U$, prescribe which
+$g$ vertices have degree eight, and regard the $Y_v$ as an unordered
+multiset. Each configuration in the first count column contributes
+$7!/|\operatorname{Aut}(A)|$ before fixing the degree-eight set.
+In computing $|\operatorname{Aut}(A)|$, each nontrivial path contributes
+a factor of two, each cycle of order $k$ contributes $2k$, and each
+component type occurring $h$ times contributes an additional $h!$.
+Each labeled copy of $A$ has the same number of attachments
+passing the tests, and we already enumerate them all on the chosen
+copy. Divide the sum by $\binom7g$ since all choices of the degree-eight
+set are equivalent by relabeling. These weights play no role in pruning.
+
+The original program \texttt{order27.cpp} first fixes the degree-eight
+set in $U$, then chooses $A$ and the graph of pairs absent from the
+$Y_v$. The singleton multiplicities follow from the required degrees.
+It reduces $A$ by permutations preserving the degree labels and the
+missing pairs by the subgroup also preserving $A$. This yields the
+orbit counts in the last column. The separate check
+\texttt{audit27.py} expands these orbits and verifies the fixed-label
+counts by inclusion--exclusion. For completion, the original program
+branches on a shortest current list and tests the equivalent red
+codegree bound of one on a red edge joining two degree-seven vertices
+and two on every other pair. It finds no completion in $876\,018$
+recursive calls.
+
+As a positive control, \texttt{review27.cpp} takes just the rows of a
+vertex and its seven red neighbors in the order-26 witness. The same
+completion routine, with eighteen exterior vertices and the same
+allowed degrees, finds a completion. A direct check counts common
+neighbors in both colors on all $\binom{26}{2}$ pairs. This control
+tests the completion routine only. The transcripts
+\texttt{review27.txt}, \texttt{order27.txt} and \texttt{audit27.txt}
+give reproducible counts for the respective programs.
+
+\begin{proposition}
+$R(3,15)=27$.
+\end{proposition}
+\begin{proof}
+No call to $\mathrm{Complete}$ in the order-27 enumeration reaches
+$m=0$. By the degree lemma and the coverage of the two stages above,
+an avoiding coloring of $K_{27}$ would yield such a call. Together
+with the witness in \S\ref{sec:lower}, this proves the claim.
+\end{proof}

@@ -63,6 +63,8 @@ and eight. Checking that reduction is just as important as replaying
 the executable. See [the output](review27.txt) and the
 [positive control](review27.md).
 
+The 28-vertex coloring on line 1 is re-encoded from [alejandrozarco, *ramsey-cells*](https://doi.org/10.5281/zenodo.23196590), with color 2 taken as red. Its [source license](https://github.com/alejandrozarco/ramsey-cells/blob/7476a12f91a4db0898ac6fa9d0e3dfd055439689/LICENSE) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 30- and 26-vertex examples agree up to relabeling with colorings in that collection.
+
 The [repository verification command](../../VERIFYING.md) reruns the
 original checks and the three alternative implementations, and compares
 the exported graphs byte for byte. See the linked reviews for individual

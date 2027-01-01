@@ -1,0 +1,375 @@
+\section{Excluding order 29 for the pair (5,12)}\label{sec:29}
+
+Suppose there is an avoiding coloring with $N=29$, $a=4$ and $b=11$.
+Our aim is to force every vertex to have weighted degree two. The resulting
+cycles impose strong restrictions on the rows of a symmetric binary
+matrix. We will use a single row to exclude three of the four possible
+cycle partitions, and a reduction modulo two to exclude the fourth.
+
+\subsection{Eliminating exceptional degrees}
+
+Here the weight sum and the bounds on individual weights specialize to
+\begin{equation}\label{eq:29-weights}
+ S(d)=(d-10)(d-11)+2,\qquad
+ w_{uv}\ge
+ \begin{cases}
+ d_u+d_v-22 & \text{if $uv$ is red},\\
+ 20-d_u-d_v & \text{if $uv$ is blue}.
+ \end{cases}
+\end{equation}
+Set $M=11I-L$. It has row sum 11, diagonal entries $11-d_u$ and the
+red adjacency entries off the diagonal. By \eqref{eq:lap},
+\begin{equation}\label{eq:29-square}
+                      M^2=5I+4J+Q .
+\end{equation}
+In particular $M$ commutes with $Q$, since $MJ=JM=11J$.
+
+\begin{lemma}\label{lem:29-degree}
+In any avoiding coloring of $K_{29}$ for $(5,12)$, all red degrees
+are 10 or 11.
+\end{lemma}
+
+\begin{proof}
+Call vertices of red degree at least 12 high, those of red degree at most 9 low,
+and both kinds exceptional. Let $H$ and $B$ be the high and low sets,
+of sizes $h$ and $\ell$, respectively.
+
+At a high vertex of degree $11+i$, $i\ge1$, the weight sum is
+$i(i+1)+2$. Each red edge to another high has weight at least $i+1$.
+There are at most $i+1$ such edges, leaving at least ten red neighbors
+outside $H$. A low vertex of degree $10-i$ has blue degree $18+i$ and
+the same weight sum. Each blue edge to another low has weight at least
+$i+1$, leaving at least seventeen blue neighbors outside $B$. Applying
+\eqref{eq:pack} to subsets of these sizes gives
+\[
+ 100h\le(29-h)(10+4(h-1)),\qquad
+ 289\ell\le(29-\ell)(17+11(\ell-1)).
+\]
+Thus $h\le7$ and $\ell\le5$.
+
+For $i\ge2$, a red edge from degree $11+i$ to a vertex outside $B$
+has weight at least $i-1$. The number of red neighbors in $B$ is at least
+\[
+ 11+i-\left\lfloor\frac{i(i+1)+2}{i-1}\right\rfloor
+ =9-\left\lfloor\frac4{i-1}\right\rfloor\ge5.
+\]
+Hence there must be five lows, all red neighbors of this high.
+Their sets of seventeen blue neighbors outside $B$ now avoid the high,
+leaving only 23 available vertices. Packing in this smaller universe gives
+$5\cdot289\le23(17+4\cdot11)$, which is false.
+For degree $10-i$ with $i\ge2$, each blue edge to a vertex outside $H$
+has weight at least $i-1$. This requires at least
+$16-\lfloor4/(i-1)\rfloor\ge12$ blue neighbors in $H$, also impossible.
+The exceptional degrees are therefore 9 and 12, of weighted degree four.
+Every other vertex has weighted degree two.
+
+\smallskip
+\noindent\emph{A cut at an exceptional vertex.}
+Since $QJ=JQ=0$, equation \eqref{eq:29-square} gives
+\[
+                 MQM=(J-M)Q(J-M)=5Q+Q^2 .
+\]
+For a high vertex $u$ let $U$ be its red neighborhood and use column
+$u$ of $M$. For a low vertex let $U$ be its blue neighborhood and use
+column $u$ of $J-M$. In both cases the column is $\chi_U-e_u$,
+where $\chi_U$ is the indicator of $U$ and $e_u$ the unit vector
+at $u$. Write $D_u=\sum_{v\ne u}\binom{w_{uv}}2$ and
+$W_u=\sum_{v\in U}w_{uv}$. The diagonal entry at $u$ gives
+\[
+\begin{aligned}
+ w(U,U^c)+2W_u+4
+ &= (\chi_U-e_u)^{\top} Q(\chi_U-e_u)\\
+ &= 5\cdot4+4^2+\sum_{v\ne u}w_{uv}^2=40+2D_u,
+\end{aligned}
+\]
+where $w(U,U^c)$ counts crossing weights once. Since $W_u\le4$,
+\begin{equation}\label{eq:29-cut}
+                      w(U,U^c)\ge28+2D_u .
+\end{equation}
+Either side of the cut gives an upper bound by summing weighted degrees.
+
+At a high vertex let $r,p$ be its numbers of red neighbors in $H,B$,
+respectively. Each of the $r$ edges to $H$ has weight at least two,
+so $D_u\ge r$. The twelve vertices of $U$ include $r+p$ exceptions.
+By \eqref{eq:29-cut}, $28+2r\le24+2(r+p)$, so every high has at least two
+red low neighbors.
+
+At a low vertex let $j$ be its number of blue neighbors in $B$ and $z$
+its number of red neighbors in $H$. Now $D_u\ge j$ by
+\eqref{eq:29-weights}. The ten vertices of $U^c$ are $u$ and its nine
+red neighbors, including $\ell-j$ lows in total and $z$ highs. Hence
+$28+2j\le20+2(\ell-j+z)$, or $z\ge4-\ell+2j$.
+
+\smallskip
+\noindent\emph{Pairs of lows.}
+For two lows $u,v$ we have $c_{uv}=11+r_{uv}$ on a red edge and
+$c_{uv}=9+r_{uv}$ on a blue edge. Thus they have no common red
+neighbor in the first case and at most two in the second.
+If there are any exceptions there is a low. Fix one such vertex $u$.
+Each of its $z$ red high neighbors has another red low neighbor $v$.
+Then $uv$ is blue, and each of the $j$ possible choices of $v$ accounts
+for at most two highs. Therefore
+\[
+                        4-\ell+2j\le z\le2j ,
+\]
+leaving $\ell=4$ or $5$.
+
+If $\ell=4$ we have equality throughout. Every blue low pair has
+exactly two common red high neighbors. Consequently no pair of lows
+has a common red low neighbor, so the red graph on $B$ has maximum
+degree one. Each low has at most two blue low neighbors by the weight
+bound, so the red graph on $B$ is a perfect matching and the blue
+graph a 4-cycle. The red low neighbors of each high form a blue clique
+of size at least two, hence exactly one edge of this cycle. Its four
+edges require eight distinct highs, contradicting $h\le7$.
+
+If $\ell=5$ let $X$ count all blue incidences from $B$ to its complement.
+We have $X\ge85$. The incidence counts at the 24 exterior vertices
+sum to $X$ and their squares sum to at most $X+5\cdot4\cdot11$ by the
+blue codegree bound. Hence $X^2\le24(X+220)$, which fails for $X\ge86$.
+Every low has exactly seventeen exterior blue neighbors and $j=2$.
+The blue graph on $B$ is a 5-cycle, as is its complement. Each blue
+pair in $B$ has one common red low neighbor, leaving at most one common
+red high neighbor. Thus $z\le j=2$, contradicting $z\ge4-5+2j=3$.
+\end{proof}
+
+\subsection{Cycle partitions and row overlaps}
+
+By Lemma~\ref{lem:29-degree}, $M$ is binary and every vertex has
+weighted degree two. Thus the positive weights describe a disjoint
+union of cycles, counting a doubled edge as a cycle of length two.
+Let $P$ be the permutation matrix rotating each cycle by one step.
+For the weighted adjacency matrix $W$ we have
+\begin{equation}\label{eq:29-W}
+      W=P+P^{-1}=2I-Q,\qquad M^2=7I+4J-W .
+\end{equation}
+
+The kernel of $Q$ is the space of vectors constant on each cycle and
+is invariant under $M$. If there are $c$ cycles, the part of this
+kernel perpendicular to the all-ones vector has dimension $c-1$ and is also
+invariant. On it $M^2=5I$ by \eqref{eq:29-square}. This space has a
+rational basis, so the conjugate eigenvalues $\sqrt5$ and $-\sqrt5$
+have equal multiplicities. In particular $c$ is odd.
+
+Let $q_1\le\cdots\le q_c$ be the cycle lengths. Fix a cycle of length
+$t$ and consider its $t$ rows of $M$. For each $j$, the rows have a
+common number $x_j$ of ones in the columns of cycle $j$, since $M$
+maps the indicator of that cycle into $\ker Q$. By symmetry, the
+columns of this block have constant sum $t x_j/q_j$. Thus
+\begin{equation}\label{eq:29-profile}
+  0\le x_j\le q_j,\qquad q_j\mid t x_j,\qquad
+  \sum_j x_j=11,\qquad \sum_j\frac{t x_j^2}{q_j}=5+4t .
+\end{equation}
+Indeed if $v$ indicates the chosen $t$-cycle, then
+$\|Mv\|^2=\sum_j q_j(t x_j/q_j)^2=5t+4t^2$ by \eqref{eq:29-square}.
+
+\paragraph{Finite count.}
+To reproduce the calculation, start with the empty list and remainder
+29. Append each possible next part between the previous part (initially
+two) and the remainder, inclusive, subtracting it from the remainder.
+Retain the completed lists of odd length. For lengths $1,3,5,7,9,11,13$
+the counts are $1,56,164,131,54,15,3$, respectively, totaling 424.
+
+For each list, test each distinct part $t$ separately. Start from the
+pair $(11,5+4t)$ and for $j=1,\ldots,c$ branch on every multiple $x_j$
+of $q_j/\gcd(q_j,t)$ from zero through $q_j$. Subtract
+$(x_j,t x_j^2/q_j)$, discarding any branch with a negative remainder.
+Count branches ending at $(0,0)$, keeping the list only if the count
+is positive for every $t$. The table gives every survivor. The last
+column counts ordered tuples before imposing agreement across blocks.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cycle lengths & Distinct $t$ in order & Counts for those $t$\\
+\midrule
+$(29)$                 & $29$      & $1$\\
+$(4,5,20)$             & $4,5,20$  & $1,1,2$\\
+$(2,9,18)$             & $2,9,18$  & $1,1,1$\\
+$(2,3,3,3,6,6,6)$      & $2,3,6$   & $1,27,36$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The shift identity.}
+Let $r$ be row $i$ of $M$, with $i$ on a cycle of length $t$.
+For a nonnegative integer $h$ let $C_r(h)=rP^h r^\top$ count
+the overlap of its support with its shift. Put $F_h=P^h+P^{-h}$.
+The recurrence $F_{h+1}=WF_h-F_{h-1}$ for $h\ge1$, with
+$F_0=2I$ and $F_1=W$, shows that $F_h$ commutes with $M$.
+This argument only needs commutation with $W$. The overlaps at
+opposite shifts agree by transposition, so \eqref{eq:29-W} gives
+\begin{equation}\label{eq:29-shift}
+\begin{aligned}
+ C_r(h)&=\tfrac12(MF_hM)_{ii}=\tfrac12(M^2F_h)_{ii}\\
+       &=4+7[h\equiv0]_t-[h\equiv1]_t-[h\equiv-1]_t ,
+\end{aligned}
+\end{equation}
+where brackets indicate congruence modulo $t$. Both subtractions
+apply at odd shifts on a doubled edge.
+
+\subsection{Excluding the four partitions}
+
+\begin{proposition}
+$R(5,12)\le29$.
+\end{proposition}
+
+\begin{proof}
+We rule out each of the four partitions under the standing assumption
+of an avoiding coloring.
+
+\smallskip
+\noindent\emph{Cycles of lengths $4,5,20$.}
+At $t=4$ the unique tuple in \eqref{eq:29-profile} is $(1,0,10)$.
+By \eqref{eq:29-shift}, $C_r(4)=11$. All eleven ones are therefore
+preserved by shifting four steps. On the 20-cycle the row consists
+of five repeats of a word of length four, so its overlap at shift
+one is a multiple of five. The singleton on the 4-cycle contributes
+zero. This contradicts $C_r(1)=3$.
+
+\smallskip
+\noindent\emph{Cycles of lengths $2,9,18$.}
+At $t=18$ the unique tuple is $(1,4,6)$. Write $C(h)$ for the part
+of $C_r(h)$ coming from the 18-cycle. The 9-cycle contributes all four
+required overlaps at shift nine. Thus the six positions on the
+18-cycle are in distinct residue classes modulo nine. Subtract
+the overlaps at shifts $h+9$ from those at $h$ for $1\le h\le4$.
+The 9-cycle cancels and the singleton on the 2-cycle contributes
+$(-1)^h$ to each difference. By \eqref{eq:29-shift},
+\begin{equation}\label{eq:29-diff}
+           \big(C(h)-C(h+9)\big)_{h=1}^4=(0,-1,1,-1).
+\end{equation}
+
+Let $T$ be the three unused residues modulo nine. On projecting onto
+the 9-cycle of residues, the overlap at shift $h$ is
+\[
+           C(h)+C(h+9)=3+|T\cap(T+h)| .
+\]
+For $1\le h\le4$ the intersection size counts the unordered pairs in
+$T$ at circular distance $h$. By \eqref{eq:29-diff} these counts are
+odd at distance one and even at the other three distances. Three
+pairwise adjacent vertices on a 9-cycle are impossible, so there is
+exactly one adjacent pair. Rotate it to $\{0,1\}$. The third point
+is equidistant from both and must be 5.
+
+For the occupied residues $2,3,4,6,7,8$ write $u,v,w,x,y,z$ for their
+signs, respectively, with sign $+1$ for the residue itself and $-1$
+for the residue plus nine. Each ordered residue pair of difference
+$h$ contributes the product of its signs to $C(h)-C(h+9)$, negated
+if adding $h$ wraps past 8. Thus the four entries in
+\eqref{eq:29-diff} give
+\[
+\begin{aligned}
+ uv+vw+xy+yz &=0, & uw+wx+xz &=-1,\\
+ vx+wy-zu &=1,    & ux+vy+wz-yu-zv &=-1.
+\end{aligned}
+\]
+The first equation has two negative terms, so multiplying its four
+terms gives $uwxz=1$. Hence $uw=xz$. The second forces $uw=xz=-1$
+and $wx=1$. Thus $w=x=-u$ and $z=u$. The third now gives
+$v=y=-u$, making the left side of the fourth equation $1$, a contradiction.
+
+\smallskip
+\noindent\emph{Cycles of lengths $2,3,3,3,6,6,6$.}
+At $t=2$ the unique tuple is $(2,0,0,0,3,3,3)$. In all 27 tuples
+at $t=3$ each of the last three entries is at least two. Transposing
+these blocks, every row at $t=6$ must have $x_1=1$ and
+$x_2,x_3,x_4\ge1$. Of its 36 tuples exactly 18 satisfy these tests.
+They have $(x_2,x_3,x_4)$ a permutation of $(1,1,2)$ and
+$(x_5,x_6,x_7)$ a permutation of $(1,2,3)$. At shift three, the
+three 3-cycles already contribute the four required overlaps.
+No row of a 6-cycle can therefore select two antipodal positions on
+any 6-cycle.
+
+Consider the lattice $\Lambda=\{v\in\mathbb Z^{29}:Wv=v\}$.
+Its vectors vanish on the 2-cycle and the 3-cycles, whose adjacency
+spectra are $\{2,-2\}$ and $\{2,-1\}$, respectively.
+On each 6-cycle the recurrence $v_{j+1}=v_j-v_{j-1}$ gives exactly
+\[
+               (\alpha,\beta,\beta-\alpha,-\alpha,-\beta,\alpha-\beta)
+                   \qquad(\alpha,\beta\in\mathbb Z).
+\]
+These vectors have sum zero. The lattice is invariant under $M$, and
+$M^2=6I$ on it by \eqref{eq:29-W}. The induced endomorphism $T$ of
+$\Lambda/2\Lambda$ therefore satisfies $T^2=0$. Reduction of coordinates
+embeds this quotient in $\mathbb F_2^{29}$, since the first two
+coordinates on every 6-cycle recover both parameters modulo two.
+Its image is a direct sum of three copies of the plane
+\[
+ E=\{(\alpha,\beta,\alpha+\beta,\alpha,\beta,\alpha+\beta)
+                      :\alpha,\beta\in\mathbb F_2\}.
+\]
+
+Each block of $T$ acts between copies of $E$. Its underlying
+$6\times6$ block in $M$ has constant row and column sum $k$.
+For $k=3$ each row takes one position from each antipodal pair,
+giving zero on $E$. For $k=1$ the block is a permutation matrix
+and is injective on $E$. For $k=2$ a nonzero input in $E$ has just
+two zeros, antipodal. Some row selects a zero since the column sums
+are two. It cannot select both zeros, hence its output is one.
+Thus the blocks for $k=1,2$ are invertible on $E$.
+
+The positions of the zero blocks form a symmetric permutation matrix
+by the forced counts and symmetry of $M$. For $i\ne j$ the zero
+in block row $i$ and the zero in block column $j$ therefore occur at
+different intermediate indices. In $(T^2)_{ij}$ exactly one summand
+survives, a product of two invertible maps. This contradicts $T^2=0$.
+
+\smallskip
+\noindent\emph{A single 29-cycle.}
+Index its positions from 0 through 28 and let $S$ be the 11 positions
+selected by one row. Set $f(X)=\sum_{i\in S}X^i$. For an element $z$
+of order 29 in a field, counting ordered differences by
+\eqref{eq:29-shift} yields
+\[
+ f(z)f(z^{-1})=\sum_{h=0}^{28}C_r(h)z^h=7-z-z^{-1},
+\]
+since $\sum_{h=0}^{28}z^h=0$. Use the two prime fields below.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Prime & $z$ & $z^{-1}$\\
+\midrule
+19489  & 5928   & 13568\\
+514229 & 135037 & 379199\\
+\bottomrule
+\end{tabular}
+\end{center}
+Trial division through the integer square root checks primality.
+In each row the two entries after the prime multiply to one, sum to
+seven and have 29th power one modulo that prime. Neither equals one.
+Thus $f$ must vanish at one of the two entries in each row.
+
+Here is the full subset test. Let $p=19489$ and $q=514229$.
+For each of the four choices $(x,y)$ of a root from the first and
+second row, respectively, form two lists, using indices $0,\ldots,13$
+for the first and $14,\ldots,28$ for the second. Start each list with
+$(0,0,0)$. For each index $i$ append a copy of the current list with
+every triple changed by
+\[
+         (k,u,v)\longmapsto
+         (k+1,\ (u+x^i)\bmod p,\ (v+y^i)\bmod q).
+\]
+The lists contain $16384$ and $32768$ triples, one per subset of the
+respective index sets. For each triple $(k,u,v)$ of the second list
+test membership of $(11-k,(-u)\bmod p,(-v)\bmod q)$ in the first.
+The numbers of successful tests for the four choices are all zero.
+A support of size 11 giving the two required zeros would produce a
+match. This excludes the last partition and proves the proposition.
+\end{proof}
+
+\paragraph{Alternative check of the single cycle.}
+Since $C_r(1)=3$, some two consecutive positions are selected.
+Rotate them to $0,1$. For each of the $\binom{27}{9}=4\,686\,825$
+ways to select the remaining positions, count the ordered pairs
+of positions at differences $1,\ldots,14$ modulo 29. No choice
+gives 3 at difference one and 4 at each of the other differences.
+Only half the shifts are needed since $C_r(h)=C_r(-h)$.
+
+\paragraph{Reproduction.}
+The command \texttt{python3 -B review29.py} checks the partition
+filter and the two prime fields, and independently tests all
+$\binom93=84$ missing triples and the $2^6=64$ sign choices after
+rotation for \eqref{eq:29-diff}. The function \texttt{profiles}
+in \texttt{order29.py} generates the ordered tuples in
+\eqref{eq:29-profile} by the remainder recursion above. Both files
+use only the Python standard library.
