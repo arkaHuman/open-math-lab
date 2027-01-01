@@ -12,7 +12,7 @@ The greedy conjecture remains open.
 For a permutation $p$, let $D(p)$ count all distinct subsequence patterns,
 including the empty one. For a pattern $P$, write $R_g(P)$ for the possible
 numbers of selected positions among the first $g$ over all its occurrences.
-Put $L_g=\sum_P(|R_g(P)|-1)$. A pair at distance two gives $D(p)\le4L_g$
+Put $L_g=\sum_P(|R_g(P)|-1)$. A pair at distance two gives $D(p)\le3L_g$
 at the gap between the entries. At distance three, could some intervening
 gap always give $D(p)\le C L_g$ with an absolute constant $C$? This would
 let us reuse the argument locating close pairs near large labels.

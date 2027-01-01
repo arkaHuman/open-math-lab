@@ -24,13 +24,12 @@ def test(p):
         assert len(deletions(insert(p,g))) <= size+marked
     for g,r in ranks.items():
         excess = sum(len(s)-1 for s in r.values())
-        assert size <= 4*excess
+        assert size <= 3*excess
         families = [set() for _ in range(3)]
         for q,reps in masks.items():
             for s in reps:
                 families[int(g-1 in s)+int(g in s)].add(q)
-        assert len(families[0]) <= 2*excess
-        assert max(map(len,families[1:])) <= excess
+        assert max(map(len,families)) <= excess
         overlap = 0
         for q,possible in r.items():
             for j in possible:
