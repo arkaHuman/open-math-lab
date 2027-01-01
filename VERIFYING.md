@@ -1,0 +1,45 @@
+# Reproducing the evidence
+
+Review source changes before running code from a pull request. The commands below run locally. You need only the checks for the affected project plus the index check.
+
+## Metadata and file links
+
+With Python 3.9 or newer, from the repository root, run
+
+    python3 tools/index.py --check
+
+This validates metadata, cross-references, both generated indexes and simple relative Markdown file links. It does not fetch external sources or check section anchors.
+
+## Four computational projects
+
+Use Python 3.9 or newer and GCC or Clang with C++17 support, available as c++. Use a temporary directory that permits running the compiled executables. On a Unix-like system, run
+
+    python3 -B verify.py
+
+Compare the printed summary with [verification.txt](verification.txt). This compares the enumerator and arithmetic outputs with the stored logs, checks the extra isomorphism classes, validates explicit Ramsey colorings and finite cases, and runs the additive and geometric regressions. The optional search programs are not required.
+
+Individual commands from the root include
+
+    python3 -B problems/a402716/arithmetic.py
+    python3 -B problems/ramsey-k2/check.py
+    python3 -B problems/ramsey-k2/defect.py
+    python3 -B problems/green-24/check.py
+    python3 -B problems/topp-44/verify.py
+
+See the [graph classification](problems/a402716/README.md) for the small enumeration. Even an exact finite computation requires a justification that the enumerated cases cover the claim.
+
+## Lean project
+
+Install [Elan](https://github.com/leanprover/elan) and use the pinned toolchain and Lake manifest in the project folder. The first build needs network access and several GB of disk space for dependencies. Run these commands in the same shell.
+
+    cd problems/p-vs-np
+    lake exe cache get
+    lake build
+    lake env lean experiments/check_positive.lean
+    lake env lean experiments/check_slice.lean
+
+For an extended kernel replay run the following after building.
+
+    lake env leanchecker -v PvsNP
+
+The [root module](problems/p-vs-np/PvsNP.lean) and [research module](problems/p-vs-np/PvsNP/Research.lean) print axiom reports. Check for unintended assumptions, including sorryAx. The [separate drafts](problems/p-vs-np/drafts/README.md) are outside this target. The standalone [NAND experiment](problems/p-vs-np/experiments/nand_gap.cpp) requires C++20. Its bounds concern the specific finite gate model only.
