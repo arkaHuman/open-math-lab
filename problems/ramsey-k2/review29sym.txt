@@ -1,0 +1,6 @@
+Possible red degrees: [9, 10, 11, 12, 13]
+Remaining (prime, cycles, fixed): [(5, 6, 3), (11, 3, 0)]
+0 fixed red edges, 0 quotients, prefix counts [0, 0, 0, 0, 0, 0, 0]
+1 fixed red edges, 16 quotients, prefix counts [16, 80, 2720, 5344, 256, 0, 0]
+2 fixed red edges, 8 quotients, prefix counts [8, 0, 0, 0, 0, 0, 0]
+3 fixed red edges, 0 quotients, prefix counts [0, 0, 0, 0, 0, 0, 0]
