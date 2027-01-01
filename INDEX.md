@@ -12,7 +12,7 @@ Each status describes this repository's progress. A candidate still needs extern
 | [Green 24 · Affine copies of {0, 1, 3}](problems/green-24/README.md) | Partial result | Investigate whether savings at other levels compensate for strongly skewed sibling classes. |
 | [P versus NP · One fixed program at all depths](problems/p-vs-np/README.md) | Open | Review the record-growth statement in RecordBarrier.lean against the stabilizing four-bit comparison. |
 | [Ramsey numbers for pairs of complete bipartite graphs](problems/ramsey-k2/README.md) | Candidate proof | Check the order-29 cut and cycle arguments independently. Can they also bound (6,12)? |
-| [Distinct patterns in uniform random permutations](problems/random-patterns/README.md) | Candidate proof | Check the bound for two random orders and the localization of all competing occurrences independently. |
+| [Distinct patterns in uniform random permutations](problems/random-patterns/README.md) | Candidate proof | Check the uniform error bound and the lognormal limit. How far can the sparse range extend? |
 | [TOPP 44 · Coloring great circles](problems/topp-44/README.md) | Partial result | Find a way to preserve constraints on consecutive original vertices or improve the enlargement bounds. |
 
 ## Connections

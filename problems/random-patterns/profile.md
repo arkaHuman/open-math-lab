@@ -1,6 +1,6 @@
 # A uniform estimate over all subsequence lengths
 
-**Candidate extension, 1 January 2027.** Use the [two-order model, pattern counts and notation](README.md) for a uniform random permutation. We can couple the entire profile to a single smooth random function, with an error bound. This gives a rate for the proposed mean asymptotic.
+**Candidate extension, 1 January 2027.** Use the [two-order model, pattern counts and notation](README.md) for a uniform random permutation. We can couple the entire profile to a single twice continuously differentiable random function, with an error bound. This gives a rate for the proposed mean asymptotic.
 
 Let $F_n$ interpolate linearly on $[0,1]$ between the values
 
@@ -160,7 +160,7 @@ using the first-moment bound in [Section 6](README.md#6-removing-the-distance-cu
 
 We verify that $W$ extends to a twice continuously differentiable function with $\mathbb E\|W''\|_\infty<\infty$ and $\mathbb E\sup_{p\le\delta}W(p)=O(1/n)$ for $c$ small enough.
 
-For each dyadic $q\le1/2$, consider $q/2\le p\le q$. On $1/q\le d<2/q$ we have $p(1-p)^{d-1}\ge q/32$, since $(1-q)^{2/q}\ge 1/16$. The sum of the $Z_d$ on this band of distances is Poisson with mean at least a constant times $q^{-2}$. Bounding all other factors by one and using the Poisson generating function gives
+For each $q=2^{-k}$ with $k=1,2,\ldots$, consider $q/2\le p\le q$. On $1/q\le d<2/q$ we have $p(1-p)^{d-1}\ge q/32$, since $(1-q)^{2/q}\ge 1/16$. The sum of the $Z_d$ on this band of distances is Poisson with mean at least a constant times $q^{-2}$. Bounding all other factors by one and using the Poisson generating function gives
 
 $$
          \mathbb E \sup_{q/2\le p\le q} W(p)^2\le e^{-\kappa/q}

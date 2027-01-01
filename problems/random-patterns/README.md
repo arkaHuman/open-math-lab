@@ -6,6 +6,8 @@ $$
  \boxed{\mathbb E D(P_n)\sim e^{-2}2^n.}
 $$
 
+Two follow-ups address lengths changing with $n$. The [uniform estimate](profile.md) gives a candidate error of order $(\log n)^{12}/n$ for the expected normalized count and controls the full profile. The [sparse limit](sparse.md) predicts lognormal fluctuations when $m/n\to0$ with $m/n^{11/12}\to\infty$.
+
 More generally, let $Z_2,Z_3,\ldots$ be independent Poisson variables with $\mathbb E Z_d=2(d-1)$. For each fixed $0<p<1$, put
 
 $$
